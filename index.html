@@ -486,7 +486,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="11/30-2"; // shown on home (under the chips) and in the parent screen
+const APPV="11/30-3"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
@@ -1889,13 +1889,14 @@ function renderCW(){ const r=cwRec(); if(!r){ view="home"; return render(); } co
    <div class="cwbody"><div class="cwl"><div class="cwg" style="grid-template-columns:repeat(${b.C},${sz}px);grid-auto-rows:${sz}px">${grid}</div>
      <div class="cwmsg">${h(CW.msg)}</div><div class="cwtiles">${tiles.map(l=>`<button data-l="${l}">${l.toUpperCase()}</button>`).join("")}</div></div>
    <div class="cwr"><div class="cwnums">${W5.map((w,i)=>`<button class="${i===CW.sel?"sel":""} ${cwFull(r,w)?"done":""}" data-clue="${i}">${w.n} ${w.d==="a"?"가로":"세로"}${cwFull(r,w)?" ⭐":""}</button>`).join("")}</div>
-     ${(()=>{ const f=cwInfo(x); return `<div class="cwclue"><div class="sc">${f.sc}</div><div class="ds">${h(f.ds)}</div>${f.se?`<div class="se">${h(f.se)}</div>`:""}${f.sk?`<div class="sk">${h(f.sk)}</div>`:""}</div>`; })()}
-     <div class="cwbtn"><button id="cwhint">💡 한 글자</button><button id="cwsay">🔊 문장 듣기</button></div></div></div></div>`;
+     ${(()=>{ const f=cwInfo(x); return `<div class="cwclue"><div class="sc">${f.sc}</div><div class="ds">${h(f.ds)}</div>${f.se?`<div class="se">${h(cwFull(r,x)?f.full:f.se)}</div>`:""}${f.sk?`<div class="sk">${h(f.sk)}</div>`:""}</div>`; })()}
+     <div class="cwbtn"><button id="cwhint">💡 힌트</button><button id="cwsay">🔊 문장 듣기</button></div></div></div></div>`;
   document.getElementById("cwx").onclick=()=>{ stopAll(); CW=null; view="home"; render(); };
   app.querySelectorAll("[data-clue]").forEach(e=>e.onclick=()=>cwPick(+e.dataset.clue));
   app.querySelectorAll("[data-cell]").forEach(e=>e.onclick=()=>{ const k=e.dataset.cell, own=W5.map((w,i)=>i).filter(i=>cwCells(W5[i]).includes(k)); cwPick(own.includes(CW.sel)&&own.length>1?own.find(i=>i!==CW.sel):own[0]); });
   app.querySelectorAll("[data-l]").forEach(e=>e.onclick=()=>cwPut(e.dataset.l,e));
-  document.getElementById("cwhint").onclick=()=>{ const k=cwCells(x).find(k=>!r.F[k]); if(k&&!CW.busy){ r.hints++; cwPut(sol[k]); } };
+  document.getElementById("cwhint").onclick=()=>{ if(CW.busy) return; const left=cwCells(x).filter(k=>!r.F[k]); // dad 2026-11-30: each tap fills the next letter, the last one is always hers
+    if(left.length<=1){ CW.msg="마지막 글자는 서현이가 골라 봐요! 💪"; render(); return; } r.hints++; cwPut(sol[left[0]]); };
   document.getElementById("cwsay").onclick=()=>cwSay(x);
 }
 function cwPick(i){ if(CW.busy) return; const r=cwRec(), x=r.b.words[i]; CW.sel=i;
@@ -1903,12 +1904,14 @@ function cwPick(i){ if(CW.busy) return; const r=cwRec(), x=r.b.words[i]; CW.sel=
 async function cwPut(l,btn){ if(CW.busy) return; const r=cwRec(), x=r.b.words[CW.sel], cs=cwCells(x), i=cs.findIndex(k=>!r.F[k]); if(i<0) return;
   if(x.w[i]!==l){ buzz(); CW.msg="뿅? 다시 골라 봐요"; render(); const b2=app.querySelector(`[data-l="${l}"]`); if(b2) b2.classList.add("bad"); return; }
   r.F[cs[i]]=l; save(); if(!cwFull(r,x)){ CW.msg="좋아요! 다음 글자는?"; render(); return; }
-  // word done → hear it, say it once (never blocks), then the next word
-  chime(); CW.busy=true; CW.msg=`⭐ ${x.w.toUpperCase()}! 🎤 따라 말해 봐요`; render(); const me=CW;
-  await playSrc("cw:"+x.w,null,x.w); if(CW!==me||view!=="cw") return;
-  const res=await listenOnce(); if(CW!==me||view!=="cw") return;
-  const alts=res.alts||[], ok=wrHit(x.w,alts)||alts.some(a=>String(a).toLowerCase().split(/[^a-z']+/).some(t=>(SWOK[x.w]||[]).includes(t)));
-  logHeard(x.w,alts,ok); CW.msg=ok?"딩동댕! 잘 말했어요 🎉":"좋아요! 다음 단어 가 볼까요?"; render();
+  // dad 2026-11-30: word done → the app reads the whole sentence once, 서현 says the sentence (2 tries, never blocks), then the next clue
+  const full=cwInfo(x).full; chime(); CW.busy=true; CW.msg=`⭐ ${x.w.toUpperCase()}! 잘 듣고 문장으로 따라 말해 봐요`; render(); const me=CW;
+  await playSrc("cw:"+full,null,full); if(CW!==me||view!=="cw") return;
+  let ok=false; for(let t=0;t<2&&!ok;t++){ CW.msg=t?"🎤 한 번 더! 문장으로 말해 봐요":"🎤 이제 서현이 차례! 문장으로 말해 봐요"; render();
+    const res=await listenOnce(); if(CW!==me||view!=="cw") return; const alts=res.alts||[];
+    ok=!!(alts.length&&(matches(full,alts,true)||easyMatch(full,alts))); logHeard(full,alts,ok);
+    if(!ok&&t===0){ buzz(); if(!alts.length&&!speechOK) break; } }
+  CW.msg=ok?"딩동댕! 잘 말했어요 🎉":"좋아요! 다음 문제 가 볼까요?"; if(ok) chime(); render();
   await new Promise(z=>setTimeout(z,1100)); if(CW!==me||view!=="cw") return; CW.busy=false;
   if(r.b.words.every(w=>cwFull(r,w))){ r.done=true; save(); fanfare(); confetti(); CW.msg="🏆 다 풀었어요! 서현이 최고!"; render();
     const pend=!!(S.days[todayStr()]&&S.days[todayStr()].pend);
