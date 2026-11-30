@@ -20,7 +20,13 @@
 .cwnums button.sel{border-color:var(--pine);background:var(--pine-soft)}.cwnums button.done{border-color:#5DBB8A;background:#E3F5EA}
 .cwclue{background:var(--card);border:3px solid var(--pine);border-radius:22px;padding:12px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .cwclue .sc{font-size:84px;line-height:1.05}.cwx.port .cwclue .sc{font-size:64px}.cwclue .ds{font-size:22px;font-weight:700}.cwclue .se{font-size:27px;font-weight:800;color:var(--ink)}.cwclue .sk{font-size:17px;color:var(--muted)}
-.cwbtn{display:flex;gap:8px;justify-content:center}.cwbtn button{border:0;border-radius:14px;background:var(--pine-soft);color:var(--pine);font-size:19px;font-weight:700;padding:8px 14px}
+.cwbtn{display:flex;gap:8px;justify-content:center}
+.bepair{font-family:var(--f-disp);font-size:34px;color:var(--pine);margin:2px 0}
+.bechart{background:#FFF8E6;border:3px solid #F5C451;border-radius:22px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.bechart .bct{font-size:26px;text-align:center;font-family:var(--f-disp)}
+.bcr{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px 14px;font-size:26px}
+.bcr .e{font-size:34px}.bcr .w{flex:1;font-weight:700}.bcr .v{font-family:var(--f-disp);font-size:32px;color:var(--pine)}.bcr.bad{border-color:#E57373;background:#FDECEC}.bcr .x{font-size:22px;color:#C0392B;white-space:nowrap}.bcr .w{text-align:left}.bechart .big{justify-content:center;text-align:center}
+.bcr.on{border-color:#5DBB8A;background:#E3F5EA;animation:bcglow 1.2s ease-in-out 3}@keyframes bcglow{50%{box-shadow:0 0 0 6px rgba(93,187,138,.35)}}.cwbtn button{border:0;border-radius:14px;background:var(--pine-soft);color:var(--pine);font-size:19px;font-weight:700;padding:8px 14px}
 </style></head><body><title>서현이 영어 비밀 연구소</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500;600&family=Gowun+Dodum&display=swap">
@@ -489,7 +495,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="11/30-4"; // shown on home (under the chips) and in the parent screen
+const APPV="11/30-5"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
@@ -1503,6 +1509,11 @@ const ECHO=new Set(["where","tense","wm","hs","tt","can","an","be","qf","feel","
 function echoText(c){ if(c.kind==="where") return GZ[c.id].text; if(c.kind==="wm") return MZ[c.id].text; return c.right; }
 function echoPlay(c){ if(c.kind==="where"){ const g=GZ[c.id]; return playSrc(g.id,g.url,g.text); } if(c.kind==="tense"){ const z=TZ[c.id]; return playSrc(z.id,z.url,z.right); } if(c.kind==="wm"){ const m=MZ[c.id]; return playSrc(m.id,m.url,m.text); } if(c.kind==="feel"){ const it=ITEMS.find(i=>i.text===c.right); if(it) return playItem(it); } return playSrc("pick",null,c.right); }
 function echoBlock(c,extra){ return `<div class="en">${h(echoText(c))}</div>${extra||""}${c.st.echoOk?"따라 말하기 성공! 💖":micBlock(c,c.kind==="wm"?"따라 말해 봐요!":"문장으로 따라 말해 봐요!")}<div class="btns"><button class="big soft" data-act="playe">🔊 다시 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
+// dad 2026-11-30: the am/is/are rule as a big picture chart; open on a wrong pick, or by the 💡 button; the card waits while it is open
+function beChart(c,x){ const rows=[["am","🙋","I"],["are","👫","you · we · they"],["is","👦👧","he · she · it · this · that"]], ch=c.opts[c.st.chosen], picked=ch?["am","is","are"][c.st.chosen]:null;
+  return `<div class="bechart"><div class="bct">${c.st.fb==="bad"?`앗! <b>${h(x.subj)}</b> 다음엔 <b>${x.be}</b> 예요`:`<b>${h(x.subj)}</b> 다음엔 왜 <b>${x.be}</b> 일까?`}</div>
+    ${rows.map(r=>`<div class="bcr ${r[0]===x.be?"on":""} ${c.st.fb==="bad"&&r[0]===picked?"bad":""}"><span class="e">${r[1]}</span><span class="w">${r[2]}</span><span class="v">→ ${r[0]}</span>${c.st.fb==="bad"&&r[0]===picked?`<span class="x">❌</span>`:""}</div>`).join("")}
+    <div class="en" style="margin-top:6px">${h(x.full)}</div><button class="big next" data-act="bechartok">알겠어요! →</button></div>`; }
 function pickBody(c){
   const done=c.st.fb;
   if(c.kind==="tense"){ const z=TZ[c.id];
@@ -1550,7 +1561,7 @@ function pickBody(c){
   if(c.kind==="be"){ const x=BEZ[c.id];
     return `<div class="tags"><span class="tag">🧩 am · is · are 넣기</span></div>${x.emoji?`<div class="pic"><span>${h(x.emoji)}</span></div>`:""}<div class="ko big">${h(x.ko)}</div>${done?"":`<div class="en blankline">${h(x.subj)} ___ ${h(x.rest)}.</div><div class="ko">한국말 '~이에요, ~해요' 안에 숨어 있는 말이에요</div>`}
       ${done?"":`<div class="opts">${c.opts.map((o,k)=>`<button class="opt" data-pick="${k}">${["am","is","are"][k]}</button>`).join("")}</div>`}
-      ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"}${echoBlock(c,`<small>I → am · you, we, they → are · he, she, it, this, that → is</small>`)}</div>`:""}`; }
+      ${done?(c.st.chart?beChart(c,x):`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"}${echoBlock(c,`<div class="bepair">${h(x.subj)} → ${x.be} ✔</div><button class="big soft" data-act="bechart" style="margin:4px auto">💡 왜 ${x.be}일까? 눌러 보세요</button>`)}</div>`):""}`; }
   if(c.kind==="qf"){ const x=QZ[c.id], sj=x.subj.toLowerCase(), Be=x.be[0].toUpperCase()+x.be.slice(1);
     const coach=c.st.raw&&!c.st.echoOk&&new RegExp("^\\s*"+sj+"\\b").test(c.st.raw.toLowerCase())?`<div class="coach">🐩 거의 다 왔어요! <b>${x.be}</b> 를 맨 앞으로 보내요 → ${h(x.q)}</div>`:"";
     return `<div class="tags"><span class="tag">❓ 물어보는 말로 바꾸기</span></div><div class="ko">배운 말: <b>${h(x.stmt)}</b></div><div class="qswap"><span>${h(x.subj)}</span><span class="vk">${x.be}</span><b>➜</b><span class="vk">${Be}</span><span>${h(sj)}</span><b>…?</b></div><div class="ko big">${h(x.ko)}</div>
@@ -1597,7 +1608,7 @@ function bindCard(c){
     if(c.kind==="feel"&&!ok&&!(c.st.tried||[]).length){ (c.st.tried=[]).push(k); c.st.firstTry=false; buzz(); render(); return; }
     if(c.kind==="feel"){ const first=ok&&!(c.st.tried||[]).length; if(first){ S.feelN=(S.feelN||0)+1; if(c.opts.length===3) S.feelOK=(S.feelOK||0)+1; } srs(S.items,c.id,first); }
     if(c.kind==="where"&&!ok&&!(c.st.tried||[]).length){ (c.st.tried=[]).push(k); c.st.firstTry=false; buzz(); render(); return; } // dad 2026-11-24: one more try
-    c.st.fb=ok?"good":"bad"; ok?chime():buzz(); render();
+    c.st.fb=ok?"good":"bad"; ok?chime():buzz(); if(c.kind==="be"&&!ok){ c.st.chart=true; c.st.echo=true; render(); setTimeout(()=>echoPlay(c),300); srs(S.items,c.id,false); return; } render();
     if(c.kind==="tense"||c.kind==="wm"||c.kind==="can"||c.kind==="an"||c.kind==="be") srs(S.items,c.id,ok);
     if(ECHO.has(c.kind)&&c.kind!=="where"){ c.st.echo=true; render(); new Promise(r=>setTimeout(r,300)).then(()=>echoPlay(c)).then(()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk) act(c,"mic"); },350)); return; }
     if(c.kind==="where"){ const g=GZ[c.id]; c.st.echo=true; new Promise(r=>setTimeout(r,300)).then(()=>playSrc(g.id,g.url,g.text)).then(()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk) act(c,"mic"); },350)); return; }
@@ -1619,7 +1630,7 @@ function bindCard(c){
     else if(wantsMic) go();
   }
 }
-function autoNext(c,p,wait){ Promise.resolve(p).then(()=>setTimeout(()=>{ if(view==="lesson"&&cur()===c) act(c,"next"); },wait||700)); }
+function autoNext(c,p,wait){ Promise.resolve(p).then(()=>setTimeout(()=>{ if(view==="lesson"&&cur()===c){ if(c.st&&c.st.chart){ c.st.waitNext=true; return; } act(c,"next"); } },wait||700)); }
 function timeOut(c){
   if(c.st.fb) return; if(curRec) curRec.stop(); c.st.listening=false; c.st.fb="timeout"; c.st.firstTry=false; buzz(); render();
   if(c.type==="say") autoNext(c,new Promise(r=>setTimeout(r,500)).then(()=>playItem(byId[c.id])),1300);
@@ -1717,6 +1728,8 @@ async function act(c,a){
     render(); if(speechOK&&!r.aborted) setTimeout(()=>{ if(cur()===c&&!c.st.fb&&!c.st.listening&&!document.hidden) act(c,"mic"); },c.st.tries===3?2600:900);
     return; }
   if(c.type==="pick" && a==="playe") return echoPlay(c);
+  if(c.type==="pick" && a==="bechart"){ c.st.chart=true; return render(); }
+  if(c.type==="pick" && a==="bechartok"){ c.st.chart=false; if(c.st.waitNext) return act(c,"next"); render(); if(c.st.echo&&!c.st.echoOk&&speechOK&&!c.st.listening) setTimeout(()=>{ if(cur()===c&&!c.st.chart) act(c,"mic"); },400); return; }
   if(c.type==="pick" && a==="mic" && ECHO.has(c.kind) && c.st.echo){ if(c.st.listening||c.st.echoOk) return; const g={text:echoText(c)}; c.st.listening=true; render(); const r=await listenOnce();
     if(cur()!==c||view!=="lesson") return; c.st.listening=false; if((r.err&&!speechOK)||micBusy){ render(); return; }
     c.st.heard=(r.alts&&r.alts[0])||"(잘 안 들렸어요)"; const ok=!!(r.alts&&matches(g.text,r.alts,true));
