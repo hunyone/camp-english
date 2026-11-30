@@ -1551,8 +1551,8 @@
   {
    "id": "p1124s2",
    "lesson": "2026-11-24",
-   "text": "Tangerines are very yummy.",
-   "ko": "귤은 정말 맛있어요",
+   "text": "Oranges are very yummy.",
+   "ko": "오렌지는 정말 맛있어요",
    "url": null,
    "pri": true
   },
@@ -1561,8 +1561,8 @@
    "lesson": "2026-11-24",
    "base": "p1124s2",
    "stage": 1,
-   "text": "Tangerines are very sweet.",
-   "ko": "귤은 정말 달아요",
+   "text": "Oranges are very sweet.",
+   "ko": "오렌지는 정말 달아요",
    "url": null
   },
   {
@@ -1570,8 +1570,8 @@
    "lesson": "2026-11-24",
    "base": "p1124s2",
    "stage": 1,
-   "text": "Tangerines are very small.",
-   "ko": "귤은 정말 작아요",
+   "text": "Oranges are very small.",
+   "ko": "오렌지는 정말 작아요",
    "url": null
   },
   {
@@ -2715,13 +2715,13 @@
    "stage": 3,
    "lines": [
     {
-     "text": "Do you like tangerines?",
-     "ko": "귤 좋아해?",
+     "text": "Do you like oranges?",
+     "ko": "오렌지 좋아해?",
      "url": null
     },
     {
-     "text": "Yes, tangerines are very yummy.",
-     "ko": "네, 귤은 정말 맛있어요",
+     "text": "Yes, oranges are very yummy.",
+     "ko": "네, 오렌지는 정말 맛있어요",
      "url": null
     }
    ]
@@ -3397,12 +3397,10 @@
   {
    "id": "pm32",
    "lesson": "2026-11-24",
-   "text": "tangerine",
-   "ko": "귤",
+   "text": "orange",
+   "ko": "오렌지",
    "emoji": "🍊",
-   "near": [
-    "orange"
-   ],
+   "near": [],
    "url": null
   },
   {
