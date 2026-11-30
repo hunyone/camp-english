@@ -16,6 +16,10 @@
 .cwc{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:6px 12px;display:flex;align-items:center;gap:10px;font-size:21px;cursor:pointer;min-height:52px}
 .cwc.sel{border-color:var(--pine);background:var(--pine-soft)}.cwc.done{border-color:#5DBB8A;background:#E3F5EA}
 .cwc .e{font-size:30px}.cwc .k{flex:1;font-weight:700}.cwc .n{color:var(--muted);font-size:15px;width:52px;flex:none}
+.cwnums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.cwnums button{border:3px solid var(--line);background:var(--card);border-radius:14px;font-size:19px;font-weight:800;padding:6px 12px;color:var(--ink)}
+.cwnums button.sel{border-color:var(--pine);background:var(--pine-soft)}.cwnums button.done{border-color:#5DBB8A;background:#E3F5EA}
+.cwclue{background:var(--card);border:3px solid var(--pine);border-radius:22px;padding:12px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.cwclue .sc{font-size:84px;line-height:1.05}.cwx.port .cwclue .sc{font-size:64px}.cwclue .ds{font-size:22px;font-weight:700}.cwclue .se{font-size:27px;font-weight:800;color:var(--ink)}.cwclue .sk{font-size:17px;color:var(--muted)}
 .cwbtn{display:flex;gap:8px;justify-content:center}.cwbtn button{border:0;border-radius:14px;background:var(--pine-soft);color:var(--pine);font-size:19px;font-weight:700;padding:8px 14px}
 </style></head><body><title>서현이 영어 비밀 연구소</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -373,6 +377,13 @@ TALKS.forEach(t=>t.lines.forEach(l=>{ l.src_audio = l.b64 ? "data:audio/mpeg;bas
 // 전화영어 corner: sentences from 서현's phone-English classes (phone/phone.json in the repo)
 const PHONE=(DATA.phone&&DATA.phone.items)||[], PTALKS=(DATA.phone&&DATA.phone.talks)||[];
 PHONE.forEach(i=>{ i.src="phone"; i.src_audio=i.url; byId[i.id]=i; });
+// dad 2026-11-30: interesting / amazing / exciting got mixed up ("재미있어요" vs "신나요") → each Korean line names its feeling
+const FEELKO={"It is interesting.":"🤔 그거 흥미로워요. 더 알고 싶어요!","Is it interesting?":"🤔 그거 흥미롭니? 더 알고 싶어?","It is not interesting.":"😐 그거 안 흥미로워요.",
+  "It is amazing!":"🤩 그거 놀라워요! 우와!","Is it amazing?":"🤩 그거 놀랍니? 우와 해?","It is not amazing.":"😐 그거 안 놀라워요.",
+  "It is exciting!":"🎢 그거 신나요! 두근두근!","Is it exciting?":"🎢 그거 신나니? 두근두근해?","It is not exciting.":"😐 그거 안 신나요."};
+ITEMS.concat(PHONE).forEach(i=>{ if(FEELKO[i.text]) i.ko=FEELKO[i.text];
+  // dad 2026-11-30: Korean prompts end with a period, or a question mark for questions
+  if(i.ko&&!/[.?!~…)]$/.test(i.ko.trim())) i.ko=i.ko.trim()+(/\?$/.test(i.text)?"?":"."); });
 PTALKS.forEach(t=>{ t.src="phone"; t.lines.forEach(l=>l.src_audio=l.url); talkById[t.id]=t; });
 const PHONE_UNITS=2, PHONE_SAY=10, PHONE_TALK=1, TENSE_N=2;
 // dad 2026-11-19: about 20 minutes a day, half 천일문 and half 전화영어 (minutes, estimated per card)
@@ -422,8 +433,14 @@ const xpand=t=>t.replace(/\bI'm\b/g,"I am").replace(/\b(You|We|They)'re\b/g,"$1 
 const BE=[], QF=[]; // dad 2026-11-21: "It ( ? ) a secret." was the hardest blank; and she says "This is delicious?" for "Is this delicious?"
 ITEMS.filter(i=>i.src==="book"&&!/[?]/.test(i.text)).forEach(i=>{ const t=xpand(i.text), m=t.match(/^(I|You|He|She|It|This|That|There|We|They) (am|is|are) (?!not\b)(.+)[.!]$/); if(!m) return;
   BE.push({id:"be:"+i.id,base:i.id,subj:m[1],be:m[2],rest:m[3],full:`${m[1]} ${m[2]} ${m[3]}.`,ko:i.ko,emoji:i.emoji||""});
-  if(m[1]!=="I"&&m[1]!=="There") QF.push({id:"qf:"+i.id,base:i.id,stmt:`${m[1]} ${m[2]} ${m[3]}.`,q:`${m[2][0].toUpperCase()+m[2].slice(1)} ${m[1].toLowerCase()} ${m[3]}?`,subj:m[1],be:m[2],ko:i.ko.replace(/[.!]?$/,"?"),emoji:i.emoji||""}); });
+  if(m[1]!=="I"&&m[1]!=="There") QF.push({id:"qf:"+i.id,base:i.id,stmt:`${m[1]} ${m[2]} ${m[3]}.`,q:`${m[2][0].toUpperCase()+m[2].slice(1)} ${m[1].toLowerCase()} ${m[3]}?`,subj:m[1],be:m[2],ko:FEELKO[`${m[2][0].toUpperCase()+m[2].slice(1)} ${m[1].toLowerCase()} ${m[3]}?`]||i.ko.replace(/[.!]?$/,"?"),emoji:i.emoji||""}); });
 const BEZ=Object.fromEntries(BE.map(x=>[x.id,x])), QZ=Object.fromEntries(QF.map(x=>[x.id,x]));
+// dad 2026-11-30: 🤔 interesting / 🎢 exciting / 🤩 amazing — learn the feeling from a picture first (2 choices, then all 3)
+const FEELW={interesting:{e:"🤔",ko:"궁금해! 더 알고 싶어",s:"It is interesting."},exciting:{e:"🎢",ko:"두근두근 신나!",s:"It is exciting!"},amazing:{e:"🤩",ko:"우와! 놀라워!",s:"It is amazing!"}};
+const FEEL=[["fe0","interesting","📚🦕","공룡 책을 읽어요. 다음 쪽이 궁금해요!"],["fe1","interesting","🔭🌙","망원경으로 달을 봐요. 더 알고 싶어요!"],["fe2","interesting","🐜🔍","개미들이 줄지어 가요. 계속 보고 싶어요!"],["fe3","interesting","🧪🫧","과학 실험을 해요. 어떻게 될지 궁금해요!"],
+  ["fe4","exciting","🎢😆","롤러코스터 출발 직전! 가슴이 두근두근!"],["fe5","exciting","🎒✈️","내일 캐나다 캠프에 가요! 두근두근!"],["fe6","exciting","🎁🎂","생일 선물 열기 직전! 두근두근!"],["fe7","exciting","⚽🥅","내가 골을 넣을 것 같아요! 두근두근!"],
+  ["fe8","amazing","🎩🐇","마술사 모자에서 토끼가 쏙! 우와!"],["fe9","amazing","🎆🌃","밤하늘에 불꽃놀이가 펑! 우와!"],["fe10","amazing","🌈⛰️","하늘에 엄청 큰 무지개! 우와!"],["fe11","amazing","🐋🌊","바다에서 고래가 점프! 우와!"]]
+  .map(([id,w,e,ko])=>({id,w,e,ko})); const FZ=Object.fromEntries(FEEL.map(x=>[x.id,x]));
 const metOnly=L0=>{ const m=L0.filter(x=>S.items[x.base]); return m.length>=3?m:L0.filter(x=>byId[x.base]&&byId[x.base].week<=Math.max(1,S.bookWeek)); };
 const isPhoneDay=()=>S.phoneOnly===todayStr(); // "전화영어만" day: no book cards (dad 2026-11-17)
 // Phone sentences repeat as patterns (dad 2026-11-13): base sentence, then stage 1 (swap the last word), stage 2 (swap who), stage 3 (question & answer).
@@ -469,7 +486,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="11/24-4"; // shown on home (under the chips) and in the parent screen
+const APPV="11/30-1"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
@@ -582,6 +599,12 @@ const SAME=[["restroom","toilet","washroom","bathroom"],["mom","mommy","mother",
 const SMALL=new Set(["a","an","the"]);
 const NUMW=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
 function sameWords(T,H){ return H.map(w=>{ for(const g of SAME){ if(g.includes(w)){ const t=T.find(x=>g.includes(x)); if(t) return t; } } return w; }); }
+// dad 2026-11-30: sentences he marked right get easy grading: any of the guesses, 3 of 4 meaning words in order, same yes/no/not
+function easyMatch(target,alts){ const T=toks(target), core=T.filter(w=>!SMALL.has(w)); if(!core.length) return false;
+  return (alts||[]).slice(0,5).some(a=>{ const H=sameWords(T,fixPron(T,toks(String(a).replace(/\b(\d+)\b/g,(m,d)=>NUMW[+d]||m)))).filter(w=>!SMALL.has(w));
+    if(T.includes("not")!==H.includes("not")||T.some(w=>NEG.has(w))!==H.some(w=>NEG.has(w))) return false;
+    if(QSTART.has(T[0])&&!H.includes(T[0])) return false;
+    return lcs(core,H)>=Math.max(1,Math.ceil(core.length*.75)); }); }
 function matches(target,alts,allowIt){
   let T=toks(target);
   for(const alt0 of (alts||[]).slice(0,1)){ // only the recognizer's first guess (others made wrong answers pass)
@@ -806,9 +829,11 @@ function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.fi
   const ow=TALKS.filter(t=>t.week<w&&!cw.includes(t)).sort((a,b)=>{ const sa=S.talks[a.id], sb=S.talks[b.id], r=s=>!s?2:s.recentWrong>0?0:s.due<=today?1:3; return r(sa)-r(sb)||(tl(sa)<tl(sb)?-1:1); });
   const TK2=cw.filter(t=>!S.talks[t.id]||S.talks[t.id].last!==y).concat(cw,ow).filter((t,k,a)=>a.indexOf(t)===k).slice(0,2).map(t=>({type:"talk",id:t.id}));
   const N=news.map(i=>({type:"say",id:i.id,fresh:true}));
-  return [GM[0],N[0],rv[0],N[1],WHO[0],rv[1],N[2],TF[0],rv[2],N[3],rv[3],OLD[0],OLD[1],TK2[0],TK2[1]].filter(Boolean); }
+  // dad 2026-11-30: feeling pictures, 2 a day once week 9's interesting/amazing/exciting have been met; after 6 right first tries in the 3-choice stage, 1 a day
+  const fm=["w9s2","w9s3","w9s7"].some(id=>S.items[id]), FL=fm?notRecent(FEEL,(S.feelOK||0)>=6?1:2).map(x=>({type:"pick",kind:"feel",id:x.id})):[];
+  return [GM[0],N[0],rv[0],FL[0],N[1],WHO[0],rv[1],N[2],TF[0],rv[2],FL[1],N[3],rv[3],OLD[0],OLD[1],TK2[0],TK2[1]].filter(Boolean); }
 // dad 2026-11-22: 대분류(주차) › 중분류(구역) › 소분류(카드 종류) — one name for every card
-const GAMENM={wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",tt:"가까울까, 멀까?"};
+const GAMENM={wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",feel:"어떤 기분일까? (interesting·exciting·amazing)",tt:"가까울까, 멀까?"};
 function catOf(c){ const it=byId[c.id], ph=c.phone||(it&&it.src==="phone")||(c.type==="talk"&&talkById[c.id]&&talkById[c.id].src==="phone");
   const mid=ph?"📞 전화영어":"📘 천일문"; let sub;
   if(c.type==="talk") sub=ph?"선생님 질문 대화":"책 대화";
@@ -1201,7 +1226,7 @@ function renderHome(){
   let mission;
   const wrLeft=wrOn()&&wrRec().last!==today&&(doneToday()||(S.spk&&S.spk.date===today)); // dad 2026-11-20: one mission straight through, no extra buttons
   if(wrLeft) mission=`<div class="mission"><h2>오늘의 미션 · 이어서 하기</h2><div class="plan">말하기 끝! 👏 이제 🔤 단어 + 📖 읽기만 하면 돼요</div><button class="go" id="wrstart">이어서 하기 ▶</button></div>`;
-  else if(doneToday()) mission=`<div class="mission done"><div class="spark" aria-hidden="true">✨ 🌟 ✨</div><h2>야호! 오늘 미션 성공! 🎉</h2><div class="donerow"><span class="donestk">${h(S.days[today].sticker)}</span><div class="done-msg">새 스티커를 받았어요!<br>서현이 최고! 💜 내일 또 만나요</div></div><div class="sub">오늘 배운 문장을 아빠한테 영어로 자랑해 봐요.</div><div style="display:flex;justify-content:center;margin-top:10px">${cwBonusBtn()}</div></div>`;
+  else if(doneToday()) mission=`<div class="mission done"><div class="spark" aria-hidden="true">✨ 🌟 ✨</div><h2>야호! 오늘 미션 성공! 🎉</h2>${S.days[today].pend?`<div class="donerow"><span class="donestk">🎁</span><div class="done-msg">보너스 낱말퀴즈를 다 풀면<br>스티커를 골라 붙여요!</div></div>`:`<div class="donerow"><span class="donestk">${h(S.days[today].sticker)}</span><div class="done-msg">새 스티커를 받았어요!<br>서현이 최고! 💜 내일 또 만나요</div></div>`}<div class="sub">오늘 배운 문장을 아빠한테 영어로 자랑해 봐요.</div><div style="display:flex;justify-content:center;margin-top:10px">${cwBonusBtn()}</div></div>`;
   else if(!q.some(c=>c.type!=="tip")) mission=`<div class="mission"><h2>오늘은 할 게 없어요</h2><div class="sub">내일 다시 와요!</div></div>`;
   else {
     const w=curWeek(), ss=S.session, resume=ss&&ss.qv===QV&&ss.date===today&&ss.week===w&&ss.i>0&&ss.i<ss.queue.length;
@@ -1263,6 +1288,8 @@ function enterCard(){
   if(c.type==="pick"&&c.kind==="can"){ const x=CZ[c.id]; const yes=Math.random()<.5; c.right=`I ${yes?"can":"can't"} ${x.verb}.`; c.opts=[`I can ${x.verb}.`,`I can't ${x.verb}.`]; return; }
   if(c.type==="pick"&&c.kind==="be"){ const x=BEZ[c.id]; c.right=x.full; c.opts=["am","is","are"].map(v=>`${x.subj} ${v} ${x.rest}.`); return; }
   if(c.type==="pick"&&c.kind==="qf"){ const x=QZ[c.id]; c.right=x.q; c.st.echo=true; c.st.tries=0; setTimeout(()=>{ if(view==="lesson"&&cur()===c&&speechOK) act(c,"mic"); },900); return; }
+  if(c.type==="pick"&&c.kind==="feel"){ const x=FZ[c.id], all=Object.keys(FEELW); c.right=FEELW[x.w].s;
+    c.opts=((S.feelN||0)<4?shuffle([x.w,pickOne(all.filter(w=>w!==x.w))]):shuffle(all)).map(w=>FEELW[w].s); return; }
   if(c.type==="pick"&&c.kind==="an"){ const x=AZ[c.id]; c.right=`I have ${x.an?"an":"a"} ${x.word}.`; c.opts=[`I have a ${x.word}.`,`I have an ${x.word}.`]; return; }
   if(c.type==="pick"&&c.kind==="where"){ const g=GZ[c.id]; c.right=g.place; c.opts=["in","on","under"]; return; }
   if(c.type==="pick"&&c.kind==="grab"){ c.st.phase=0; c.opts=shuffle([c.id,...shuffle(TAKE.filter(x=>x.id!==c.id&&x.emoji!==TK[c.id].emoji)).slice(0,2).map(x=>x.id)]); return; }
@@ -1353,7 +1380,7 @@ function micBlock(c,label){
   if(!speechOK) return `<div class="hint">${label}</div>
     <div class="typein"><input id="sayin" type="text" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="여기를 누르고 키보드 🎤 로 말해요"><button class="big next" data-act="mic">확인</button></div>
     <div class="heard">${c.st.heard?`이렇게 들렸어요: <b>${h(c.st.heard)}</b>`:""}</div>`;
-  return `<button class="mic ${c.st.listening?"on":""}" data-act="mic" aria-label="말하기">${POODLE}</button><div class="heard">${c.st.heard?`이렇게 들렸어요: <b>${h(c.st.heard)}</b>`:""}</div>${micBusy&&!c.st.listening?`<div class="again">마이크를 다른 앱(줌 등)이 쓰고 있어요. 그 앱을 끄고 다시 눌러 주세요.</div>`:""}${!micBusy&&c.st.tries>=3&&!c.st.fb&&c.st.tgt?`<div class="coach">🐩 ${h(coachMsg(c.st.tgt,c.st.raw))}</div>`:!micBusy&&c.st.tries>0&&!c.st.fb&&!c.st.listening?`<div class="again">앗, 다시 한 번 말해 봐요!</div>`:""}`;
+  return `<button class="mic ${c.st.listening?"on":""}" data-act="mic" aria-label="말하기">${POODLE}</button><div class="heard">${c.st.heard?`이렇게 들렸어요: <b>${h(c.st.heard)}</b>`:""}</div>${c.st.feelHint&&!c.st.fb?`<div class="coach">🐩 ${h(c.st.feelHint)}</div>`:""}${micBusy&&!c.st.listening?`<div class="again">마이크를 다른 앱(줌 등)이 쓰고 있어요. 그 앱을 끄고 다시 눌러 주세요.</div>`:""}${!micBusy&&c.st.tries>=3&&!c.st.fb&&c.st.tgt?`<div class="coach">🐩 ${h(coachMsg(c.st.tgt,c.st.raw))}</div>`:!micBusy&&c.st.tries>0&&!c.st.fb&&!c.st.listening?`<div class="again">앗, 다시 한 번 말해 봐요!</div>`:""}`;
 }
 const wkey=w=>w.toLowerCase().replace(/[^a-z']/g,"");
 function blankOf(it){ // blank the word(s) the pattern swaps: compare with the base sentence (or its first drill)
@@ -1452,9 +1479,9 @@ function talkBody(c){
      ${micBlock(c,"마이크를 터치하고 영어로 말해 봐요!")}${helpRow(c,meSay.text,"hintTalk")}`;
 }
 // dad 2026-11-19: every tap/pick game ends with the whole sentence, heard and said aloud once
-const ECHO=new Set(["where","tense","wm","hs","tt","can","an","be","qf"]);
+const ECHO=new Set(["where","tense","wm","hs","tt","can","an","be","qf","feel"]);
 function echoText(c){ if(c.kind==="where") return GZ[c.id].text; if(c.kind==="wm") return MZ[c.id].text; return c.right; }
-function echoPlay(c){ if(c.kind==="where"){ const g=GZ[c.id]; return playSrc(g.id,g.url,g.text); } if(c.kind==="tense"){ const z=TZ[c.id]; return playSrc(z.id,z.url,z.right); } if(c.kind==="wm"){ const m=MZ[c.id]; return playSrc(m.id,m.url,m.text); } return playSrc("pick",null,c.right); }
+function echoPlay(c){ if(c.kind==="where"){ const g=GZ[c.id]; return playSrc(g.id,g.url,g.text); } if(c.kind==="tense"){ const z=TZ[c.id]; return playSrc(z.id,z.url,z.right); } if(c.kind==="wm"){ const m=MZ[c.id]; return playSrc(m.id,m.url,m.text); } if(c.kind==="feel"){ const it=ITEMS.find(i=>i.text===c.right); if(it) return playItem(it); } return playSrc("pick",null,c.right); }
 function echoBlock(c,extra){ return `<div class="en">${h(echoText(c))}</div>${extra||""}${c.st.echoOk?"따라 말하기 성공! 💖":micBlock(c,c.kind==="wm"?"따라 말해 봐요!":"문장으로 따라 말해 봐요!")}<div class="btns"><button class="big soft" data-act="playe">🔊 다시 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
 function pickBody(c){
   const done=c.st.fb;
@@ -1489,6 +1516,10 @@ function pickBody(c){
     return `<div class="tags"><span class="tag">👂 할 수 있대요? 못 한대요?</span></div><div class="pic"><span>${x.emoji}</span></div><div class="ko big">${h(x.ko)}</div>${done?"":`<div class="ko">잘 듣고 골라요! <b>can</b> 은 짧게, <b>can't</b> 는 길고 세게</div>`}
       ${done?"":`<div class="opts">${c.opts.map((o,k)=>`<button class="opt" data-pick="${k}">${k?"❌ 못 해요":"⭕ 할 수 있어요"}</button>`).join("")}</div><div class="btns"><button class="big soft" data-act="playe">🔊 다시 듣기</button></div>`}
       ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗! 다시 들어 봐요"}${echoBlock(c,`<small>${/can't/.test(c.right)?"can't = 못 해요":"can = 할 수 있어요"}</small>`)}</div>`:""}`; }
+  if(c.kind==="feel"){ const x=FZ[c.id], fw=o=>Object.keys(FEELW).find(w=>FEELW[w].s===o), tr=c.st.tried||[];
+    return `<div class="pic" style="font-size:110px;line-height:1.1">${x.e}</div><div class="ko big">${h(x.ko)}</div>${done?"":`<div class="hint">${tr.length?"앗, 다시 골라 봐요! 🤔":"이럴 때 기분은 뭘까?"}</div>`}
+      ${done?"":`<div class="opts">${c.opts.map((o,k)=>{ const w=fw(o), no=tr.includes(k); return `<button class="opt ${no?"no":""}" data-pick="${k}" ${no?"disabled":""}><span style="font-size:34px">${FEELW[w].e}</span> <b>${w}</b><small style="display:block;font-size:17px;color:var(--muted)">${FEELW[w].ko}</small></button>`; }).join("")}</div>`}
+      ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"이건 "+FEELW[x.w].e+" "+x.w+" 이에요"}${echoBlock(c,`<small>${FEELW[x.w].e} ${x.w} = ${FEELW[x.w].ko}</small>`)}</div>`:""}`; }
   if(c.kind==="be"){ const x=BEZ[c.id];
     return `<div class="tags"><span class="tag">🧩 am · is · are 넣기</span></div>${x.emoji?`<div class="pic"><span>${h(x.emoji)}</span></div>`:""}<div class="ko big">${h(x.ko)}</div>${done?"":`<div class="en blankline">${h(x.subj)} ___ ${h(x.rest)}.</div><div class="ko">한국말 '~이에요, ~해요' 안에 숨어 있는 말이에요</div>`}
       ${done?"":`<div class="opts">${c.opts.map((o,k)=>`<button class="opt" data-pick="${k}">${["am","is","are"][k]}</button>`).join("")}</div>`}
@@ -1534,6 +1565,8 @@ function bindCard(c){
     c.st.fb=ok?"good":"bad"; srs(S.talks,c.id,ok&&!tr.length); ok?chime():buzz(); c.st.echo=true; render(); // dad 2026-11-17: time to say the answer aloud before moving on
     playLine(t,1).then(()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk) act(c,"mic"); },350)); });
   app.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ const k=+b.dataset.pick; c.st.chosen=k; const ok=c.opts[k]===c.right;
+    if(c.kind==="feel"&&!ok&&!(c.st.tried||[]).length){ (c.st.tried=[]).push(k); c.st.firstTry=false; buzz(); render(); return; }
+    if(c.kind==="feel"){ const first=ok&&!(c.st.tried||[]).length; if(first){ S.feelN=(S.feelN||0)+1; if(c.opts.length===3) S.feelOK=(S.feelOK||0)+1; } srs(S.items,c.id,first); }
     if(c.kind==="where"&&!ok&&!(c.st.tried||[]).length){ (c.st.tried=[]).push(k); c.st.firstTry=false; buzz(); render(); return; } // dad 2026-11-24: one more try
     c.st.fb=ok?"good":"bad"; ok?chime():buzz(); render();
     if(c.kind==="tense"||c.kind==="wm"||c.kind==="can"||c.kind==="an"||c.kind==="be") srs(S.items,c.id,ok);
@@ -1592,8 +1625,11 @@ async function act(c,a){
       const target= step==="answer" ? it.q[c.st.yes?0:1] : (it.match||it.text);
       c.st.heard=(r.alts&&r.alts[0])||c.st.raw||"(잘 안 들렸어요)"; if(r.alts&&r.alts[0]){ c.st.raw=r.alts[0]; c.st.tgt=target; }
       const targets= step==="answer" ? [target].concat(it.qfull?[it.qfull[c.st.yes?0:1],(c.st.yes?"Yes, ":"No, ")+it.qfull[c.st.yes?0:1]]:[]) : [target];
-      const okSay=!!(r.alts&&targets.some(tg=>matches(tg,r.alts,it.week===6))); if(r.alts&&r.alts.length) logHeard(it.text,r.alts,okSay);
+      const okSay=!!(r.alts&&targets.some(tg=>matches(tg,r.alts,it.week===6)||(S.easy&&S.easy[c.id]&&easyMatch(tg,r.alts)))); if(r.alts&&r.alts.length) logHeard(it.text,r.alts,okSay);
       if(okSay){ c.st.fb="good"; chime(); render(); if(/^r\d$/.test(step)&&c.st.step<c.steps.length-1){ autoNext(c,null,900); return; } autoNext(c,new Promise(r=>setTimeout(r,350)).then(()=>playItem(it)),2200); return; }
+      // dad 2026-11-30: said a sibling feeling word (exciting for amazing…) → no buzz the first time, the app names the right feeling and plays it
+      const fw=Object.keys(FEELW).find(w=>toks(target).includes(w)), hw=fw&&r.alts&&Object.keys(FEELW).find(w=>w!==fw&&toks(r.alts[0]||"").includes(w));
+      if(hw&&!c.st.feelHint){ c.st.feelHint=`거의 맞았어요! 이건 ${FEELW[hw].e} ${hw} 말고 ${FEELW[fw].e} ${fw} (${FEELW[fw].ko}) 예요`; render(); await playItem(it); if(cur()===c&&!c.st.fb&&!c.st.listening&&!document.hidden&&speechOK) setTimeout(()=>act(c,"mic"),400); return; }
       if(r.alts&&r.alts.length){ c.st.tries++; buzz(); }
       render();
       if(speechOK&&!r.aborted) setTimeout(()=>{ if(cur()===c&&!c.st.fb&&!c.st.listening&&!document.hidden) act(c,"mic"); },700);
@@ -1689,7 +1725,8 @@ function finishLesson(){ logCards();
 }
 function finalizeDay(n,wrong,wk,secs){ const today=todayStr(), owned=new Set(S.stickers), choices=STICKERS.filter(s=>!owned.has(s));
   const opts=shuffle(choices.length>=3?choices:STICKERS).slice(0,3), pick=opts[0]; if(!L) L={}; L.stkOpts=opts; W=null;
-  if(!S.days[today]){ S.days[today]={sticker:pick,n,wrong,week:wk,secs}; S.stickers.push(pick); }
+  // dad 2026-11-30: the sticker comes after the 🎁 보너스 낱말퀴즈 (if a board can't be made, right away as before)
+  if(!S.days[today]){ if(cwRec()){ S.days[today]={sticker:"🎁",pend:opts,n,wrong,week:wk,secs}; L.stkOpts=null; } else { S.days[today]={sticker:pick,n,wrong,week:wk,secs}; S.stickers.push(pick); } }
   save(); view="finish"; render(); fanfare();
 }
 function confetti(){
@@ -1706,15 +1743,88 @@ const MILES=[3,5,7,10,14,21,30,50,100];
 function streakBox(){ const n=streak(), today=todayStr(), dt=new Date(today+"T00:00:00"), mon=addDays(today,-((dt.getDay()+6)%7)), nx=MILES.find(m=>m>n);
   const cells=["월","화","수","목","금","토","일"].map((nm,k)=>{ const d=addDays(mon,k), x=S.days[d]; return `<div class="wkc ${d===today?"tdy":""} ${x?"on":""}"><span>${x?h(x.sticker||"⭐"):d<today?"·":""}</span><b>${nm}</b></div>`; }).join("");
   return `<div class="stk"><div class="stkn">🔥 ${n}일 연속!</div><div class="wkrow">${cells}</div><div class="stkm">${MILES.includes(n)?`🏅 ${n}일 연속 달성! `:""}${nx?`${nx}일 연속까지 ${nx-n}일 남았어요!`:""}</div></div>`; }
+function stkGive(){ const d=S.days[todayStr()]; if(!d||!d.pend) return; const o=d.pend; delete d.pend; d.sticker=o[0]; S.stickers.push(o[0]); if(!L) L={}; L.stkOpts=o; L.stkPicked=false; save(); }
 function renderFinish(){
   const d=S.days[todayStr()];
-  app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div>${L&&L.stkOpts?`<h2>야호! 미션 성공!</h2><div class="cheer">마음에 드는 스티커를 골라요!</div><div class="pickstk">${L.stkOpts.map(x=>`<button class="${x===d.sticker&&L.stkPicked?"on":""}" data-stk="${x}">${x}</button>`).join("")}</div>`:`<div class="bigsticker">${h(d.sticker)}</div><h2>야호! 미션 성공!</h2>`}<div class="cheer">서현이 정말 대단해요! 💜</div>${streakBox()}${cwBonusBtn()}<button class="big next" id="home">스티커 붙이러 가기 ✨</button></div>`;
+  if(d&&d.pend){ app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div><h2>야호! 미션 성공!</h2><div class="cheer">서현이 정말 대단해요! 💜</div>${streakBox()}<div class="cheer">🎁 보너스 낱말퀴즈를 다 풀면 스티커를 골라요!</div>${cwBonusBtn()}</div>`;
+    confetti(); cwBind(); return; }
+  app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div>${L&&L.stkOpts?`<h2>야호! 미션 성공!</h2><div class="cheer">마음에 드는 스티커를 골라요!</div><div class="pickstk">${L.stkOpts.map(x=>`<button class="${x===d.sticker&&L.stkPicked?"on":""}" data-stk="${x}">${x}</button>`).join("")}</div>`:`<div class="bigsticker">${h(d.sticker)}</div><h2>야호! 미션 성공!</h2>`}<div class="cheer">서현이 정말 대단해요! 💜</div>${L&&L.stkOpts?"":streakBox()}${L&&L.stkOpts?"":cwBonusBtn()}<button class="big next" id="home">스티커 붙이러 가기 ✨</button></div>`;
   confetti(); cwBind();
   document.getElementById("home").onclick=()=>{view="home";render();};
   app.querySelectorAll("[data-stk]").forEach(b=>b.onclick=()=>{ const x=b.dataset.stk; const k=S.stickers.lastIndexOf(d.sticker); if(k>=0) S.stickers[k]=x; d.sticker=x; L.stkPicked=true; save(); app.querySelectorAll("[data-stk]").forEach(y=>y.classList.toggle("on",y===b)); chime(true); });
 }
 
 // ---------- 🧩 bonus 낱말퀴즈 (dad 2026-11-24: after the mission, 5 words a day, always 1 sight word) ----------
+const CWX={
+cup:["🥤☕","물이나 우유를 담아서 마시는 작은 그릇","I drink milk from a ___.","나는 컵으로 우유를 마셔요."],
+juice:["🧃🍊","오렌지나 사과를 꾹 짜서 만든 달콤한 음료","I drink orange ___.","나는 오렌지 주스를 마셔요."],
+pizza:["🍕🧀","동그랗고 치즈가 쭉 늘어나는 음식, 세모로 잘라 먹어요","I like cheese ___.","나는 치즈 피자를 좋아해요."],
+hat:["🧢☀️","햇볕을 가리려고 머리에 쓰는 것","I put on my ___.","나는 모자를 써요."],
+map:["🗺️📍","길을 찾을 때 펼쳐 보는 그림 종이","Look at the ___.","지도를 봐요."],
+tent:["⛺🏕️","캠핑 가서 밤에 그 안에서 자는 천 집","We sleep in a ___.","우리는 텐트에서 자요."],
+lake:["🏞️🦆","산속에 물이 가득 고여 있는 넓은 곳, 오리가 놀아요","We swim in the ___.","우리는 호수에서 수영해요."],
+happy:["😊🎈","선물을 받았을 때처럼 웃음이 나는 기분","I am ___.","나는 기뻐요."],
+tired:["😴🛌","많이 놀아서 졸리고 힘이 없는 기분","I am ___.","나는 피곤해요."],
+scared:["😨👻","귀신을 보면 무섭고 떨리는 기분","I am ___.","나는 무서워요."],
+sick:["🤒🤧","열이 나고 콜록콜록, 병원에 가야 해요","I feel ___.","나는 아파요."],
+water:["💧🚰","목마를 때 꿀꺽 마시는 투명한 것","I drink ___.","나는 물을 마셔요."],
+jacket:["🧥🍂","추울 때 옷 위에 입는 겉옷","Put on your ___.","외투를 입어요."],
+shoes:["👟👣","밖에 나갈 때 두 발에 신는 것","Where are my ___?","내 신발 어디 있어요?"],
+cereal:["🥣🥛","아침에 우유를 부어서 숟가락으로 먹는 바삭한 것","I eat ___ with milk.","나는 우유에 시리얼을 먹어요."],
+friend:["🧑‍🤝‍🧑💕","같이 놀고 같이 웃는 사이","She is my best ___.","그 애는 내 제일 친한 친구예요."],
+bike:["🚲🛞","바퀴가 두 개, 페달을 밟아서 타요","I ride my ___.","나는 자전거를 타요."],
+swim:["🏊🌊","물속에서 팔다리를 저어 앞으로 가요","I can ___.","나는 수영할 수 있어요."],
+rain:["🌧️☔","하늘에서 물방울이 똑똑 떨어져요, 우산이 필요해요","I see the ___.","비가 보여요."],
+cold:["🥶❄️","눈 오는 날 몸이 덜덜 떨려요","I am ___.","나는 추워요."],
+hot:["🥵☀️","여름에 땀이 뻘뻘 나요","It is ___.","더워요."],
+hungry:["🤤🍔","밥 먹을 시간! 배에서 꼬르륵 소리가 나요","I am ___.","나는 배고파요."],
+bed:["🛏️🌙","밤에 누워서 쿨쿨 자는 곳","I go to ___.","나는 자러 가요."],
+fire:["🔥🏕️","캠핑에서 나무를 태워 따뜻하게 하는 것, 마시멜로를 구워요","Let's sit by the ___.","모닥불 옆에 앉자."],
+canoe:["🛶🏞️","노를 저어 호수를 건너는 길쭉한 작은 배","I paddle a ___.","나는 카누 노를 저어요."],
+bug:["🐛🐜","풀숲에 사는 작은 꿈틀이, 다리가 많아요","There is a ___!","벌레가 있어요!"],
+bee:["🐝🌼","노랗고 까만 줄무늬, 윙윙 날아서 꿀을 모아요","There is a ___!","벌이 있어요!"],
+towel:["🛁🧺","씻고 나서 몸의 물기를 닦는 천","I need a ___.","수건이 필요해요."],
+boat:["⛵🌊","물 위에 둥둥 떠서 사람을 태우고 가요","We are on a ___.","우리는 배 위에 있어요."],
+forest:["🌲🌳","나무가 아주아주 많은 곳, 다람쥐가 살아요","Let's walk in the ___.","숲에서 걷자."],
+walk:["🚶👣","다리로 한 발 한 발 천천히 가요","We ___ to school.","우리는 걸어서 학교에 가요."],
+jump:["🦘⬆️","캥거루처럼 두 발로 폴짝 위로 뛰어올라요","I can ___ high.","나는 높이 뛸 수 있어요."],
+hill:["⛰️🌄","산보다 작고 동그랗게 솟은 땅","We walk up the ___.","우리는 언덕을 걸어 올라가요."],
+look:["👀🔍","눈으로 쳐다봐요","___ at me!","나를 봐!"],
+read:["📖👧","책에 있는 글자를 눈으로 따라가며 읽어요","I ___ a book.","나는 책을 읽어요."],
+big:["🐘🏔️","코끼리처럼 아주 커요 (작은 것의 반대)","The elephant is ___.","코끼리는 커요."],
+little:["🐭🐣","생쥐처럼 아주 작아요 (큰 것의 반대)","The mouse is ___.","생쥐는 작아요."],
+eat:["🍽️😋","입에 넣고 냠냠 씹어요","I ___ an apple.","나는 사과를 먹어요."],
+sit:["🪑🧘","의자에 엉덩이를 대고 앉아요","Please ___ down.","앉아 주세요."],
+run:["🏃💨","아주 빨리 달려가요, 걷기보다 빨라요","I can ___ fast.","나는 빨리 달릴 수 있어요."],
+pull:["🪢💪","줄다리기처럼 내 쪽으로 힘껏 끌어당겨요","___ the rope!","줄을 당겨요!"],
+draw:["✏️🖼️","연필로 종이에 그림을 그려요","I ___ a cat.","나는 고양이를 그려요."],
+dog:["🐕🦴","멍멍! 꼬리를 흔드는 동물","The ___ says woof.","강아지는 멍멍 해요."],
+milk:["🥛🐄","소한테서 나오는 하얀 음료","I drink ___.","나는 우유를 마셔요."],
+cat:["🐈🐟","야옹! 생선을 좋아하는 동물","The ___ says meow.","고양이는 야옹 해요."],
+car:["🚗🛞","바퀴 네 개, 아빠가 운전해요","Dad drives the ___.","아빠가 자동차를 운전해요."],
+house:["🏠👨‍👩‍👧","우리 가족이 같이 사는 곳","This is my ___.","여기가 우리 집이에요."],
+flower:["🌸🌷","봄에 피는 예쁜 것, 좋은 냄새가 나요","I like this ___.","나는 이 꽃이 좋아요."],
+bus:["🚌🚏","정류장에서 많은 사람이 같이 타는 큰 차","I take the ___.","나는 버스를 타요."],
+fish:["🐟🌊","물속에서 지느러미로 헤엄쳐요","A ___ can swim.","물고기는 헤엄칠 수 있어요."],
+tree:["🌳🍃","키가 크고 잎이 많아요, 새가 앉아요","A bird is in the ___.","새가 나무에 있어요."],
+pig:["🐷🐽","꿀꿀! 코가 동그랗고 분홍색인 동물","The ___ says oink.","돼지는 꿀꿀 해요."],
+apple:["🍎🌳","빨갛고 동그란 과일, 아삭아삭","I eat an ___.","나는 사과를 먹어요."],
+cake:["🍰🎂","생일에 촛불을 꽂는 달콤한 빵","Happy birthday! Here is a ___.","생일 축하해! 케이크 여기 있어."],
+cow:["🐄🥛","음메! 우유를 주는 동물","The ___ says moo.","소는 음메 해요."],
+farm:["🚜🐄","소, 돼지, 닭이 사는 시골 농장","The cow lives on a ___.","소는 농장에 살아요."],
+sea:["🌊🐳","파도가 철썩, 고래가 사는 아주 넓은 짠물","I swim in the ___.","나는 바다에서 수영해요."],
+train:["🚂🛤️","칙칙폭폭, 기찻길 위로 길게 달려요","I see a long ___.","긴 기차가 보여요."],
+toy:["🧸🪀","가지고 노는 인형이나 장난감","This is my ___.","이건 내 장난감이에요."],
+sun:["☀️😎","낮에 하늘에서 반짝 빛나는 것","The ___ is hot.","해가 뜨거워요."],
+tea:["🍵🫖","뜨거운 물에 잎을 우려서 마시는 것","Mom drinks ___.","엄마는 차를 마셔요."],
+ball:["⚽🏀","동그래서 차고 던지고 굴려요","Kick the ___!","공을 차요!"],
+rabbit:["🐇🥕","귀가 길고 깡충깡충, 당근을 좋아해요","The ___ likes carrots.","토끼는 당근을 좋아해요."],
+shop:["🏪🛒","돈을 내고 물건을 사는 곳","Let's go to the ___.","가게에 가자."],
+chair:["🪑🧍","앉을 때 쓰는 다리 네 개짜리 가구","I sit on a ___.","나는 의자에 앉아요."],
+boy:["👦⚽","남자아이 (도현이처럼)","He is a ___.","그는 남자아이예요."],
+girl:["👧🎀","여자아이 (서현이처럼)","I am a ___.","나는 여자아이예요."],
+school:["🏫🎒","가방 메고 친구들이랑 공부하러 가는 곳","I go to ___.","나는 학교에 가요."],
+street:["🛣️🚗","자동차가 다니는 길, 건널 때 조심해요","Look at the ___.","길을 봐요."]};
 const CWDICT=(()=>{ const d={}; LIFE.concat(BOOKW).forEach(x=>{ if(x&&x.w&&x.e) d[x.w]={e:x.e,ko:x.ko}; }); return d; })();
 const cwOkW=w=>/^[a-z]{3,6}$/.test(w);
 function cwPools(){ const r=wrRec();
@@ -1749,17 +1859,22 @@ function cwMake(){ const {pic,sight}=cwPools(); let best=null;
   const starts={}; let n=0; best.words.slice().sort((a,b)=>a.r-b.r||a.c-b.c).forEach(x=>{ const k=x.r+","+x.c; if(!starts[k]) starts[k]=++n; x.n=starts[k]; });
   best.words.sort((a,b)=>a.n-b.n||(a.d==="a"?-1:1));
   best.words.forEach(x=>{ if(CWDICT[x.w]){ x.e=CWDICT[x.w].e; x.ko=CWDICT[x.w].ko; } else { x.sight=true; x.sent=SIGHT[x.w]; } });
-  return best; }
+  best.v=2; return best; }
+// dad + 서현 2026-11-30: no letters given; one clue at a time = big picture + Korean explanation + sentence with the word blanked
+function cwInfo(x){ const z=CWX[x.w], bl=t=>t.replace(new RegExp("\\b"+x.w+"(?=[a-z]*\\b)","i"),"___");
+  if(x.sight) return {sc:"💬",ds:SIGHT_KO[x.w]||"",se:bl(x.sent),sk:"",full:x.sent};
+  if(z) return {sc:z[0],ds:z[1],se:z[2],sk:z[3],full:z[2].replace("___",x.w)};
+  const L0=LIFE.concat(BOOKW).find(y=>y.w===x.w)||{}; return {sc:x.e,ds:x.ko,se:L0.s?bl(L0.s):"",sk:L0.sko||"",full:L0.s||x.w}; }
 const cwCells=x=>[...x.w].map((_,i)=>(x.r+(x.d==="d"?i:0))+","+(x.c+(x.d==="a"?i:0)));
 function cwRec(){ const today=todayStr(); S.cw=S.cw||{}; let r=S.cw[today];
+  if(r&&r.b&&!r.b.v&&!r.done){ r.F={}; r.b.v=2; save(); } // a board made before 11/30 had first letters given
   if(!r||!r.b){ const b=seeded("cw"+today,cwMake); if(!b) return null; r=S.cw[today]={b,F:{},hints:0,done:false};
-    b.words.forEach(x=>{ r.F[cwCells(x)[0]]=x.w[0]; }); // first letters given
     Object.keys(S.cw).sort().slice(0,-30).forEach(k=>delete S.cw[k]); save(); }
   return r; }
 let CW=null; // {sel, msg, busy}
-function cwStart(){ if(!cwRec()) return; CW={sel:0,msg:"그림이나 칸을 눌러요",busy:false}; stopAll(); view="cw"; render(); }
+function cwStart(){ const r0=cwRec(); if(!r0) return; if(r0.done&&S.days[todayStr()]&&S.days[todayStr()].pend){ stkGive(); view="finish"; render(); return; } CW={sel:0,msg:"그림이랑 설명을 보고 영어 단어를 맞혀요!",busy:false}; stopAll(); view="cw"; render(); }
 const cwFull=(r,x)=>cwCells(x).every(k=>r.F[k]);
-function cwSay(x){ return x.sight?playSrc("cw:"+x.sent,null,x.sent):playSrc("cw:"+x.w,null,x.w); }
+function cwSay(x){ const f=cwInfo(x).full; return playSrc("cw:"+f,null,f); }
 function renderCW(){ const r=cwRec(); if(!r){ view="home"; return render(); } const b=r.b, W5=b.words, x=W5[CW.sel];
   const port=innerHeight>innerWidth, sz=Math.floor(Math.min((port?innerWidth*.86:innerWidth*.46)/b.C,(port?innerHeight*.34:innerHeight*.56)/b.R,90));
   const sol={}; W5.forEach(w=>cwCells(w).forEach((k,i)=>sol[k]=w.w[i])); const sc=cwCells(x), cur=sc.find(k=>!r.F[k]);
@@ -1770,12 +1885,12 @@ function renderCW(){ const r=cwRec(); if(!r){ view="home"; return render(); } co
     grid+=`<b class="w ${done?"done":""} ${sc.includes(k)?"sel":""} ${k===cur?"cur":""}" data-cell="${k}" style="font-size:${sz*.55}px">${num[k]?`<s>${num[k]}</s>`:""}${(r.F[k]||"").toUpperCase()}</b>`; }
   const need=sc.filter(k=>!r.F[k]).map(k=>sol[k]);
   const tiles=cwFull(r,x)||CW.busy?[]:seeded("cwt"+todayStr()+CW.sel+need.length,()=>shuffle([...new Set(need)].concat(shuffle("abcdefghiklmnoprstuwy".split("").filter(l=>!need.includes(l))).slice(0,3))));
-  const clue=w=>w.sight?`<span class="e">💬</span><span class="k">${h(w.sent.replace(new RegExp("\\b"+w.w+"\\b","i"),"___"))}${SIGHT_KO[w.w]?`<small style="display:block;font-size:16px;font-weight:600;color:var(--muted)">${h(SIGHT_KO[w.w])}</small>`:""}</span>`:`<span class="e">${w.e}</span><span class="k">${h(w.ko)}</span>`;
   app.innerHTML=`<div class="cwx ${port?"port":""}"><div class="cwtop"><b>🎁 보너스 낱말퀴즈</b><span>${W5.filter(w=>cwFull(r,w)).length} / ${W5.length}</span><button id="cwx">✕ 닫기</button></div>
    <div class="cwbody"><div class="cwl"><div class="cwg" style="grid-template-columns:repeat(${b.C},${sz}px);grid-auto-rows:${sz}px">${grid}</div>
      <div class="cwmsg">${h(CW.msg)}</div><div class="cwtiles">${tiles.map(l=>`<button data-l="${l}">${l.toUpperCase()}</button>`).join("")}</div></div>
-   <div class="cwr">${W5.map((w,i)=>`<div class="cwc ${i===CW.sel?"sel":""} ${cwFull(r,w)?"done":""}" data-clue="${i}"><span class="n">${w.n} ${w.d==="a"?"가로":"세로"}</span>${clue(w)}<span>${cwFull(r,w)?"⭐":"🔊"}</span></div>`).join("")}
-     <div class="cwbtn"><button id="cwhint">💡 한 글자</button><button id="cwsay">🔊 다시 듣기</button></div></div></div></div>`;
+   <div class="cwr"><div class="cwnums">${W5.map((w,i)=>`<button class="${i===CW.sel?"sel":""} ${cwFull(r,w)?"done":""}" data-clue="${i}">${w.n} ${w.d==="a"?"가로":"세로"}${cwFull(r,w)?" ⭐":""}</button>`).join("")}</div>
+     ${(()=>{ const f=cwInfo(x); return `<div class="cwclue"><div class="sc">${f.sc}</div><div class="ds">${h(f.ds)}</div>${f.se?`<div class="se">${h(f.se)}</div>`:""}${f.sk?`<div class="sk">${h(f.sk)}</div>`:""}</div>`; })()}
+     <div class="cwbtn"><button id="cwhint">💡 한 글자</button><button id="cwsay">🔊 문장 듣기</button></div></div></div></div>`;
   document.getElementById("cwx").onclick=()=>{ stopAll(); CW=null; view="home"; render(); };
   app.querySelectorAll("[data-clue]").forEach(e=>e.onclick=()=>cwPick(+e.dataset.clue));
   app.querySelectorAll("[data-cell]").forEach(e=>e.onclick=()=>{ const k=e.dataset.cell, own=W5.map((w,i)=>i).filter(i=>cwCells(W5[i]).includes(k)); cwPick(own.includes(CW.sel)&&own.length>1?own.find(i=>i!==CW.sel):own[0]); });
@@ -1784,10 +1899,10 @@ function renderCW(){ const r=cwRec(); if(!r){ view="home"; return render(); } co
   document.getElementById("cwsay").onclick=()=>cwSay(x);
 }
 function cwPick(i){ if(CW.busy) return; const r=cwRec(), x=r.b.words[i]; CW.sel=i;
-  CW.msg=cwFull(r,x)?"다 채웠어요! 다른 열쇠를 눌러요":x.sight?"문장을 듣고 빈칸 단어를 채워요":`${x.e} 영어로 뭘까? 글자를 눌러요`; render(); cwSay(x); }
+  CW.msg=cwFull(r,x)?"다 채웠어요! 다른 번호를 눌러요":"빈칸에 들어갈 영어 단어는? 글자를 눌러요"; render(); }
 async function cwPut(l,btn){ if(CW.busy) return; const r=cwRec(), x=r.b.words[CW.sel], cs=cwCells(x), i=cs.findIndex(k=>!r.F[k]); if(i<0) return;
   if(x.w[i]!==l){ buzz(); CW.msg="뿅? 다시 골라 봐요"; render(); const b2=app.querySelector(`[data-l="${l}"]`); if(b2) b2.classList.add("bad"); return; }
-  r.F[cs[i]]=l; save(); if(!cwFull(r,x)){ CW.msg=x.sight?"문장을 듣고 빈칸 단어를 채워요":`${x.e} 영어로 뭘까? 글자를 눌러요`; render(); return; }
+  r.F[cs[i]]=l; save(); if(!cwFull(r,x)){ CW.msg="좋아요! 다음 글자는?"; render(); return; }
   // word done → hear it, say it once (never blocks), then the next word
   chime(); CW.busy=true; CW.msg=`⭐ ${x.w.toUpperCase()}! 🎤 따라 말해 봐요`; render(); const me=CW;
   await playSrc("cw:"+x.w,null,x.w); if(CW!==me||view!=="cw") return;
@@ -1796,8 +1911,9 @@ async function cwPut(l,btn){ if(CW.busy) return; const r=cwRec(), x=r.b.words[CW
   logHeard(x.w,alts,ok); CW.msg=ok?"딩동댕! 잘 말했어요 🎉":"좋아요! 다음 단어 가 볼까요?"; render();
   await new Promise(z=>setTimeout(z,1100)); if(CW!==me||view!=="cw") return; CW.busy=false;
   if(r.b.words.every(w=>cwFull(r,w))){ r.done=true; save(); fanfare(); confetti(); CW.msg="🏆 다 풀었어요! 서현이 최고!"; render();
-    const box=app.querySelector(".cwtiles"); if(box) box.innerHTML=`<button class="big next" id="cwend" style="width:auto">🏆 다 풀었어요! 홈으로</button>`;
-    const e=document.getElementById("cwend"); if(e) e.onclick=()=>{ CW=null; view="home"; render(); }; return; }
+    const pend=!!(S.days[todayStr()]&&S.days[todayStr()].pend);
+    const box=app.querySelector(".cwtiles"); if(box) box.innerHTML=`<button class="big next" id="cwend" style="width:auto">${pend?"🎁 스티커 고르러 가기":"🏆 다 풀었어요! 홈으로"}</button>`;
+    const e=document.getElementById("cwend"); if(e) e.onclick=()=>{ CW=null; if(pend){ stkGive(); view="finish"; render(); fanfare(); } else { view="home"; render(); } }; return; }
   const n=r.b.words.findIndex(w=>!cwFull(r,w)); cwPick(n); }
 addEventListener("keydown",e=>{ if(view==="cw"&&CW&&/^[a-z]$/i.test(e.key)) cwPut(e.key.toLowerCase()); });
 const cwBonusBtn=()=>{ const r=S.cw&&S.cw[todayStr()]; return `<button class="big" id="cwgo" style="background:var(--sun);color:var(--ink)">🎁 보너스 낱말퀴즈${r&&r.done?" ✅":""}</button>`; };
@@ -1876,9 +1992,9 @@ function renderParent(){
   const weak=ITEMS.filter(i=>S.items[i.id]&&S.items[i.id].wrong>0).sort((a,b)=>S.items[b.id].recentWrong-S.items[a.id].recentWrong||S.items[b.id].wrong-S.items[a.id].wrong).slice(0,8);
   const hsWrong=ITEMS.filter(i=>(i.who===HE||i.who===SHE)&&S.items[i.id]).reduce((a,i)=>a+S.items[i.id].wrong,0);
   const label={know:["아는 문장","p-know"],learn:["익히는 중","p-learn"],weak:["헷갈림","p-weak"],new:["아직","p-new"]};
-  const row=i=>{ const s=S.items[i.id], k=status(s); return `<div class="row"><span style="font-size:26px">${i.who||""}${i.emoji}</span>
+  const row=i=>{ const s=S.items[i.id], k=status(s); return `<div class="row" style="grid-template-columns:auto 1fr auto auto auto"><span style="font-size:26px">${i.who||""}${i.emoji}</span>
     <div class="t">${h(i.text)}<small>${h(i.ko)} · ${i.src==="drill"?"바꿔 말하기":"책"} ${i.week}주차${s?` · 틀림 ${s.wrong}번 · 다음 복습 ${s.due<=today?"오늘":s.due.slice(5).replace("-","/")}`:""}</small></div>
-    <span class="pill ${label[k][1]}">${label[k][0]}</span><button class="mini" data-play="${i.id}" aria-label="듣기">🔊</button></div>`; };
+    <span class="pill ${label[k][1]}">${label[k][0]}</span><button class="mini" data-play="${i.id}" aria-label="듣기">🔊</button>${s&&s.wrong>0?`<button class="mini" data-right="${i.id}" style="width:auto;padding:0 10px;font-size:15px">✅ 맞은 걸로</button>`:""}</div>`; };
   const bar=(c,t)=>`<div class="bar"><i style="width:${c.know/t*100}%;background:var(--pine)"></i><i style="width:${c.learn/t*100}%;background:var(--sun)"></i><i style="width:${c.weak/t*100}%;background:var(--maple)"></i></div>
     <div class="legend"><span style="--c:var(--pine)">아는 문장 ${c.know}</span><span style="--c:var(--sun)">익히는 중 ${c.learn}</span><span style="--c:var(--maple)">헷갈림 ${c.weak}</span><span style="--c:var(--line)">아직 ${c.new}</span></div>`;
   app.innerHTML=`<div class="parent"><div class="ptop"><h2>아빠 화면</h2><button class="back" id="back">← 아이 화면</button></div>
@@ -1908,6 +2024,7 @@ function renderParent(){
   $("wrgo").onclick=()=>wrStart(false);
   $("wron").onchange=e=>{ S.wrOn=e.target.value==="1"; save(); render(); };
   app.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>playItem(byId[b.dataset.play]));
+  app.querySelectorAll("[data-right]").forEach(b=>b.onclick=()=>{ markRight(b.dataset.right); save(); render(); }); // dad 2026-11-30: recognizer's fault, not hers
   app.querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>{ delete S.tips[b.dataset.tip]; save(); render(); });
   $("bw").onchange=e=>{S.bookWeek=+e.target.value;save();render();};
   $("nb").onchange=e=>{ const v=+e.target.value; if(v===-1) S.phoneOnly=todayStr(); else { S.phoneOnly=null; S.nextWeek=v; } S.session=null; save(); };
@@ -1941,6 +2058,9 @@ function seeded(key,fn){ const R=Math.random; Math.random=_rng(_seed(key)); try{
   enterCard=()=>seeded("c"+todayStr()+":"+L.i+":"+((cur()||{}).id||""),()=>ec()); wrEnter=()=>seeded("e"+todayStr()+":"+(W?W.i:0),()=>we()); }
 window.__dbg=()=>({L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
 fixOffset();
+// dad 2026-11-30: the 자주 틀리는 문장 were mostly the recognizer's fault, not hers → all but the 'worried' ones count as right, and they get easier grading from now on
+function markRight(id){ const s=S.items[id]; if(!s) return; s.wrong=0; s.recentWrong=0; s.box=Math.max(s.box,2); S.easy=S.easy||{}; S.easy[id]=1; }
+if(!S.mig1130){ S.mig1130=true; ITEMS.filter(i=>S.items[i.id]&&S.items[i.id].wrong>0).sort((a,b)=>S.items[b.id].recentWrong-S.items[a.id].recentWrong||S.items[b.id].wrong-S.items[a.id].wrong).slice(0,8).filter(i=>!/worried/i.test(i.text)).forEach(i=>markRight(i.id)); save(); }
 if(!S.rev1120){ S.rev1120=true; if(S.session&&S.session.date>="2026-11-20"&&!S.session.queue.some(c=>c.fmt)) S.session=null; save(); } // a 11/20 mission previewed before the new mixing must be rebuilt
 if(S.rev1119&&!S.rev1119b&&MAXW>8){ S.rev1119b=true; if(S.bookWeek>=8&&S.bookWeek<MAXW) S.bookWeek=MAXW; save(); } // new pack with weeks 9-16: let the new-sentence path keep going past week 8
 if(!S.rev1119){ S.rev1119=true; if(S.bookWeek<8) S.bookWeek=8; if(MAXW>8){ S.bookWeek=MAXW; S.rev1119b=true; } if(!ITEMS.some(i=>i.week===8&&i.src==="book"&&S.items[i.id])){ S.nextWeek=8; } S.phoneOnly=null; if(S.session&&S.session.date===todayStr()&&S.session.i===0) S.session=null; save(); } // dad 2026-11-19: from today 천일문 = new sentences (week 8 on)
