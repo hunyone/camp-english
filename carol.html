@@ -15,6 +15,7 @@ button{font-family:var(--f-disp);cursor:pointer;-webkit-tap-highlight-color:tran
 .ribbon{flex:1;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--red),#FF6F95 55%,var(--pink));color:#fff;border-radius:22px;padding:8px 18px;font-family:var(--f-disp);font-size:clamp(20px,3vmin,28px);box-shadow:0 4px 0 var(--red2);position:relative;overflow:hidden}
 .ribbon:after{content:"✦ ✧ ✦";position:absolute;right:16px;color:var(--gold);letter-spacing:6px;font-size:.8em;animation:tw 2s ease-in-out infinite}
 @keyframes tw{50%{opacity:.35}}
+.cv{font-size:12px;color:var(--muted);align-self:center;white-space:nowrap}.rw{border:0;border-radius:18px;background:var(--pink2);color:var(--red2);font-size:22px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;line-height:1.1;flex:none}.rw small{font-size:12px}
 .hb{border:0;border-radius:999px;padding:9px 14px;background:#fff;color:var(--muted);font-size:17px;box-shadow:0 3px 0 var(--line)}
 /* player */
 .player{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--line);border-radius:22px;padding:8px 14px}
@@ -76,7 +77,7 @@ button{font-family:var(--f-disp);cursor:pointer;-webkit-tap-highlight-color:tran
 // 🎄 서현이 캐롤 (dad 2026-12-01): one Christmas-pink dashboard — synced lyrics with Korean under each line, 해석 / 단어 / 핵심 표현 / 퀴즈 tabs.
 // "We Wish You a Merry Christmas" is a traditional carol (public domain). The sung MP3 dad brought stays on the tablet (IndexedDB), never in this repo.
 // Timings: found by speech recognition on dad's MP3 (SECT below); the track's next song starts at ~98.5 s, so we stop there.
-const END=98.6;
+const END=99.0;
 const V1=[["We wish you a Merry Christmas,","즐거운 크리스마스 보내세요,"],["we wish you a Merry Christmas,","즐거운 크리스마스 보내세요,"],["we wish you a Merry Christmas","즐거운 크리스마스 보내세요"],["and a Happy New Year!","그리고 새해 복 많이 받으세요!"]];
 const CH=[["Good tidings we bring","좋은 소식을 가져왔어요"],["to you and your kin.","여러분과 가족에게요."],["We wish you a Merry Christmas","즐거운 크리스마스 보내세요"],["and a Happy New Year!","그리고 새해 복 많이 받으세요!"]];
 const rep=(a,b,last,lk)=>[[a,b],[a.replace(/^Oh, b/,"b").replace(/^W/,"w"),b],[a.replace(/^Oh, b/,"b").replace(/^W/,"w"),b],[last,lk]];
@@ -84,20 +85,21 @@ const V2=rep("Oh, bring us some figgy pudding,","무화과 푸딩을 좀 가져�
 const V3=rep("We won't go until we get some,","받을 때까지 안 갈 거예요,","so bring it right here!","그러니까 여기로 가져다주세요!");
 const V4=rep("We all like our figgy pudding,","우리 모두 무화과 푸딩을 좋아해요,","with all its good cheer!","맛있고 즐거운 푸딩 최고!");
 const PARTS=[["🎄 1절",V1],["🎁 후렴",CH],["🍮 2절",V2],["🎁 후렴",CH],["🚪 3절",V3],["🎁 후렴",CH],["💕 4절",V4],["🎁 후렴",CH],["🎄 마지막",V1]];
-// dad 12/01: lyrics ran a little ahead of the song → each part's real start, measured on the recording (4 lines spread evenly inside a part)
-const SECT=[4.4,15.0,25.7,36.2,46.0,56.6,67.0,77.8,87.6,98.2];
-const LINES=[]; PARTS.forEach(([sec,ls],p)=>ls.forEach(([en,ko],k)=>LINES.push({en,ko,sec:k===0?sec:null,t:SECT[p]+(SECT[p+1]-SECT[p])*k/4-.05})));
+// dad 12/01 (2nd try): still early. Re-measured with growing windows: singing starts at 5.8 s, chorus 1 at ~16.4, last verse at ~89.5 → steady 2.615 s per line.
+const CV="12/01-c2"; // carol page version (shown top right)
+const T0=5.8, LINE=2.615;
+const LINES=[]; PARTS.forEach(([sec,ls],p)=>ls.forEach(([en,ko],k)=>LINES.push({en,ko,sec:k===0?sec:null,t:T0+(p*4+k)*LINE})));
 LINES.forEach((l,i)=>l.e=(LINES[i+1]?LINES[i+1].t:END));
 const VOC=[["🌟","wish","바라다, 빌다","We wish you…"],["🎄","Merry Christmas","즐거운 크리스마스","Merry Christmas"],["🎆","Happy New Year","새해 복 많이","Happy New Year"],["📮","tidings","소식 (옛날 말)","tidings"],["👨‍👩‍👧","kin","가족 (옛날 말)","kin"],["🤲","bring","가져오다","bring"],["🍮","figgy pudding","무화과 푸딩 (영국 크리스마스 디저트)","figgy pudding"],["🙅","won't go","안 갈 거예요","won't go"],["⏳","until","~할 때까지","until"],["📍","right here","바로 여기","right here"],["😊","good cheer","즐거움, 기쁨","good cheer"],["💕","all like","모두 좋아해요","all like"]];
-const KEYP=[["We wish you ___!","~하길 바라요! (축하할 때)",[["We wish you a Happy Birthday!","생일 축하해요!"],["I wish you good luck!","행운을 빌어요!"]]],
- ["Bring us ___!","~를 가져다주세요!",[["Bring us some cookies!","쿠키 좀 가져다주세요!"],["Bring me my bag, please.","내 가방 좀 가져다주세요."]]],
- ["We won't go until ___.","~할 때까지 안 갈 거예요.",[["I won't go until I finish my homework.","숙제 끝낼 때까지 안 갈 거예요."],["I won't sleep until Dad comes home.","아빠가 오실 때까지 안 잘 거예요."]]],
- ["We all like ___.","우리 모두 ~를 좋아해요.",[["We all like pizza!","우리 모두 피자를 좋아해요!"],["We all like Christmas!","우리 모두 크리스마스를 좋아해요!"]]]];
+const KEYP=[["We wish you ___!","\"~하길 바라요!\" 하고 축하해 줄 때 써요",[["We wish you a Happy Birthday!","생일 축하해요!"],["I wish you good luck!","행운을 빌어요!"]]],
+ ["Bring us ___!","\"~ 좀 가져다줘요!\" 하고 부탁할 때 써요",[["Bring us some cookies!","쿠키 좀 가져다주세요!"],["Bring me my bag, please.","내 가방 좀 가져다주세요."]]],
+ ["We won't go until ___.","\"~할 때까지 안 갈 거야!\" 하고 떼쓸 때 써요 😆",[["I won't go until I finish my homework.","숙제 끝낼 때까지 안 갈 거예요."],["I won't sleep until Dad comes home.","아빠가 오실 때까지 안 잘 거예요."]]],
+ ["We all like ___.","\"우리 다 ~ 좋아해!\" 하고 말할 때 써요",[["We all like pizza!","우리 모두 피자를 좋아해요!"],["We all like Christmas!","우리 모두 크리스마스를 좋아해요!"]]]];
 const QUIZ=[["We ___ you a Merry Christmas.","wish",["wash","want"]],["Good ___ we bring","tidings",["timings","kittens"]],["to you and your ___.","kin",["king","kid"]],["and a Happy New ___!","Year",["Ear","Day"]],["Oh, bring us some figgy ___,","pudding",["pizza","pumpkin"]],["and ___ it right here!","bring",["ring","sing"]],["We won't go ___ we get some,","until",["under","after"]],["We all ___ our figgy pudding,","like",["make","bake"]],["with all its good ___!","cheer",["chair","cheese"]],["We wish you a ___ Christmas","Merry",["Mary","Very"]]];
 const h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;};
-let TAB="tr", AU=null, SRC=null, cur=-1, playing=false, segEnd=null, Q=null, MR=null, recUrl=null, raf=0;
-try{ TAB=localStorage.getItem("carolTab")||"tr"; }catch(e){}
+let TAB="vo", AU=null, SRC=null, cur=-1, playing=false, segEnd=null, Q=null, MR=null, recUrl=null, raf=0;
+try{ TAB=localStorage.getItem("carolTab")||"vo"; if(!["vo","kp","qz"].includes(TAB)) TAB="vo"; }catch(e){}
 (()=>{ const sn=document.getElementById("snow"); const E=["❄","✦","❄","♥","✧","❄"]; for(let i=0;i<22;i++){ const x=document.createElement("i"); x.textContent=E[i%E.length]; x.style.color=i%6===3?"#FFB3C9":i%3?"#fff":"#F6C453"; x.style.textShadow="0 0 3px #F3B7CB"; x.style.left=Math.random()*100+"%"; x.style.fontSize=(10+Math.random()*16)+"px"; x.style.animationDuration=(9+Math.random()*10)+"s"; x.style.animationDelay=(-Math.random()*18)+"s"; sn.appendChild(x); } })();
 let AC=null; const ac=()=>{ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); }catch(e){} return AC; };
 function tone(fs,dur,type){ const c=ac(); if(!c) return; fs.forEach((f,i)=>{ const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.1; o.type=type||"sine"; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.2,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+.05); }); }
@@ -131,15 +133,16 @@ async function recToggle(){ if(MR&&MR.state==="recording"){ MR.stop(); pause(); 
   catch(e){ alert("마이크를 켤 수 없어요"); } }
 // ---------- render ----------
 function render(){ const port=innerHeight>innerWidth; const app=document.getElementById("app");
-  const head=`<div class="hd"><div class="ribbon">🎀 서현이의 크리스마스 캐롤 🎄</div><button class="hb" id="home">🏠 영어 앱</button></div>`;
+  const head=`<div class="hd"><div class="ribbon">🎀 서현이의 크리스마스 캐롤 🎄</div><span class="cv">v${CV}</span><button class="hb" id="home">🏠 영어 앱</button></div>`;
   if(!SRC){ app.className=""; app.innerHTML=head+`<div class="panel setup"><div class="tree">🎄🎁⛄</div><h2>We Wish You a Merry Christmas</h2><p>처음 한 번만, 아빠가 노래 파일(mp3)을 넣어 주세요.<br>이 태블릿에만 저장돼요.</p><label class="big" style="cursor:pointer">🎵 노래 파일 넣기<input type="file" id="sf" accept="audio/*,.mp3" hidden></label></div>`;
     bind(); document.getElementById("sf").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ await idbSet("song",f); }catch(x){} useSong(f); }; return; }
   app.className=port?"port":"";
   let lyr=""; LINES.forEach((l,i)=>{ if(l.sec) lyr+=`<div class="sec">${l.sec}</div>`; lyr+=`<div class="ln" data-i="${i}"><div class="en">${h(l.en)}</div><div class="ko">${h(l.ko)}</div></div>`; });
-  app.innerHTML=head+`<div class="player"><button class="pp" id="pp">▶</button><div class="pinfo"><div class="ptitle">We Wish You a Merry Christmas <small>크리스마스 캐롤</small></div><div class="bar" id="bar"><b id="pb"></b><i id="px">⭐</i></div></div><div class="ptime" id="pt">0:00</div><button class="rec" id="rec">🔴 녹음</button><button class="rec" id="recpb" style="display:none">🎧 내 노래</button></div>
+  app.innerHTML=head+`<div class="player"><button class="pp" id="pp">▶</button><button class="rw" id="rw">⏮<small>처음부터</small></button><div class="pinfo"><div class="ptitle">We Wish You a Merry Christmas <small>크리스마스 캐롤</small></div><div class="bar" id="bar"><b id="pb"></b><i id="px">⭐</i></div></div><div class="ptime" id="pt">0:00</div><button class="rec" id="rec">🔴 녹음</button><button class="rec" id="recpb" style="display:none">🎧 내 노래</button></div>
    <div class="body"><div class="panel lyr"><h3>🎤 가사 따라 부르기<span class="sp"></span><small style="font-family:var(--f-body);font-size:13px;color:var(--muted)">줄을 누르면 그 줄만 들려요</small></h3><div class="lscroll" id="ls">${lyr}</div></div>
-   <div class="panel side"><div class="tabs">${[["tr","📝 해석"],["vo","📚 단어"],["kp","💡 핵심 표현"],["qz","🧩 퀴즈"]].map(([k,n])=>`<button class="tab ${TAB===k?"on":""}" data-t="${k}">${n}</button>`).join("")}</div><div class="tb" id="tb"></div></div></div>`;
+   <div class="panel side"><div class="tabs">${[["vo","📚 단어"],["kp","💡 이런 뜻이야"],["qz","🧩 퀴즈"]].map(([k,n])=>`<button class="tab ${TAB===k?"on":""}" data-t="${k}">${n}</button>`).join("")}</div><div class="tb" id="tb"></div></div></div>`;
   bind(); tabBody(); const c=cur; cur=-2; setCur(c); drawPlayer();
+  document.getElementById("rw").onclick=()=>{ AU.currentTime=0; setCur(-1); document.getElementById("ls").scrollTop=0; play(0); };
   document.getElementById("pp").onclick=()=>playing?pause():play(AU.currentTime>=END-.5?0:null);
   document.getElementById("bar").onclick=e=>{ const r=e.currentTarget.getBoundingClientRect(); AU.currentTime=Math.max(0,(e.clientX-r.left)/r.width*END); setCur(lineAt(AU.currentTime)); drawBar(); };
   document.getElementById("rec").onclick=recToggle; document.getElementById("recpb").onclick=()=>{ pause(); new Audio(recUrl).play(); };
@@ -148,10 +151,8 @@ function render(){ const port=innerHeight>innerWidth; const app=document.getElem
 function bind(){ document.getElementById("home").onclick=()=>{ pause(); location.href="./"; }; }
 const playLineWith=w=>{ const i=LINES.findIndex(l=>l.en.toLowerCase().includes(w.toLowerCase())); if(i>=0) play(LINES[i].t-.1,LINES[i].e); };
 function tabBody(){ const tb=document.getElementById("tb"); if(!tb) return; tb.scrollTop=0;
-  if(TAB==="tr"){ const seen=new Set(); let s=""; PARTS.forEach(([sec,ls])=>{ if(seen.has(sec+ls[0][0])) return; seen.add(sec+ls[0][0]); if(sec==="🎄 마지막") return; s+=`<div class="sec">${sec}</div>`+ls.filter((x,k)=>k===0||k===3).map(([en,ko])=>`<div class="tr"><div class="en">${h(en)}</div><div class="ko">${h(ko)}</div></div>`).join(""); });
-    tb.innerHTML=s+`<div class="tr" style="border:0;color:var(--muted);font-size:14px">💡 2·3·4절은 첫 줄을 세 번 부르고 마지막 줄로 끝나요.</div>`; return; }
-  if(TAB==="vo"){ tb.innerHTML=`<div class="vgrid">${VOC.map(([e,w,k,f],i)=>`<div class="vc" data-v="${i}"><div class="e">${e}</div><div class="w">${h(w)}</div><div class="k">${h(k)}</div><div class="s">🔊 노래로 듣기</div></div>`).join("")}</div>`;
-    tb.querySelectorAll("[data-v]").forEach(e=>e.onclick=()=>playLineWith(VOC[+e.dataset.v][3])); return; }
+  if(TAB==="vo"){ tb.innerHTML=`<div class="vgrid">${VOC.map(([e,w,k,f],i)=>`<div class="vc" data-v="${i}"><div class="e">${e}</div><div class="w">${h(w)}</div><div class="k">${h(k)}</div></div>`).join("")}</div>`;
+    return; }
   if(TAB==="kp"){ tb.innerHTML=KEYP.map(([p,m,ex])=>`<div class="kp"><div class="p">${h(p)}</div><div class="m">${h(m)}</div>${ex.map(([e,k])=>`<div class="x">• ${h(e)}<small>${h(k)}</small></div>`).join("")}</div>`).join(""); return; }
   quiz(); }
 // ---------- quiz: 5 blanks from the song, 3 choices; right → that line plays from the song ----------
