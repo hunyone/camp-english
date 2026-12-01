@@ -20,6 +20,26 @@
 .cwnums button.sel{border-color:var(--pine);background:var(--pine-soft)}.cwnums button.done{border-color:#5DBB8A;background:#E3F5EA}
 .cwclue{background:var(--card);border:3px solid var(--pine);border-radius:22px;padding:12px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .cwclue .sc{font-size:84px;line-height:1.05}.cwx.port .cwclue .sc{font-size:64px}.cwclue .ds{font-size:22px;font-weight:700}.cwclue .se{font-size:27px;font-weight:800;color:var(--ink)}.cwclue .sk{font-size:17px;color:var(--muted)}
+.ldl{flex:1.2;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ldrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;justify-items:center}
+.ldrow button{width:min(17vmin,92px);height:min(17vmin,92px);border-radius:50%;border:4px solid var(--line);background:var(--card);font-size:min(10vmin,52px);line-height:1;padding:0;box-shadow:0 4px 0 #D9B8EC}
+.ldrow button.used{opacity:.35;box-shadow:none}
+.ldrow button:not(:disabled):not(.used){animation:ldbob 1.4s ease-in-out infinite}
+@keyframes ldbob{50%{transform:translateY(-5px)}}
+.ldbox{position:relative;flex:1;min-height:120px}
+.ldbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ldbox .lg line{stroke:#B79AD6;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ldbox .tr polyline{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.9}
+.ldbox .t0{stroke:#F5A623}.ldbox .t1{stroke:#E86A92}.ldbox .t2{stroke:#4FB0E8}.ldbox .t3{stroke:#5DBB8A}
+.ldrider{position:absolute;transform:translate(-50%,-50%);font-size:min(9vmin,46px);opacity:0;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.ldbx{position:relative;width:min(17vmin,92px);height:min(15vmin,80px);border-radius:16px;border:4px solid var(--line);background:#FFF4D6;display:grid;place-items:center;font-size:min(9vmin,46px)}
+.ldbx s{position:absolute;top:0;left:6px;font-size:15px;color:var(--muted);text-decoration:none;font-weight:800}
+.ldbx.open{background:#E3F5EA;border-color:#5DBB8A}.ldbx.cur{border-color:var(--maple);animation:bcglow 1.2s ease-in-out 3}
+.ldko{font-family:var(--f-disp);font-size:clamp(26px,4.2vmin,40px);font-weight:800;color:var(--ink);text-align:center;line-height:1.3}
+.ldx .mic{width:120px;height:120px}
+.ldx .cwr{gap:6px}
+.cwx.port.ldx .cwr{flex:none;min-height:46%}
+.cwx.port.ldx .ldl{flex:1}
 .cwbtn{display:flex;gap:8px;justify-content:center}
 .bepair{font-family:var(--f-disp);font-size:34px;color:var(--pine);margin:2px 0}
 .bechart{background:#FFF8E6;border:3px solid #F5C451;border-radius:22px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
@@ -495,7 +515,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="11/30-5"; // shown on home (under the chips) and in the parent screen
+const APPV="12/01-1"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
@@ -574,7 +594,9 @@ function listenRaw(onStart){
     try{ r.start(); }catch(e){ fin({err:"start"}); } // a restart while the last one is still closing throws: retried by listenOnce, never switches the poodle off
   });
 }
-const EXP=[[/\bi'm\b/g,"i am"],[/\byou're\b/g,"you are"],[/\bhe's\b/g,"he is"],[/\bshe's\b/g,"she is"],[/\bthat's\b/g,"that is"],[/\bit's\b/g,"it is"],[/\bthere's\b/g,"there is"],[/\bisn't\b/g,"is not"],[/\baren't\b/g,"are not"],[/\bdon't\b/g,"do not"],[/\bdoesn't\b/g,"does not"],[/\blet's\b/g,"let us"],[/\bim\b/g,"i am"],[/\b(see|sea|shi|shee)\b/g,"she"],[/\b(hi|hee)\b/g,"he"],[/\bhis\b/g,"he is"],[/\bshes\b/g,"she is"],[/\bhes\b/g,"he is"],[/\bokay\b|\bok\b/g,"okay"]];
+const EXP=[[/\bi'm\b/g,"i am"],[/\byou're\b/g,"you are"],[/\bhe's\b/g,"he is"],[/\bshe's\b/g,"she is"],[/\bthat's\b/g,"that is"],[/\bit's\b/g,"it is"],[/\bthere's\b/g,"there is"],[/\bisn't\b/g,"is not"],[/\baren't\b/g,"are not"],[/\bdon't\b/g,"do not"],[/\bdoesn't\b/g,"does not"],[/\blet's\b/g,"let us"],[/\bim\b/g,"i am"],[/\b(see|sea|shi|shee)\b/g,"she"],[/\b(hi|hee)\b/g,"he"],[/\bhis\b/g,"he is"],[/\bshes\b/g,"she is"],[/\bhes\b/g,"he is"],[/\bokay\b|\bok\b/g,"okay"],
+ // dad 2026-12-01: "its" / "it s" for It's, "lunch time", "o clock", "grand ma"
+ [/\bits\b/g,"it is"],[/\bit s\b/g,"it is"],[/\b(lunch|launch|lunge) ?time\b/g,"lunchtime"],[/\bo'? ?clocks?\b/g,"oclock"],[/\bgrand (ma|mother|pa|father|mom|dad)\b/g,"grand$1"]];
 function toks(s){ s=" "+s.toLowerCase().replace(/[’]/g,"'")+" "; s=s.replace(/[^a-z' ]/g," "); for(const [a,b] of EXP) s=s.replace(a,b); return s.replace(/\s+/g," ").trim().split(" ").filter(Boolean); }
 function lcs(a,b){ const d=Array(b.length+1).fill(0); for(const x of a){ let prev=0; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]= x===b[j-1]? prev+1 : Math.max(d[j],d[j-1]); prev=t; } } return d[b.length]; }
 const KEY=new Set(["i","you","he","she","this","that","it","there","we","they"]);
@@ -594,7 +616,10 @@ function fixPron(T,H){
   return H;
 }
 // same-meaning words and sound-alikes the recognizer writes differently (dad 2026-11-16)
-const SAME=[["restroom","toilet","washroom","bathroom"],["mom","mommy","mother","mum"],["dad","daddy","father"],["bee","b","be"],["okay","ok"],["cookie","cookies"],["candy","candies"],["pen","pan","pin","penn","ben","pain"],
+const SAME=[["restroom","toilet","washroom","bathroom"],["mom","mommy","mother","mum","mama","mummy","mommies","moms"],["dad","daddy","father","papa","dada","dads"],
+ // dad 2026-12-01: grandma = grandmother, rainy = raining, four = for
+ ["grandma","grandmother","granma","granny","grandmom","nana","grandmama","gramma","grandmas"],["grandpa","grandfather","granpa","grandad","granddad","grampa","grandpas"],
+ ["rainy","raining","rain","rainey","reiny","rains"],["sunny","sonny","sunnie","sun"],["windy","wendy","wind","windie"],["cloudy","cloud","clouds"],["snowy","snowing","snow"],["four","for","fore","4"],["tuesday","tuesdays","choose day"],["bee","b","be"],["okay","ok"],["cookie","cookies"],["candy","candies"],["pen","pan","pin","penn","ben","pain"],
  // sound-alikes for the phone-English words (dad 2026-11-17: "다른 것도 미리 잘 인식하게")
  ["fridge","bridge","fridges","fritch","fridj"],["white","wait","wide","whyte"],["bus","boss","buzz","bath","buses"],["taxi","taxis","texi","texas"],
  ["picture","pitcher","pictures"],["dog","dock","doug","dogs","dawg"],["bed","bad","bet","bid"],["box","bucks","boxes","fox","box's"],["under","onder","ender","and her"],
@@ -605,12 +630,23 @@ const SAME=[["restroom","toilet","washroom","bathroom"],["mom","mommy","mother",
  ["desk","disk","desks","dusk"],["rabbit","rabbits","rabit","robert"],["present","presents","president"],["party","potty","parties"],["cake","cakes","kick"],
  ["hairband","hairbands","headband","headbands"],["take","takes","tech","taken","tax","text","tags","tick"],["took","tuck","tuk","toke","talk","took"],["wake","woke","weak","wait up"],["seven","sevens"],["ten","tin","tan","then","tim","10"],
  ["five","fight","fife"],["one","won","want","an","a","1"],["eight","ate","a"],["pe","pee","pea","p","phy","pe's"]];
-const SMALL=new Set(["a","an","the"]);
+const SMALL=new Set(["a","an","the","oclock"]); // dad 2026-12-01: "It's four" is fine for "It's four o'clock"
 const NUMW=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
+// dad 2026-12-01: the recognizer writes times and numbers as digits ("4:00", "4:30", "10 minutes")
+const TENW={2:"twenty",3:"thirty",4:"forty",5:"fifty"};
+function numW(n){ n=+n; if(n<=20) return NUMW[n]; if(n<60) return TENW[Math.floor(n/10)]+(n%10?" "+NUMW[n%10]:""); return String(n); }
+function numAlt(a){ return String(a).replace(/\b(\d{1,2}):(\d{2})\s*(a\.?m\.?|p\.?m\.?)?/gi,(m,h,mm)=>numW(h)+(+mm?" "+(mm[0]==="0"?"oh "+NUMW[+mm[1]]:numW(mm)):" o'clock"))
+  .replace(/\b(\d+)\b/g,(m,d)=>+d<60?numW(d):m); }
+// dad 2026-12-01: "Daddy gave me…" for "My dad gave me…" → my may be left off before a family word
+const FAM=new Set(["dad","mom","grandma","grandpa","brother","sister"]);
+// dad 2026-12-01: a child's "It's" is often written as just "is" or "it" → fill the missing half (statements only)
+function itFix(T,H){ if(T[0]!=="it"||T[1]!=="is") return H; H=[...H];
+  if(H[0]==="is"&&H[1]!=="it") H.unshift("it"); else if(H[0]==="it"&&H[1]!=="is") H.splice(1,0,"is"); else if(H[0]==="eats"||H[0]==="it's") H.splice(0,1,"it","is"); return H; }
+function dropMy(W){ return W.filter((w,i)=>!(w==="my"&&FAM.has(W[i+1]))); }
 function sameWords(T,H){ return H.map(w=>{ for(const g of SAME){ if(g.includes(w)){ const t=T.find(x=>g.includes(x)); if(t) return t; } } return w; }); }
 // dad 2026-11-30: sentences he marked right get easy grading: any of the guesses, 3 of 4 meaning words in order, same yes/no/not
-function easyMatch(target,alts){ const T=toks(target), core=T.filter(w=>!SMALL.has(w)); if(!core.length) return false;
-  return (alts||[]).slice(0,5).some(a=>{ const H=sameWords(T,fixPron(T,toks(String(a).replace(/\b(\d+)\b/g,(m,d)=>NUMW[+d]||m)))).filter(w=>!SMALL.has(w));
+function easyMatch(target,alts){ const T=toks(target), core=dropMy(T).filter(w=>!SMALL.has(w)); if(!core.length) return false;
+  return (alts||[]).slice(0,5).some(a=>{ const H=dropMy(sameWords(T,fixPron(T,itFix(T,toks(numAlt(a)))))).filter(w=>!SMALL.has(w));
     if(T.includes("not")!==H.includes("not")||T.some(w=>NEG.has(w))!==H.some(w=>NEG.has(w))) return false;
     if(QSTART.has(T[0])&&!H.includes(T[0])) return false;
     return lcs(core,H)>=Math.max(1,Math.ceil(core.length*.75)); }); }
@@ -625,18 +661,18 @@ function ynTip(){ if(!MATCHYN) return; const w=MATCHYN; MATCHYN=null; setTimeout
 function matches0(target,alts,allowIt){
   let T=toks(target);
   for(const alt0 of (alts||[]).slice(0,1)){ // only the recognizer's first guess (others made wrong answers pass)
-    let alt=String(alt0).toLowerCase().replace(/\b(hair|head) ?band/g,"hairband")
-      .replace(/\b(\d+)(:00)?\b/g,(m,d)=>NUMW[+d]||m) // the recognizer writes numbers as digits ("7", "10 minutes")
+    let alt=String(alt0).toLowerCase().replace(/\b(hair|head) ?band/g,"hairband");
+    alt=numAlt(alt) // the recognizer writes numbers and times as digits ("7", "10 minutes", "4:00")
       .replace(/\b(attacks|it takes|its takes|it's takes|eat takes)\b/g,"it takes").replace(/\ban hour\b/g,"one hour").replace(/\b1 hour\b/g,"one hour").replace(/\bkim chi\b/g,"kimchi").replace(/\bplay ground\b/g,"playground").replace(/\bi scream\b/g,"ice cream").replace(/\bwake ?up\b|\bweak up\b|\bwakeup\b/g,"wake up")
       .replace(/\bp\.? ?e\.?(?=\s|$)/g,"pe");
     // "dog's" / "fridge's" heard for "dog is" / "fridge is"
     alt=alt.replace(/\b([a-z]+)'s\b/g,(m,w)=>T.includes(w)&&T[T.indexOf(w)+1]==="is"?w+" is":m);
     // short "pen is" gets written as one longer word (dad 2026-11-17: "panties")
     const altP=T.includes("pen")?alt.replace(/\b(panties|pantie|pennies|penny's|penis|pen's|pens|penny)\b/g,"pen is"):alt;
-    let H=sameWords(T,fixPron(T,toks(altP.replace(/\b(thai|tight|dad|dat)\b(?= is\b|'s\b)/g,"that"))));
+    let H=dropMy(sameWords(T,fixPron(T,itFix(T,toks(T.includes("dad")?altP:altP.replace(/\b(thai|tight|dad|dat)\b(?= is\b|'s\b)/g,"that"))))));
     if(T.includes("it")&&!H.includes("it")){ const k=H.findIndex(w=>w==="that"||w==="this"); if(k>=0&&!T.includes(H[k])) H=H.map((w,i)=>i===k?"it":w); } // dad 2026-11-21: "That is funny" is fine for "It is funny" 
     // (2026-11-16) "It's great" no longer passes for "That's great": the coach bubble says "it 말고 다른 단어"
-    const core=T.filter(w=>!SMALL.has(w)); // only a / an / the may be dropped
+    const core=dropMy(T).filter(w=>!SMALL.has(w)); // only a / an / the (and o'clock, my before dad) may be dropped
     if(lcs(core,H.filter(w=>!SMALL.has(w))) < core.length) continue;
     if([...T].some(w=>KEY.has(w)&&!H.includes(w))) continue;
     if(T.some(w=>NEG.has(w)) !== H.some(w=>NEG.has(w))) continue;
@@ -659,8 +695,9 @@ function playSrc(key,src,text,role,rate){ rate=rate||1;
   if(src){ // a fresh player every time, and the tablet voice if the recording can't play, so a card is never silent
     const a=new Audio(src); audioCache[key]=a;
     return new Promise(res=>{ let done=false, started=false; const fin=()=>{ if(!done){ done=true; res(); } };
-      const fallback=()=>{ if(done||started) return; done=true; speakTTS(text,role,rate).then(res); };
-      a.onplaying=()=>{ started=true; }; a.onended=fin; a.onerror=fallback;
+      // dad 2026-12-01: a clip that started late played on top of the tablet voice → once the tablet voice takes over, the clip is silenced for good
+      const fallback=()=>{ if(done||started) return; done=true; try{ a.muted=true; a.pause(); }catch(e){} speakTTS(text,role,rate).then(res); };
+      a.onplaying=()=>{ if(done&&!started){ try{ a.pause(); }catch(e){} return; } started=true; }; a.onended=fin; a.onerror=fallback;
       a.play().catch(e=>{ if(e&&e.name==="NotAllowedError") fin(); else fallback(); });
       setTimeout(()=>{ if(!started&&!done&&a.paused) fallback(); },1500); setTimeout(fin,8000); }); }
   return speakTTS(text,role,rate);
@@ -1070,7 +1107,7 @@ async function wrAuto(c){ if(view!=="wr"||wrCur()!==c) return;
 function wrTarget(c){ if(c.k==="role") return roleText(c,Math.min(c.st.li,c.lines.length-1)); if(c.k==="say") return c.st.phase?c.x.s:c.x.w; if(c.k==="read"||c.k==="sight") return c.x.w; if(isRL(c)) return c.lines[c.st.li].t;
   if(c.k==="listen") return c.x.w; return ""; }
 // word-by-word check of a read line against all 5 recognizer guesses
-function gradeLine(line,alts){ const H=new Set(); (alts||[]).forEach(a=>toks(String(a).replace(/\b(\d+)\b/g,(m,d)=>NUMW[+d]||m)).forEach(x=>H.add(x)));
+function gradeLine(line,alts){ const H=new Set(); (alts||[]).forEach(a=>toks(numAlt(a)).forEach(x=>H.add(x)));
   const near=(t)=>{ if(H.has(t)) return true; const v=SWOK[t]||WR_OK[t]; if(v&&v.some(x=>H.has(x))) return true; if(t.length>=4) for(const x of H) if(x[0]===t[0]&&lev(x,t)<=(t.length>=6?2:1)) return true; return false; };
   return line.split(" ").map(w=>{ const ts=toks(w); return ts.length?ts.every(near):true; }); }
 // dad 2026-11-22: shadowing check — only meaning words count (not the/a/and/up…), and ONE recognizer guess must hold ~75% of them
@@ -1225,7 +1262,7 @@ function wrPanel(){ const r=wrRec(), P=wrPlan(), pg=BOOK_NW[P.pk][0];
 let view="home", L=null, gate=null, confirmReset=false, confirmToday=false;
 const app=document.getElementById("app");
 function render(){
-  ({home:renderHome,lesson:renderLesson,finish:renderFinish,gate:renderGate,parent:renderParent,cw:renderCW,wr:renderWR,wrdone:renderWRDone})[view]();
+  ({home:renderHome,lesson:renderLesson,finish:renderFinish,gate:renderGate,parent:renderParent,cw:renderCW,ld:renderLD,wr:renderWR,wrdone:renderWRDone})[view]();
   if(render.last!==view){ window.scrollTo(0,0); render.last=view; }
   { let b=document.getElementById("pvbar"); if(PREVIEW){ if(!b){ b=document.createElement("div"); b.id="pvbar"; document.body.appendChild(b); } b.innerHTML=`👀 내일(${todayStr().slice(5).replace("-","/")}) 미션 미리 해보는 중 · 기록은 안 남아요 <button id="pvend">끝내기</button>`; b.querySelector("#pvend").onclick=endPreview; } else if(b) b.remove(); }
   // dad 2026-11-17: the answer box must be on screen without scrolling by hand
@@ -1250,7 +1287,7 @@ function renderHome(){
   let mission;
   const wrLeft=wrOn()&&wrRec().last!==today&&(doneToday()||(S.spk&&S.spk.date===today)); // dad 2026-11-20: one mission straight through, no extra buttons
   if(wrLeft) mission=`<div class="mission"><h2>오늘의 미션 · 이어서 하기</h2><div class="plan">말하기 끝! 👏 이제 🔤 단어 + 📖 읽기만 하면 돼요</div><button class="go" id="wrstart">이어서 하기 ▶</button></div>`;
-  else if(doneToday()) mission=`<div class="mission done"><div class="spark" aria-hidden="true">✨ 🌟 ✨</div><h2>야호! 오늘 미션 성공! 🎉</h2>${S.days[today].pend?`<div class="donerow"><span class="donestk">🎁</span><div class="done-msg">보너스 낱말퀴즈를 다 풀면<br>스티커를 골라 붙여요!</div></div>`:`<div class="donerow"><span class="donestk">${h(S.days[today].sticker)}</span><div class="done-msg">새 스티커를 받았어요!<br>서현이 최고! 💜 내일 또 만나요</div></div>`}<div class="sub">오늘 배운 문장을 아빠한테 영어로 자랑해 봐요.</div><div style="display:flex;justify-content:center;margin-top:10px">${cwBonusBtn()}</div></div>`;
+  else if(doneToday()) mission=`<div class="mission done"><div class="spark" aria-hidden="true">✨ 🌟 ✨</div><h2>야호! 오늘 미션 성공! 🎉</h2>${S.days[today].pend?`<div class="donerow"><span class="donestk">🎁</span><div class="done-msg">보너스 ${bonusName()}를 다 풀면<br>스티커를 골라 붙여요!</div></div>`:`<div class="donerow"><span class="donestk">${h(S.days[today].sticker)}</span><div class="done-msg">새 스티커를 받았어요!<br>서현이 최고! 💜 내일 또 만나요</div></div>`}<div class="sub">오늘 배운 문장을 아빠한테 영어로 자랑해 봐요.</div><div style="display:flex;justify-content:center;margin-top:10px">${cwBonusBtn()}</div></div>`;
   else if(!q.some(c=>c.type!=="tip")) mission=`<div class="mission"><h2>오늘은 할 게 없어요</h2><div class="sub">내일 다시 와요!</div></div>`;
   else {
     const w=curWeek(), ss=S.session, resume=ss&&ss.qv===QV&&ss.date===today&&ss.week===w&&ss.i>0&&ss.i<ss.queue.length;
@@ -1772,7 +1809,7 @@ function finishLesson(){ logCards();
 function finalizeDay(n,wrong,wk,secs){ const today=todayStr(), owned=new Set(S.stickers), choices=STICKERS.filter(s=>!owned.has(s));
   const opts=shuffle(choices.length>=3?choices:STICKERS).slice(0,3), pick=opts[0]; if(!L) L={}; L.stkOpts=opts; W=null;
   // dad 2026-11-30: the sticker comes after the 🎁 보너스 낱말퀴즈 (if a board can't be made, right away as before)
-  if(!S.days[today]){ if(cwRec()){ S.days[today]={sticker:"🎁",pend:opts,n,wrong,week:wk,secs}; L.stkOpts=null; } else { S.days[today]={sticker:pick,n,wrong,week:wk,secs}; S.stickers.push(pick); } }
+  if(!S.days[today]){ if(bonusRec()){ S.days[today]={sticker:"🎁",pend:opts,n,wrong,week:wk,secs}; L.stkOpts=null; } else { S.days[today]={sticker:pick,n,wrong,week:wk,secs}; S.stickers.push(pick); } }
   save(); view="finish"; render(); fanfare();
 }
 function confetti(){
@@ -1792,7 +1829,7 @@ function streakBox(){ const n=streak(), today=todayStr(), dt=new Date(today+"T00
 function stkGive(){ const d=S.days[todayStr()]; if(!d||!d.pend) return; const o=d.pend; delete d.pend; d.sticker=o[0]; S.stickers.push(o[0]); if(!L) L={}; L.stkOpts=o; L.stkPicked=false; save(); }
 function renderFinish(){
   const d=S.days[todayStr()];
-  if(d&&d.pend){ app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div><h2>야호! 미션 성공!</h2><div class="cheer">서현이 정말 대단해요! 💜</div>${streakBox()}<div class="cheer">🎁 보너스 낱말퀴즈를 다 풀면 스티커를 골라요!</div>${cwBonusBtn()}</div>`;
+  if(d&&d.pend){ app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div><h2>야호! 미션 성공!</h2><div class="cheer">서현이 정말 대단해요! 💜</div>${streakBox()}<div class="cheer">🎁 보너스 ${bonusName()}를 다 풀면 스티커를 골라요!</div>${cwBonusBtn()}</div>`;
     confetti(); cwBind(); return; }
   app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div>${L&&L.stkOpts?`<h2>야호! 미션 성공!</h2><div class="cheer">마음에 드는 스티커를 골라요!</div><div class="pickstk">${L.stkOpts.map(x=>`<button class="${x===d.sticker&&L.stkPicked?"on":""}" data-stk="${x}">${x}</button>`).join("")}</div>`:`<div class="bigsticker">${h(d.sticker)}</div><h2>야호! 미션 성공!</h2>`}<div class="cheer">서현이 정말 대단해요! 💜</div>${L&&L.stkOpts?"":streakBox()}${L&&L.stkOpts?"":cwBonusBtn()}<button class="big next" id="home">스티커 붙이러 가기 ✨</button></div>`;
   confetti(); cwBind();
@@ -1965,8 +2002,93 @@ async function cwPut(l,btn){ if(CW.busy) return; const r=cwRec(), x=r.b.words[CW
     const e=document.getElementById("cwend"); if(e) e.onclick=()=>{ CW=null; if(pend){ stkGive(); view="finish"; render(); fanfare(); } else { view="home"; render(); } }; return; }
   const n=r.b.words.findIndex(w=>!cwFull(r,w)); cwPick(n); }
 addEventListener("keydown",e=>{ if(view==="cw"&&CW&&/^[a-z]$/i.test(e.key)) cwPut(e.key.toLowerCase()); });
-const cwBonusBtn=()=>{ const r=S.cw&&S.cw[todayStr()]; return `<button class="big" id="cwgo" style="background:var(--sun);color:var(--ink)">🎁 보너스 낱말퀴즈${r&&r.done?" ✅":""}</button>`; };
-const cwBind=()=>{ const e=document.getElementById("cwgo"); if(e) e.onclick=cwStart; };
+const cwBonusBtn=()=>{ const k=bonusKind(), r=S[k]&&S[k][todayStr()]; return `<button class="big" id="cwgo" style="background:var(--sun);color:var(--ink)">🎁 보너스 ${k==="ld"?"🪜 사다리 퀴즈":"낱말퀴즈"}${r&&r.done?" ✅":""}</button>`; };
+const cwBind=()=>{ const e=document.getElementById("cwgo"); if(e) e.onclick=bonusStart; };
+// ---------- 🪜 bonus 사다리 퀴즈 (서현 + dad 2026-12-01, design A) ----------
+// every other day instead of the 낱말퀴즈: tap an animal → it rides the ladder down to a box → the box holds a Korean sentence from today / yesterday → say it in English
+const LDA=["🐶","🐰","🐱","🐻"], LDLV=7;
+function bonusKind(d){ d=d||todayStr(); const want=Math.round(Date.parse(d+"T00:00:00Z")/864e5)%2===1?"ld":"cw", other=want==="ld"?"cw":"ld"; // 2026-12-02 = ladder
+  const has=k=>{ const m=S[k]; return !!(m&&m[d]&&m[d].b); }; return has(want)?want:has(other)?other:want; }
+const bonusName=()=>bonusKind()==="ld"?"사다리 퀴즈":"낱말퀴즈";
+function bonusRec(){ const k=bonusKind(); return k==="ld"?(ldRec()||cwRec()):(cwRec()||ldRec()); }
+function ldSrc(){ const m=new Map(); ITEMS.forEach(i=>{ if(i.ko&&i.text) m.set(i.text,{t:i.text,ko:i.ko,a:i.src_audio||null}); });
+  PHONE.forEach(p=>{ if(p.ko&&p.text&&!m.has(p.text)) m.set(p.text,{t:p.text,ko:p.ko,a:p.url||null}); }); return m; }
+function ldPool(){ const today=todayStr(), y=ymd(new Date(Date.parse(today+"T12:00:00")-864e5)), src=ldSrc();
+  const seen=d=>[...new Set((S.heardLog||[]).filter(x=>x.d===d).map(x=>x.t))].filter(t=>src.has(t)&&t.split(" ").length<=8);
+  const tdy=shuffle(seen(today)), yst=shuffle(seen(y).filter(t=>!tdy.includes(t)));
+  const out=[...tdy.slice(0,2),...yst.slice(0,2)]; for(const t of [...tdy,...yst]) if(out.length<4&&!out.includes(t)) out.push(t);
+  if(out.length<4){ const w=curWeek(); shuffle(ITEMS.filter(i=>i.ko&&i.week===(w>0?w:S.bookWeek||1)&&!out.includes(i.text)&&i.text.split(" ").length<=8)).forEach(i=>{ if(out.length<4) out.push(i.text); }); }
+  return out.length===4?out.map(t=>src.get(t)):null; }
+function ldPath(R,i){ const X=k=>12.5+25*k, pts=[[X(i),0]];
+  for(let lv=0;lv<LDLV;lv++){ const y=(lv+1)*100/(LDLV+1), r=R.find(([l,a])=>l===lv&&(a===i||a===i-1)); if(r){ pts.push([X(i),y]); i=r[1]===i?i+1:i-1; pts.push([X(i),y]); } }
+  pts.push([X(i),100]); return {pts,end:i}; }
+function ldMake(){ const qs=ldPool(); if(!qs) return null; let R=[];
+  for(let k=0;k<80;k++){ R=[]; for(let lv=0;lv<LDLV;lv++){ const o=pickOne([[0],[1],[2],[0,2],[0,2],[1]]); o.forEach(a=>R.push([lv,a])); }
+    if([0,1,2,3].filter(i=>ldPath(R,i).end!==i).length>=3) break; }
+  return {qs,R,v:1}; }
+function ldRec(){ const today=todayStr(); S.ld=S.ld||{}; let r=S.ld[today];
+  if(!r||!r.b){ const b=seeded("ld"+today,ldMake); if(!b) return null; r=S.ld[today]={b,used:{},res:{},done:false};
+    Object.keys(S.ld).sort().slice(0,-30).forEach(k=>delete S.ld[k]); save(); }
+  return r; }
+let LD=null; // {phase:"pick"|"run"|"ask"|"end", box, tries, hint, ans, heard, msg, listening}
+function ldStart(){ const r=ldRec(); if(!r) return cwStart(); if(r.done&&S.days[todayStr()]&&S.days[todayStr()].pend){ stkGive(); view="finish"; render(); return; }
+  LD={phase:r.done?"end":"pick",msg:r.done?"🏆 다 열었어요! 서현이 최고!":"동물을 하나 골라요! 사다리를 타고 내려가서 상자를 열어요 🎁"}; stopAll(); view="ld"; render(); }
+function bonusStart(){ return bonusKind()==="ld"?ldStart():cwStart(); }
+function renderLD(){ const r=ldRec(); if(!r){ view="home"; return render(); } const b=r.b, port=innerHeight>innerWidth;
+  const ends={}; Object.keys(r.used).forEach(i=>ends[ldPath(b.R,+i).end]=+i);
+  const nOpen=Object.keys(r.res).length, q=LD.box>=0?b.qs[LD.box]:null;
+  const legs=[0,1,2,3].map(i=>`<line x1="${12.5+25*i}" y1="0" x2="${12.5+25*i}" y2="100"/>`).join("")+b.R.map(([lv,a])=>{ const y=(lv+1)*100/(LDLV+1); return `<line x1="${12.5+25*a}" y1="${y}" x2="${12.5+25*(a+1)}" y2="${y}"/>`; }).join("");
+  const trails=Object.keys(r.used).map(i=>`<polyline class="t${i}" points="${ldPath(b.R,+i).pts.map(p=>p.join(",")).join(" ")}"/>`).join("");
+  const tops=LDA.map((a,i)=>`<button data-top="${i}" class="${r.used[i]!==undefined?"used":""}" ${LD.phase!=="pick"||r.used[i]!==undefined?"disabled":""}>${a}</button>`).join("");
+  const boxes=[0,1,2,3].map(j=>{ const st=r.res[j]; return `<div class="ldbx ${st?"open":""} ${LD.box===j&&LD.phase==="ask"?"cur":""}">${st?(st==="ok"?"🦴":"⭐"):"🎁"}<s>${j+1}</s></div>`; }).join("");
+  let panel="";
+  if(LD.phase==="ask"&&q){ panel=`<div class="cwclue"><div class="ds">${LDA[ends[LD.box]]} ${LD.box+1}번 상자</div><div class="ldko">${h(q.ko)}</div><div class="sk">영어로 말해 봐요!</div>
+      ${LD.ans?`<div class="hintans">${h(q.t)}</div>`:LD.hint?`<div class="hintans frame">${h(frameOf(q.t))}</div>`:""}</div>
+    <div style="display:flex;justify-content:center"><button class="mic ${LD.listening?"on":""}" id="ldmic" aria-label="말하기">${POODLE}</button></div>
+    <div class="heard">${LD.heard?`이렇게 들렸어요: <b>${h(LD.heard)}</b>`:""}</div>
+    <div class="cwbtn"><button id="ldhint">💡 힌트</button><button id="ldans">🔊 정답 듣기</button></div>`; }
+  else if(LD.phase==="end") panel=`<div class="cwmsg">${h(LD.msg)}</div><div class="cwtiles"><button class="big next" id="ldend" style="width:auto">${S.days[todayStr()]&&S.days[todayStr()].pend?"🎁 스티커 고르러 가기":"🏆 다 열었어요! 홈으로"}</button></div>`;
+  app.innerHTML=`<div class="cwx ldx ${port?"port":""}"><div class="cwtop"><b>🎁 보너스 사다리 퀴즈</b><span>${nOpen} / 4</span><button id="cwx">✕ 닫기</button></div>
+   <div class="cwbody"><div class="ldl"><div class="ldrow">${tops}</div><div class="ldbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g class="lg">${legs}</g><g class="tr">${trails}<polyline id="ldtrail" class="t${LD.top>=0?LD.top:0}" points=""/></g></svg><span class="ldrider" id="ldrider"></span></div><div class="ldrow">${boxes}</div></div>
+   <div class="cwr">${LD.phase==="ask"?"":`<div class="cwmsg">${h(LD.msg)}</div>`}${panel}</div></div></div>`;
+  document.getElementById("cwx").onclick=()=>{ stopAll(); LD=null; view="home"; render(); };
+  app.querySelectorAll("[data-top]").forEach(e=>e.onclick=()=>ldRun(+e.dataset.top));
+  const g=id=>document.getElementById(id);
+  if(g("ldmic")) g("ldmic").onclick=()=>{ if(!LD.listening) ldListen(); };
+  if(g("ldhint")) g("ldhint").onclick=()=>{ LD.hint=true; LD.helped=true; render(); };
+  if(g("ldans")) g("ldans").onclick=async()=>{ LD.ans=true; LD.helped=true; const me=LD; render(); await ldSay(q); if(LD===me&&view==="ld"&&LD.phase==="ask") ldListen(); };
+  if(g("ldend")) g("ldend").onclick=()=>{ const pend=!!(S.days[todayStr()]&&S.days[todayStr()].pend); LD=null; if(pend){ stkGive(); view="finish"; render(); fanfare(); } else { view="home"; render(); } };
+}
+const ldSay=q=>playSrc("ld:"+q.t,q.a,q.t);
+const ldWait=ms=>new Promise(z=>setTimeout(z,ms));
+async function ldRun(i){ const r=ldRec(); if(!LD||LD.phase!=="pick"||r.used[i]!==undefined) return; const me=LD; stopAll();
+  const {pts,end}=ldPath(r.b.R,i); LD.phase="run"; LD.top=i; LD.msg="슝~ 내려가는 중!"; render();
+  const rd=document.getElementById("ldrider"), tr=document.getElementById("ldtrail"); if(!rd) return;
+  rd.textContent=LDA[i]; rd.style.transition="none"; rd.style.left=pts[0][0]+"%"; rd.style.top=pts[0][1]+"%"; rd.style.opacity=1; let done=[pts[0]];
+  for(let k=1;k<pts.length;k++){ if(LD!==me||view!=="ld") return; const [x0,y0]=pts[k-1], [x1,y1]=pts[k], ms=Math.max(160,Math.hypot(x1-x0,y1-y0)*13);
+    rd.style.transition=`left ${ms}ms linear, top ${ms}ms linear`; void rd.offsetWidth; rd.style.left=x1+"%"; rd.style.top=y1+"%";
+    if(x1!==x0) pop(); await ldWait(ms); done.push(pts[k]); if(tr) tr.setAttribute("points",done.map(p=>p.join(",")).join(" ")); }
+  if(LD!==me||view!=="ld") return;
+  r.used[i]=end; save(); chime(); Object.assign(LD,{phase:"ask",box:end,tries:0,hint:false,ans:false,helped:false,heard:""}); render();
+  const q=r.b.qs[end]; ldListen(); }
+function pop(){ try{ const C=window.AudioContext||window.webkitAudioContext; const c=chime.c||(chime.c=new C()); if(c.state==="suspended") c.resume(); const o=c.createOscillator(),gn=c.createGain(),t=c.currentTime;
+  o.frequency.setValueAtTime(880,t); o.frequency.exponentialRampToValueAtTime(1320,t+.06); gn.gain.setValueAtTime(.0001,t); gn.gain.exponentialRampToValueAtTime(.12,t+.01); gn.gain.exponentialRampToValueAtTime(.0001,t+.09); o.connect(gn).connect(c.destination); o.start(t); o.stop(t+.1); }catch(e){} }
+async function ldListen(){ const me=LD, r=ldRec(); if(!me||me.phase!=="ask"||me.listening) return; const q=r.b.qs[me.box];
+  me.listening=true; render(); const res=await listenOnce(); if(LD!==me||view!=="ld") return; me.listening=false;
+  if(res.aborted){ render(); return; } // stopped by 정답 듣기 → that button listens again
+  const alts=res.alts||[]; const ok=!!(alts.length&&(matches(q.t,alts,true)||easyMatch(q.t,alts))); logHeard(q.t,alts,ok); me.heard=alts[0]||"(잘 안 들렸어요)";
+  if(ok){ ynTip(); chime(); me.ans=true; me.msg="딩동댕! 🦴"; r.res[me.box]=me.tries||me.helped?"try":"ok"; save(); render(); await ldSay(q); return ldNext(me); }
+  me.tries++;
+  if(me.tries===1){ buzz(); me.hint=true; render(); return ldListen(); } // 1st miss: the 💡 frame shows, she tries again
+  // 2nd miss: hear the answer, say it once after it, and move on (never blocks)
+  me.ans=true; render(); await ldSay(q); if(LD!==me||view!=="ld") return;
+  me.listening=true; render(); const r2=await listenOnce(); if(LD!==me||view!=="ld") return; me.listening=false;
+  const a2=r2.alts||[]; if(a2.length){ const ok2=matches(q.t,a2,true)||easyMatch(q.t,a2); logHeard(q.t,a2,ok2); me.heard=a2[0]; if(ok2) chime(); }
+  r.res[me.box]="try"; save(); render(); ldNext(me); }
+async function ldNext(me){ await ldWait(1300); if(LD!==me||view!=="ld") return; const r=ldRec();
+  if(Object.keys(r.res).length>=4){ r.done=true; save(); fanfare(); confetti(); Object.assign(LD,{phase:"end",box:-1,msg:"🏆 상자 4개를 다 열었어요! 서현이 최고!"}); return render(); }
+  Object.assign(LD,{phase:"pick",box:-1,top:-1,msg:"좋아요! 다른 동물을 골라요 🎁"}); render(); }
+
 
 // ---------- parent ----------
 function openGate(){ gate={mode:S.pin?"enter":"new",input:"",first:null,err:""}; view="gate"; render(); }
@@ -2055,7 +2177,7 @@ function renderParent(){
   </div>
   <div class="panel"><h3>오늘 공부</h3>
     <div class="tools">${S.offset?`<button class="tbtn" id="real">오늘로 돌아오기</button>`:""}${confirmToday?`<button class="tbtn warn" id="today0">정말 오늘 공부를 지울까요?</button><button class="tbtn" id="today0no">취소</button>`:`<button class="tbtn" id="today0ask">오늘 공부 처음부터</button>`}${PREVIEW?"":`<button class="tbtn" id="pvgo">▶ 내일 미션 미리 해보기</button>`}</div>
-    <div class="note">${syncState} · 앱 버전 ${APPV} · 전화영어 문장 ${PHONE.length}개 · 🧩 낱말퀴즈 오늘 ${(S.cw&&S.cw[today]&&S.cw[today].done)?"다 풀었어요 ✅":(S.cw&&S.cw[today])?"하는 중":"아직"}${S.offset?` · 지금 보는 날짜 ${today} (실제보다 ${S.offset}일 뒤)`:""}</div></div>
+    <div class="note">${syncState} · 앱 버전 ${APPV} · 전화영어 문장 ${PHONE.length}개 · 🎁 보너스 오늘 ${(()=>{ const k=bonusKind(today), m=S[k]&&S[k][today]; return (k==="ld"?"🪜 사다리 퀴즈 ":"🧩 낱말퀴즈 ")+(m&&m.done?"다 풀었어요 ✅":m?"하는 중":"아직"); })()}${S.offset?` · 지금 보는 날짜 ${today} (실제보다 ${S.offset}일 뒤)`:""}</div></div>
   <div class="panel"><h3>📦 천일문 파일</h3><div class="note">지금 파일: ${MAXW}주차까지 들어 있어요. 새 파일을 받으면 여기서 골라 주세요 (공부 기록은 그대로예요). 그림책 파일(picture-book.json)도 여기서 골라요.</div><div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.slow?" 🔊 더 천천히 읽는 소리 (11/30 새 파일)":" ⚠️ 11/30에 보낸 더 천천히 읽는 새 picture-book.json 을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요.`}</div><label class="tbtn" style="cursor:pointer;display:inline-block">새 천일문 파일 고르기<input id="packin2" type="file" hidden></label><span id="packmsg" class="note"></span></div>
   <div class="panel"><h3>📋 카드 순서 (대분류 › 중분류 › 소분류 › 문장)</h3><div id="ctbl">${cardTables()}</div></div>
   <div class="panel"><h3>자주 틀리는 문장 <span class="note">요즘 틀린 문장이 먼저, 그다음 많이 틀린 순서 (최대 8개)</span></h3><div class="list">${weak.length?weak.map(row).join(""):`<div class="note">아직 틀린 문장이 없어요.</div>`}</div></div>
@@ -2091,7 +2213,7 @@ function renderParent(){
   if($("today0")) $("today0").onclick=()=>{ confirmToday=false; const today=todayStr(), sn=S.daySnap; // undo everything done today: answers, timer, sticker
     if(sn&&sn.date===today){ S.items=sn.items; S.talks=sn.talks; S.weekPass=sn.weekPass; S.nextWeek=sn.nextWeek; if("wr" in sn) S.wr=sn.wr; } S.spk=null;
     if(S.days[today]){ const k=S.stickers.lastIndexOf(S.days[today].sticker); if(k>=0) S.stickers.splice(k,1); delete S.days[today]; }
-    S.heardLog=(S.heardLog||[]).filter(x=>x.d!==today); S.session=null; S.daySnap=null; S.wsess=null; if(S.cw) delete S.cw[today]; CW=null; save(); view="home"; render(); };
+    S.heardLog=(S.heardLog||[]).filter(x=>x.d!==today); S.session=null; S.daySnap=null; S.wsess=null; if(S.cw) delete S.cw[today]; if(S.ld) delete S.ld[today]; CW=null; LD=null; save(); view="home"; render(); };
   if($("real")) $("real").onclick=()=>{S.offset=0;save();render();};
   $("pinchg").onclick=()=>{ gate={mode:"new",input:"",first:null,err:""}; view="gate"; render(); };
   if($("reset")) $("reset").onclick=()=>{confirmReset=true;render();};
