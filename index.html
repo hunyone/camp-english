@@ -411,6 +411,7 @@ ITEMS.concat(PHONE).forEach(i=>{ if(FEELKO[i.text]) i.ko=FEELKO[i.text];
   // dad 2026-11-30: Korean prompts end with a period, or a question mark for questions
   if(i.ko&&!/[.?!~…)]$/.test(i.ko.trim())) i.ko=i.ko.trim()+(/\?$/.test(i.text)?"?":"."); });
 PTALKS.forEach(t=>{ t.src="phone"; t.lines.forEach(l=>l.src_audio=l.url); talkById[t.id]=t; });
+const JEJU_DAY="2026-12-02"; // dad 2026-12-01: trip day → phone half = only the 10 Jeju / homework sentences before the call, no 단어·읽기
 const PHONE_UNITS=2, PHONE_SAY=10, PHONE_TALK=1, TENSE_N=2;
 // dad 2026-11-19: about 20 minutes a day, half 천일문 and half 전화영어 (minutes, estimated per card)
 const HALF_MIN=10, NEW_BOOK=4, NEW_ERA="2026-11-19";
@@ -515,7 +516,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/01-1"; // shown on home (under the chips) and in the parent screen
+const APPV="12/01-2"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
@@ -839,6 +840,7 @@ function notRecent(list,n){ const today=todayStr(), y=addDays(today,-1); const a
 const FMTS=["blank","order","ko"];
 function revFmt(id){ const s=S.items[id]; let f=s.recentWrong>0||s.box<=1?"blank":s.box===2?"order":"ko"; if(s.lf===f) f=FMTS[(FMTS.indexOf(f)+1)%3]; return f; } // never the same shape twice in a row
 function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv:[],tk:[],gm:[]};
+  if(today===JEJU_DAY){ const J=PBASE.filter(b=>b.lesson===JEJU_DAY); if(J.length) return J.map(b=>({type:"say",id:b.id,fresh:!S.items[b.id],phone:true})); }
   // new: the newest lesson's first unseen sentence + 2 of its first swaps; else the next drills of a sentence already met
   const nb=[...PBASE].filter(b=>!S.items[b.id]).sort((a,b)=>(b.lesson||"").localeCompare(a.lesson||"")||PBASE.indexOf(a)-PBASE.indexOf(b))[0];
   if(nb){ out.nw.push(nb); pDrills(nb,1).filter(d=>!S.items[d.id]).slice(0,2).forEach(d=>out.nw.push(d)); }
@@ -974,7 +976,7 @@ function lev(a,b){ const d=[...Array(b.length+1).keys()]; for(let i=1;i<=a.lengt
 const wrHit=(w,alts)=>{ const ok=WR_OK[w]||[w,w+"s",w+"es"], far=w.length>=4?2:1, w2=w.replace(/\s/g,"");
   return (alts||[]).some(a=>{ const t=String(a).toLowerCase().replace(/\b\d+\b/g,m=>NUMWD[m]||m); if(t.replace(/[^a-z]/g,"").includes(w2)) return true;
     return t.split(/[^a-z']+/).some(x=>x&&(ok.includes(x)||(x[0]===w[0]&&lev(x,w)<=far))); }); };
-const wrOn=()=>S.wrOn!==false;
+const wrOn=()=>S.wrOn!==false&&todayStr()!==JEJU_DAY;
 function wrRec(){ return S.wr||(S.wr={n:0,words:{},sight:{},last:null}); }
 // dad 2026-11-20 (book text felt hard): reading = read it yourself first + sight words. Each book page gets 2 easy lines of our own full of sight words;
 // a page lasts 2 done days. The page's picture comes from picture-book.json (tablet only); the easy lines below are ours.
@@ -1255,7 +1257,7 @@ function wrPanel(){ const r=wrRec(), P=wrPlan(), pg=BOOK_NW[P.pk][0];
   return `<div class="panel"><h3>🔤 단어 + 📖 읽기 (말하기 20분 뒤 6분 → 하루 약 26분)</h3>
   <div class="field"><label for="wron">매일 미션에 넣기</label><select id="wron"><option value="1" ${wrOn()?"selected":""}>켜기</option><option value="0" ${wrOn()?"":"selected"}>끄기</option></select></div>
   <div class="note">${r.n}일 했어요 · 배운 단어 ${Object.keys(r.words).length}개 · 다음: 새 단어 ${P.words.map(x=>x.e+" "+h(x.w)).join(", ")}${P.rev.length?` · 복습 ${P.rev.map(x=>h(x.w)).join(", ")}`:""} · 소리 ${h(P.snd.snd)} · 그림책 ${pg}쪽 (예전 쪽 + 어제 쪽 + 새 쪽, 모두 따라 읽기)</div>
-  <div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.slow?" 🔊 더 천천히 읽는 소리 (11/30 새 파일)":" ⚠️ 11/30에 보낸 더 천천히 읽는 새 picture-book.json 을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요. 위 "📦 천일문 파일"에서 picture-book.json 을 골라 주세요. 없으면 그림책 읽기만 빠져요.`}</div>
+  <div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.voice==="matilda"?" 🔊 Matilda 목소리 (12/1 새 파일)":" ⚠️ 12/1에 보낸 새 그림책 파일(picture-book-matilda.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요. 위 "📦 천일문 파일"에서 picture-book.json 을 골라 주세요. 없으면 그림책 읽기만 빠져요.`}</div>
   <div><button class="tbtn" id="wrgo" style="font-size:18px;padding:10px 18px">다음 단어·읽기 미리 해 보기 ▶</button> <span class="note">기록에 안 남아요</span></div></div>`; }
 
 // ---------- views ----------
@@ -2178,7 +2180,7 @@ function renderParent(){
   <div class="panel"><h3>오늘 공부</h3>
     <div class="tools">${S.offset?`<button class="tbtn" id="real">오늘로 돌아오기</button>`:""}${confirmToday?`<button class="tbtn warn" id="today0">정말 오늘 공부를 지울까요?</button><button class="tbtn" id="today0no">취소</button>`:`<button class="tbtn" id="today0ask">오늘 공부 처음부터</button>`}${PREVIEW?"":`<button class="tbtn" id="pvgo">▶ 내일 미션 미리 해보기</button>`}</div>
     <div class="note">${syncState} · 앱 버전 ${APPV} · 전화영어 문장 ${PHONE.length}개 · 🎁 보너스 오늘 ${(()=>{ const k=bonusKind(today), m=S[k]&&S[k][today]; return (k==="ld"?"🪜 사다리 퀴즈 ":"🧩 낱말퀴즈 ")+(m&&m.done?"다 풀었어요 ✅":m?"하는 중":"아직"); })()}${S.offset?` · 지금 보는 날짜 ${today} (실제보다 ${S.offset}일 뒤)`:""}</div></div>
-  <div class="panel"><h3>📦 천일문 파일</h3><div class="note">지금 파일: ${MAXW}주차까지 들어 있어요. 새 파일을 받으면 여기서 골라 주세요 (공부 기록은 그대로예요). 그림책 파일(picture-book.json)도 여기서 골라요.</div><div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.slow?" 🔊 더 천천히 읽는 소리 (11/30 새 파일)":" ⚠️ 11/30에 보낸 더 천천히 읽는 새 picture-book.json 을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요.`}</div><label class="tbtn" style="cursor:pointer;display:inline-block">새 천일문 파일 고르기<input id="packin2" type="file" hidden></label><span id="packmsg" class="note"></span></div>
+  <div class="panel"><h3>📦 천일문 파일</h3><div class="note">지금 파일: ${MAXW}주차까지 들어 있어요. 새 파일을 받으면 여기서 골라 주세요 (공부 기록은 그대로예요). 그림책 파일(picture-book.json)도 여기서 골라요.</div><div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.voice==="matilda"?" 🔊 Matilda 목소리 (12/1 새 파일)":" ⚠️ 12/1에 보낸 새 그림책 파일(picture-book-matilda.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요.`}</div><label class="tbtn" style="cursor:pointer;display:inline-block">새 천일문 파일 고르기<input id="packin2" type="file" hidden></label><span id="packmsg" class="note"></span></div>
   <div class="panel"><h3>📋 카드 순서 (대분류 › 중분류 › 소분류 › 문장)</h3><div id="ctbl">${cardTables()}</div></div>
   <div class="panel"><h3>자주 틀리는 문장 <span class="note">요즘 틀린 문장이 먼저, 그다음 많이 틀린 순서 (최대 8개)</span></h3><div class="list">${weak.length?weak.map(row).join(""):`<div class="note">아직 틀린 문장이 없어요.</div>`}</div></div>
   ${PHONE.length?`<div class="panel"><h3>📞 전화영어 (수업 문장 ${PBASE.length}개 · 바꿔 말하기 포함 ${PHONE.length}개)</h3><div class="note">매일 미션 맨 앞에 새 수업 문장 1개 + 바꿔 말하기 2개, 복습 3개, 선생님 질문 1개, 게임 2개(단어 맞추기 · 어제/매일 · 챙겨 가기 · in/on/under 중 날마다 돌아가며)가 나와요. 각 문장은 ① 뒤 단어 바꾸기 → ② 앞 사람 바꾸기 → ③ 질문하고 대답하기 순서로, 앞 단계 문장을 다 맞히면 다음 단계가 열려요.</div><div class="note">익히는 중 = 맞힌 적은 있지만 아직 덜 익은 문장 · 헷갈림 = 최근에 틀린 문장 (그 뒤 두 번 맞히면 풀려요) · 아는 문장 = 최근 안 틀리고 세 번 넘게 이어서 맞힌 문장 · 아직 = 안 나온 문장</div><div class="list">${PBASE.slice().sort((a,b)=>PORD[status(S.items[a.id])]-PORD[status(S.items[b.id])]).map(i=>{ const s=S.items[i.id], k=status(s), st=openStage(i), stl=[1,2,3].some(n=>pDrills(i,n).length)?" · 지금 "+["","① 뒤 단어 바꾸기","② 앞 사람 바꾸기","③ 질문·대답"][st]:""; return `<div class="row" style="grid-template-columns:1fr auto auto"><div class="t">${h(i.text)}<small>${h(i.ko)} · ${i.lesson.slice(5).replace("-","/")} 수업${stl}${s?` · 틀림 ${s.wrong}번`:""}</small></div><span class="pill ${label[k][1]}">${label[k][0]}</span><button class="mini" data-play="${i.id}" aria-label="듣기">🔊</button></div>`; }).join("")}${PTALKS.filter(t=>!t.base).sort((a,b)=>PORD[status(S.talks[a.id])]-PORD[status(S.talks[b.id])]).map(t=>{ const s=S.talks[t.id], k=status(s); return `<div class="row" style="grid-template-columns:1fr auto"><div class="t">${h(t.lines[0].text)} → ${h(t.lines[1].text)}<small>선생님 질문 · ${t.lines[1].ko}</small></div><span class="pill ${label[k][1]}">${label[k][0]}</span></div>`; }).join("")}</div></div>`:""}

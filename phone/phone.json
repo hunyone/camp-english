@@ -1793,6 +1793,86 @@
    "text": "My dad wants to go there.",
    "ko": "아빠는 거기 가고 싶어 해요",
    "url": null
+  },
+  {
+   "id": "p1202s0",
+   "lesson": "2026-12-02",
+   "text": "The weather is so nice in Jeju!",
+   "ko": "제주도 날씨가 너무 좋아요!",
+   "url": "phone/m19013a99221.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1202s1",
+   "lesson": "2026-12-02",
+   "text": "I ate a lot of yummy food.",
+   "ko": "맛있는 거 많이 먹었어요.",
+   "url": "phone/mdf2ec50556b.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1202s2",
+   "lesson": "2026-12-02",
+   "text": "Do you want to come to Jeju?",
+   "ko": "선생님도 제주도에 오고 싶어요?",
+   "url": "phone/meda9a3c639f.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1202s3",
+   "lesson": "2026-12-02",
+   "text": "Jeju is so pretty!",
+   "ko": "제주도는 너무 예뻐요!",
+   "url": "phone/md048a96eb99.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1202s4",
+   "lesson": "2026-12-02",
+   "text": "I'm in Jeju now!",
+   "ko": "지금 제주도에 있어요!",
+   "url": "phone/m0e680a9251b.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1202s5",
+   "lesson": "2026-12-02",
+   "text": "It's a family trip.",
+   "ko": "가족 여행이에요.",
+   "url": "phone/m382b37ca3b9.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1202s6",
+   "lesson": "2026-12-02",
+   "text": "I came here by plane.",
+   "ko": "비행기 타고 왔어요.",
+   "url": "phone/m6f319c96cbc.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1202s7",
+   "lesson": "2026-12-02",
+   "text": "I ate tangerines.",
+   "ko": "귤을 먹었어요.",
+   "url": "phone/mdc250ca3a88.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1202s8",
+   "lesson": "2026-12-02",
+   "text": "I'm sorry. I didn't do my homework today.",
+   "ko": "미안해요. 오늘 숙제를 못 했어요.",
+   "url": "phone/m1ef7b95dbeb.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1202s9",
+   "lesson": "2026-12-02",
+   "text": "I'll do it tomorrow.",
+   "ko": "내일 할게요.",
+   "url": "phone/m42d6e23ad36.mp3",
+   "pri": true
   }
  ],
  "talks": [
