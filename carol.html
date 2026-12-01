@@ -75,8 +75,8 @@ button{font-family:var(--f-disp);cursor:pointer;-webkit-tap-highlight-color:tran
 <script>
 // 🎄 서현이 캐롤 (dad 2026-12-01): one Christmas-pink dashboard — synced lyrics with Korean under each line, 해석 / 단어 / 핵심 표현 / 퀴즈 tabs.
 // "We Wish You a Merry Christmas" is a traditional carol (public domain). The sung MP3 dad brought stays on the tablet (IndexedDB), never in this repo.
-// Timings: found by speech recognition on dad's MP3 — 9 parts of 4 lines, first line at 4.3 s, each line 2.6 s; the track's next song starts at ~98.5 s, so we stop there.
-const T0=4.3, LINE=2.6, END=98.3;
+// Timings: found by speech recognition on dad's MP3 (SECT below); the track's next song starts at ~98.5 s, so we stop there.
+const END=98.6;
 const V1=[["We wish you a Merry Christmas,","즐거운 크리스마스 보내세요,"],["we wish you a Merry Christmas,","즐거운 크리스마스 보내세요,"],["we wish you a Merry Christmas","즐거운 크리스마스 보내세요"],["and a Happy New Year!","그리고 새해 복 많이 받으세요!"]];
 const CH=[["Good tidings we bring","좋은 소식을 가져왔어요"],["to you and your kin.","여러분과 가족에게요."],["We wish you a Merry Christmas","즐거운 크리스마스 보내세요"],["and a Happy New Year!","그리고 새해 복 많이 받으세요!"]];
 const rep=(a,b,last,lk)=>[[a,b],[a.replace(/^Oh, b/,"b").replace(/^W/,"w"),b],[a.replace(/^Oh, b/,"b").replace(/^W/,"w"),b],[last,lk]];
@@ -84,7 +84,9 @@ const V2=rep("Oh, bring us some figgy pudding,","무화과 푸딩을 좀 가져�
 const V3=rep("We won't go until we get some,","받을 때까지 안 갈 거예요,","so bring it right here!","그러니까 여기로 가져다주세요!");
 const V4=rep("We all like our figgy pudding,","우리 모두 무화과 푸딩을 좋아해요,","with all its good cheer!","맛있고 즐거운 푸딩 최고!");
 const PARTS=[["🎄 1절",V1],["🎁 후렴",CH],["🍮 2절",V2],["🎁 후렴",CH],["🚪 3절",V3],["🎁 후렴",CH],["💕 4절",V4],["🎁 후렴",CH],["🎄 마지막",V1]];
-const LINES=[]; PARTS.forEach(([sec,ls],p)=>ls.forEach(([en,ko],k)=>LINES.push({en,ko,sec:k===0?sec:null,t:T0+(p*4+k)*LINE-.15})));
+// dad 12/01: lyrics ran a little ahead of the song → each part's real start, measured on the recording (4 lines spread evenly inside a part)
+const SECT=[4.4,15.0,25.7,36.2,46.0,56.6,67.0,77.8,87.6,98.2];
+const LINES=[]; PARTS.forEach(([sec,ls],p)=>ls.forEach(([en,ko],k)=>LINES.push({en,ko,sec:k===0?sec:null,t:SECT[p]+(SECT[p+1]-SECT[p])*k/4-.05})));
 LINES.forEach((l,i)=>l.e=(LINES[i+1]?LINES[i+1].t:END));
 const VOC=[["🌟","wish","바라다, 빌다","We wish you…"],["🎄","Merry Christmas","즐거운 크리스마스","Merry Christmas"],["🎆","Happy New Year","새해 복 많이","Happy New Year"],["📮","tidings","소식 (옛날 말)","tidings"],["👨‍👩‍👧","kin","가족 (옛날 말)","kin"],["🤲","bring","가져오다","bring"],["🍮","figgy pudding","무화과 푸딩 (영국 크리스마스 디저트)","figgy pudding"],["🙅","won't go","안 갈 거예요","won't go"],["⏳","until","~할 때까지","until"],["📍","right here","바로 여기","right here"],["😊","good cheer","즐거움, 기쁨","good cheer"],["💕","all like","모두 좋아해요","all like"]];
 const KEYP=[["We wish you ___!","~하길 바라요! (축하할 때)",[["We wish you a Happy Birthday!","생일 축하해요!"],["I wish you good luck!","행운을 빌어요!"]]],
