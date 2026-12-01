@@ -1,0 +1,182 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>서현이 캐롤</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500;600&family=Gowun+Dodum&display=swap">
+<style>
+:root{--bg:#F6F1FC;--card:#fff;--ink:#3B2E55;--muted:#7E7299;--line:#E6DCF4;--pine:#8E6FD0;--pine-soft:#EEE6FB;--maple:#E06A92;--sun:#FFCF6B;--sun-soft:#FFF4D8;--green:#5DBB8A;
+ --f-disp:"Jua","Gowun Dodum",system-ui,sans-serif;--f-en:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif;--f-body:"Gowun Dodum","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--f-body);overflow:hidden}
+button{font-family:var(--f-disp);cursor:pointer}
+#app{height:100dvh;display:flex;flex-direction:column;padding:12px 16px;gap:10px;max-width:1100px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;font-family:var(--f-disp);font-size:24px}
+.top .sp{flex:1}.top button{border:0;border-radius:999px;padding:8px 16px;background:var(--card);color:var(--muted);font-size:18px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.snow i{position:absolute;top:-20px;color:#fff;text-shadow:0 0 3px #C9B8E8;animation:fall linear infinite;font-style:normal}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.home h1{font-family:var(--f-disp);font-size:clamp(30px,5vmin,46px);margin:0}.home .en{font-family:var(--f-en);font-size:clamp(20px,3.2vmin,28px);color:var(--muted)}
+.stages{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.stage{width:min(30vw,250px);min-width:200px;border:4px solid var(--line);background:var(--card);border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);box-shadow:0 5px 0 #D9B8EC}
+.stage b{font-size:52px;line-height:1}.stage span{font-size:24px}.stage small{font-family:var(--f-body);font-size:15px;color:var(--muted)}
+.stage.done{border-color:var(--green);background:#E9F7EF}
+.dadbtn{border:0;background:none;color:var(--muted);font-size:15px;text-decoration:underline;font-family:var(--f-body)}
+.card{flex:1;min-height:0;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.emo{font-size:clamp(56px,10vmin,96px);line-height:1}
+.enl{font-family:var(--f-en);font-weight:600;font-size:clamp(30px,5.2vmin,52px);line-height:1.2}
+.kol{font-family:var(--f-disp);font-size:clamp(22px,3.4vmin,32px);color:var(--muted)}
+.tip{background:var(--sun-soft);border-radius:14px;padding:6px 14px;font-size:18px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:18px;padding:12px 22px;font-size:22px;background:var(--pine-soft);color:var(--pine)}
+.btn.big{background:var(--sun);color:var(--ink);font-size:26px;padding:14px 28px;box-shadow:0 4px 0 #E3AE3B}
+.btn.go{background:var(--pine);color:#fff;box-shadow:0 4px 0 #6C51AA}
+.mic{width:110px;height:110px;border-radius:50%;border:0;background:#F7C9D4;font-size:54px;box-shadow:0 5px 0 #D9B8EC}
+.mic.on{animation:pulse 1s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 0 12px rgba(224,106,146,.2)}}
+.msg{font-family:var(--f-disp);font-size:24px;min-height:32px}
+.heard{color:var(--muted);font-size:18px;min-height:24px}
+.prog{font-family:var(--f-disp);color:var(--muted);font-size:20px}
+.split{flex:1;min-height:0;display:flex;gap:14px}.split.port{flex-direction:column}
+.vid{flex:1.1;min-width:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
+.vbox{width:100%;aspect-ratio:16/9;max-height:100%;background:#000;border-radius:18px;overflow:hidden}.vbox iframe,.vbox>div{width:100%;height:100%}
+.lyr{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;justify-content:center;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:10px 14px;overflow:hidden}
+.ly{font-family:var(--f-en);font-weight:600;font-size:clamp(17px,2.7vmin,26px);color:#B9AECF;padding:3px 10px;border-radius:12px;transition:all .2s;line-height:1.25}
+.ly small{display:block;font-family:var(--f-body);font-weight:400;font-size:.62em;color:inherit;opacity:.8}
+.ly.on{color:var(--ink);background:var(--sun-soft);transform:scale(1.03)}.ly.past{color:var(--muted)}
+.split.port .lyr{flex:none}
+.tapbig{font-size:30px;padding:22px 30px}
+.warn{color:var(--maple);font-size:18px}
+.party{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;pointer-events:none;animation:pop 1.6s ease-out forwards;z-index:9}@keyframes pop{0%{transform:scale(.2);opacity:0}30%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:0}}
+</style></head><body>
+<div class="snow" id="snow"></div>
+<div id="app"></div>
+<script>
+// 🎄 서현이 캐롤 (dad 2026-12-01): "We Wish You a Merry Christmas" — ① 뜻 알기 ② 한 줄씩 (YouTube) ③ 노래방 (dad's instrumental MP3, kept on the tablet only)
+const VID="yZVYXO2txTY";
+const L=[
+ {en:"We wish you a Merry Christmas,",ko:"즐거운 크리스마스 보내세요,",e:"🎄",a:"carol/m418a515052.mp3"},
+ {en:"we wish you a Merry Christmas,",ko:"즐거운 크리스마스 보내세요,",e:"🎅",a:"carol/m418a515052.mp3"},
+ {en:"we wish you a Merry Christmas",ko:"즐거운 크리스마스 보내세요",e:"⛄",a:"carol/m418a515052.mp3"},
+ {en:"and a Happy New Year!",ko:"그리고 새해 복 많이 받으세요!",e:"🎆",a:"carol/md170374569.mp3"},
+ {en:"Good tidings we bring",ko:"좋은 소식을 가져왔어요",e:"📮",a:"carol/mc8a110ef71.mp3",tip:"tidings = 소식 (옛날 말이에요)"},
+ {en:"to you and your kin.",ko:"너와 너의 가족에게요.",e:"👨‍👩‍👧",a:"carol/mb9739382ef.mp3",tip:"kin = 가족 (옛날 말이에요)"},
+ {en:"Good tidings for Christmas",ko:"크리스마스의 좋은 소식이에요",e:"🎁",a:"carol/m8afe0bb650.mp3"},
+ {en:"and a Happy New Year!",ko:"그리고 새해 복 많이 받으세요!",e:"🎆",a:"carol/md170374569.mp3"}];
+const KEY="carol1"; let S={sync:{},done:{}}; try{ S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
+const app=document.getElementById("app"), h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let V="home", st={};
+// snow
+(()=>{ const sn=document.getElementById("snow"); for(let i=0;i<18;i++){ const x=document.createElement("i"); x.textContent=i%3?"❄":"✦"; x.style.left=Math.random()*100+"%"; x.style.fontSize=(10+Math.random()*16)+"px"; x.style.animationDuration=(8+Math.random()*10)+"s"; x.style.animationDelay=(-Math.random()*15)+"s"; sn.appendChild(x); } })();
+// ---------- sounds ----------
+let AC=null; const ctx=()=>{ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); }catch(e){} return AC; };
+function chime(){ const c=ctx(); if(!c) return; [784,988,1319].forEach((f,i)=>{ const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.1; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.2,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.4); o.connect(g).connect(c.destination); o.start(t); o.stop(t+.45); }); }
+function party(e){ const d=document.createElement("div"); d.className="party"; d.textContent=e||"🎉"; document.body.appendChild(d); setTimeout(()=>d.remove(),1700); chime(); }
+let cur=null; function stopAudio(){ if(cur){ try{ cur.pause(); }catch(e){} cur=null; } }
+function play(src){ stopAudio(); return new Promise(r=>{ const a=new Audio(src); cur=a; a.onended=r; a.onerror=r; a.play().catch(r); setTimeout(r,9000); }); }
+// ---------- mic (very lenient: half the words, any guess) ----------
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null;
+function listen(){ return new Promise(res=>{ if(!SR){ res([]); return; } let done=false; const r=new SR(); rec=r; r.lang="en-US"; r.maxAlternatives=5; r.interimResults=false;
+  const fin=v=>{ if(done) return; done=true; rec=null; try{ r.abort(); }catch(e){} res(v); };
+  r.onresult=e=>{ const a=[]; for(const x of e.results) for(const y of x) a.push(y.transcript); fin(a); }; r.onerror=()=>fin([]); r.onend=()=>fin([]); setTimeout(()=>fin([]),9000);
+  try{ r.start(); }catch(e){ fin([]); } }); }
+const words=s=>s.toLowerCase().replace(/merry ?christmas/g,"merry christmas").replace(/[^a-z' ]/g," ").split(/\s+/).filter(w=>w&&!["a","the","and"].includes(w));
+const SAMEW={tidings:["tidings","tiding","titings","tidies","tidy","tiny","times","timings"],kin:["kin","king","kim","keen","can","skin","kid","kids"],wish:["wish","wished","which","with","we'sh"],merry:["merry","mary","marry","mery","very"],christmas:["christmas","chris","crismas"],happy:["happy","hippie"],year:["year","ear","here","yeah"],bring:["bring","bringing","brings","ring"],good:["good","could"]};
+function okSaid(t,alts){ const T=words(t); return alts.some(a=>{ const H=words(a); const hit=T.filter(w=>H.includes(w)||(SAMEW[w]||[]).some(x=>H.includes(x))).length; return hit>=Math.ceil(T.length*.5); }); }
+// ---------- YouTube ----------
+let YT_P=null, ytReady=false, ytWant=null;
+function loadYT(){ if(window.YT&&window.YT.Player) return; const s=document.createElement("script"); s.src="https://www.youtube.com/iframe_api"; document.head.appendChild(s); }
+window.onYouTubeIframeAPIReady=()=>{ ytReady=true; if(ytWant) ytWant(); };
+function mountYT(id){ return new Promise(res=>{ const go=()=>{ YT_P=new YT.Player(id,{videoId:VID,playerVars:{playsinline:1,rel:0,modestbranding:1,controls:1},events:{onReady:()=>res(YT_P)}}); };
+  if(ytReady||(window.YT&&window.YT.Player)) go(); else { ytWant=go; loadYT(); } }); }
+// ---------- instrumental MP3 (IndexedDB on the tablet) ----------
+function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open("carol",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function idbGet(k){ try{ const db=await idb(); return await new Promise(r=>{ const t=db.transaction("kv").objectStore("kv").get(k); t.onsuccess=()=>r(t.result); t.onerror=()=>r(null); }); }catch(e){ return null; } }
+async function idbSet(k,v){ const db=await idb(); return new Promise((r,j)=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").put(v,k); t.oncomplete=r; t.onerror=()=>j(t.error); }); }
+let MP3=null; idbGet("inst").then(b=>{ if(b) MP3=URL.createObjectURL(b); if(V==="home") render(); });
+// ---------- screens ----------
+function topBar(title){ return `<div class="top"><span>${title}</span><span class="sp"></span><button id="back">${V==="home"?"🏠 영어 앱으로":"← 처음으로"}</button></div>`; }
+function bindBack(){ document.getElementById("back").onclick=()=>{ stopAll(); if(V==="home") location.href="./"; else { V="home"; render(); } }; }
+function stopAll(){ stopAudio(); st.tok=(st.tok||0)+1; if(rec) try{ rec.abort(); }catch(e){} if(YT_P&&YT_P.pauseVideo) try{ YT_P.pauseVideo(); }catch(e){} if(st.au){ try{ st.au.pause(); }catch(e){} } if(st.mr&&st.mr.state==="recording") st.mr.stop(); clearInterval(st.tm); }
+function render(){ ({home:rHome,s1:rS1,s2:rS2,s3:rS3,sync:rSync})[V](); }
+function rHome(){ const D=S.done||{};
+  app.innerHTML=topBar("🎄 서현이 캐롤")+`<div class="main"><div class="home"><div style="font-size:64px">🎄🎅🎁</div><h1>We Wish You a Merry Christmas</h1><div class="en">즐거운 크리스마스 보내세요!</div>
+   <div class="stages"><button class="stage ${D.s1?"done":""}" data-v="s1"><b>📖</b><span>① 뜻 알기${D.s1?" ⭐":""}</span><small>가사 뜻을 알고 따라 말해요</small></button>
+   <button class="stage ${D.s2?"done":""}" data-v="s2"><b>🎵</b><span>② 한 줄씩 부르기${D.s2?" ⭐":""}</span><small>노래 한 줄 듣고 따라 불러요</small></button>
+   <button class="stage ${D.s3?"done":""}" data-v="s3"><b>🎤</b><span>③ 노래방${D.s3?" ⭐":""}</span><small>반주에 맞춰 처음부터 끝까지!</small></button></div>
+   <button class="dadbtn" id="dad">⚙️ 아빠: 박자 맞추기 / 반주 파일 넣기</button></div></div>`;
+  bindBack(); app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ V=b.dataset.v; st={i:0}; render(); });
+  document.getElementById("dad").onclick=()=>{ V="sync"; st={}; render(); }; }
+// ① 뜻 알기: picture + English + Korean, Matilda reads it, 서현 says it (2 tries, never blocks)
+function rS1(){ const i=st.i, l=L[i];
+  app.innerHTML=topBar("📖 ① 뜻 알기")+`<div class="main"><div class="prog">${i+1} / ${L.length}</div><div class="card"><div class="emo">${l.e}</div><div class="enl">${h(l.en)}</div><div class="kol">${h(l.ko)}</div>${l.tip?`<div class="tip">💡 ${h(l.tip)}</div>`:""}
+   <div class="row"><button class="btn" id="hear">🔊 다시 듣기</button><button class="mic ${st.lis?"on":""}" id="mic">🎤</button><button class="btn" id="nx">다음 →</button></div>
+   <div class="msg">${h(st.msg||"")}</div><div class="heard">${st.heard?`이렇게 들렸어요: <b>${h(st.heard)}</b>`:""}</div></div></div>`;
+  bindBack(); document.getElementById("hear").onclick=()=>s1Run(true); document.getElementById("mic").onclick=()=>{ if(!st.lis) s1Mic(); }; document.getElementById("nx").onclick=s1Next;
+  if(!st.started){ st.started=true; s1Run(); } }
+async function s1Run(){ const tok=st.tok=(st.tok||0)+1; st.msg="잘 듣고 따라 말해 봐요 👂"; st.heard=""; render(); await play(L[st.i].a); if(st.tok!==tok||V!=="s1") return; s1Mic(); }
+async function s1Mic(){ const tok=st.tok; st.lis=true; st.msg="🎤 서현이 차례!"; render(); const a=await listen(); if(st.tok!==tok||V!=="s1") return; st.lis=false;
+  st.heard=a[0]||"(잘 안 들렸어요)"; st.tries=(st.tries||0)+1;
+  if(a.length&&okSaid(L[st.i].en,a)){ chime(); st.msg="딩동댕! 🎉"; render(); setTimeout(()=>{ if(st.tok===tok) s1Next(); },1300); return; }
+  if(st.tries<2){ st.msg="한 번 더 해 볼까요? 🙂"; render(); await play(L[st.i].a); if(st.tok!==tok) return; return s1Mic(); }
+  st.msg="좋아요! 다음 줄로 가요 👍"; render(); setTimeout(()=>{ if(st.tok===tok) s1Next(); },1300); }
+function s1Next(){ stopAll(); if(st.i<L.length-1){ st={i:st.i+1}; render(); } else { S.done.s1=true; save(); party("⭐"); V="home"; render(); } }
+// ② 한 줄씩: the video plays one line, then stops; 서현 sings it (no grading — singing can't be graded fairly)
+const syncOK=k=>Array.isArray(S.sync[k])&&S.sync[k].length===L.length+1;
+function lyr(on){ return `<div class="lyr">${L.map((l,k)=>`<div class="ly ${k===on?"on":k<on?"past":""}">${h(l.en)}<small>${h(l.ko)}</small></div>`).join("")}</div>`; }
+function rS2(){ const port=innerHeight>innerWidth;
+  if(!syncOK("yt")){ app.innerHTML=topBar("🎵 ② 한 줄씩 부르기")+`<div class="main"><div class="card"><div class="emo">⚙️</div><div class="kol">아빠가 먼저 박자를 맞춰 주세요!</div><button class="btn go" id="gs">박자 맞추러 가기</button></div></div>`; bindBack(); document.getElementById("gs").onclick=()=>{ V="sync"; st={}; render(); }; return; }
+  if(!st.built){ st.built=true; app.innerHTML=topBar("🎵 ② 한 줄씩 부르기")+`<div class="main"><div class="split ${port?"port":""}"><div class="vid"><div class="vbox"><div id="yt"></div></div><div class="row" id="ctl"></div><div class="msg" id="m2"></div></div><div id="ly2" style="flex:1;min-width:0;display:flex"></div></div></div>`;
+    bindBack(); mountYT("yt").then(()=>{ if(V==="s2") s2Line(); }); }
+  document.getElementById("ly2").innerHTML=lyr(st.i).replace('class="lyr"','class="lyr" style="flex:1"');
+  document.getElementById("m2").textContent=st.msg||"";
+  document.getElementById("ctl").innerHTML=st.phase==="sing"?`<button class="btn" id="again">🔁 다시 듣기</button><button class="btn big" id="ok">다 불렀어요 👍</button>`:st.phase==="play"?`<span class="prog">${st.i+1} / ${L.length} · 잘 들어 봐요 👂</span>`:"";
+  const g=id=>document.getElementById(id); if(g("again")) g("again").onclick=()=>s2Line(); if(g("ok")) g("ok").onclick=()=>{ chime(); if(st.i<L.length-1){ st.i++; s2Line(); } else { S.done.s2=true; save(); party("⭐"); stopAll(); V="home"; render(); } }; }
+function s2Line(){ const T=S.sync.yt, a=T[st.i], b=T[st.i+1]; const tok=st.tok=(st.tok||0)+1; clearInterval(st.tm);
+  st.phase="play"; st.msg=""; render(); try{ YT_P.seekTo(Math.max(0,a-.15),true); YT_P.playVideo(); }catch(e){}
+  st.tm=setInterval(()=>{ if(st.tok!==tok){ clearInterval(st.tm); return; } let t=0; try{ t=YT_P.getCurrentTime(); }catch(e){} if(t>=b-.05){ clearInterval(st.tm); try{ YT_P.pauseVideo(); }catch(e){} st.phase="sing"; st.msg="🎤 이제 서현이가 불러 봐요!"; render(); } },80); }
+// ③ 노래방: instrumental (or the video if no MP3) + lyrics lit line by line; optional recording to play back for dad
+function rS3(){ const port=innerHeight>innerWidth, useMp3=!!(MP3&&syncOK("mp3")), useYt=!useMp3&&syncOK("yt");
+  if(!useMp3&&!useYt){ app.innerHTML=topBar("🎤 ③ 노래방")+`<div class="main"><div class="card"><div class="emo">⚙️</div><div class="kol">아빠가 먼저 반주 파일을 넣고 박자를 맞춰 주세요!</div><button class="btn go" id="gs">박자 맞추러 가기</button></div></div>`; bindBack(); document.getElementById("gs").onclick=()=>{ V="sync"; st={}; render(); }; return; }
+  if(!st.built){ st.built=true; st.on=-1;
+    app.innerHTML=topBar("🎤 ③ 노래방")+`<div class="main"><div class="split ${port?"port":""}"><div class="vid">${useYt?`<div class="vbox"><div id="yt"></div></div>`:`<div class="emo">🎄🎤</div>`}<div class="row" id="ctl"></div><div class="msg" id="m3"></div></div><div id="ly3" style="flex:1;min-width:0;display:flex"></div></div></div>`;
+    bindBack(); if(useYt) mountYT("yt"); }
+  document.getElementById("ly3").innerHTML=lyr(st.on).replace('class="lyr"','class="lyr" style="flex:1"');
+  document.getElementById("m3").textContent=st.msg||"";
+  document.getElementById("ctl").innerHTML=st.playing?`<button class="btn" id="stop">⏹ 그만</button>`:`<button class="btn big" id="go">▶ 노래 시작!</button>${navigator.mediaDevices&&window.MediaRecorder?`<button class="btn" id="rec">🔴 녹음하면서 부르기</button>`:""}${st.recUrl?`<button class="btn go" id="pb">🎧 내 노래 듣기</button>`:""}`;
+  const g=id=>document.getElementById(id);
+  if(g("go")) g("go").onclick=()=>s3Go(useMp3,false); if(g("rec")) g("rec").onclick=()=>s3Go(useMp3,true); if(g("stop")) g("stop").onclick=()=>{ stopAll(); st.playing=false; st.on=-1; render(); };
+  if(g("pb")) g("pb").onclick=()=>play(st.recUrl); }
+async function s3Go(useMp3,withRec){ stopAll(); const tok=st.tok; const T=S.sync[useMp3?"mp3":"yt"];
+  if(withRec){ try{ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); const mr=new MediaRecorder(ms), ch=[]; mr.ondataavailable=e=>ch.push(e.data); mr.onstop=()=>{ ms.getTracks().forEach(t=>t.stop()); st.recUrl=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/webm"})); if(V==="s3") render(); }; mr.start(); st.mr=mr; }catch(e){ st.msg="마이크를 못 켰어요. 그냥 불러요!"; } }
+  const t0=Math.max(0,T[0]-4); let getT;
+  if(useMp3){ const a=new Audio(MP3); st.au=a; a.currentTime=t0; a.play().catch(()=>{}); getT=()=>a.currentTime; a.onended=()=>s3End(tok); }
+  else { try{ YT_P.seekTo(t0,true); YT_P.playVideo(); }catch(e){} getT=()=>{ try{ return YT_P.getCurrentTime(); }catch(e){ return 0; } }; }
+  st.playing=true; st.msg="🎶 준비~ 노란 줄을 따라 불러요!"; render();
+  st.tm=setInterval(()=>{ if(st.tok!==tok){ clearInterval(st.tm); return; } const t=getT(); let on=-1; for(let k=0;k<L.length;k++) if(t>=T[k]-.1&&t<T[k+1]) on=k;
+    if(on!==st.on){ st.on=on; const box=document.getElementById("ly3"); if(box) box.innerHTML=lyr(on).replace('class="lyr"','class="lyr" style="flex:1"'); }
+    if(t>=T[L.length]+1.2) s3End(tok); },100); }
+function s3End(tok){ if(st.tok!==tok||!st.playing) return; clearInterval(st.tm); if(st.au) try{ st.au.pause(); }catch(e){} if(YT_P&&YT_P.pauseVideo) try{ YT_P.pauseVideo(); }catch(e){}
+  if(st.mr&&st.mr.state==="recording") st.mr.stop(); st.playing=false; st.on=-1; S.done.s3=true; save(); st.msg="🎉 서현이 최고! 메리 크리스마스!"; party("🎄"); render(); }
+// ⚙️ 아빠: tap when each line starts (8 taps + 1 at the end of the last line). Taps are moved 0.25 s earlier for reaction time.
+function rSync(){ const src=st.src;
+  if(!src){ app.innerHTML=topBar("⚙️ 아빠: 박자 맞추기")+`<div class="main"><div class="card"><div class="kol">노래가 나오는 동안 <b>각 줄이 시작할 때</b> 큰 버튼을 톡 눌러 주세요.<br>8줄 + 마지막 줄이 끝날 때 한 번 = 9번이에요.</div>
+     <div class="row"><button class="btn go" id="sy">🎬 유튜브 영상 맞추기 ${syncOK("yt")?"✅":""}</button><button class="btn go" id="sm" ${MP3?"":"disabled style=\"opacity:.4\""}>🎹 반주 MP3 맞추기 ${syncOK("mp3")?"✅":""}</button></div>
+     <div class="row"><label class="btn" style="cursor:pointer">📂 반주 MP3 파일 넣기 ${MP3?"✅":""}<input type="file" id="mf" accept="audio/*,.mp3" hidden></label></div>
+     <div class="warn">${MP3?"":"반주 MP3는 이 태블릿에만 저장되고 인터넷에는 안 올라가요."}</div></div></div>`;
+    bindBack(); const g=id=>document.getElementById(id);
+    g("sy").onclick=()=>{ st={src:"yt",taps:[]}; render(); }; g("sm").onclick=()=>{ if(MP3){ st={src:"mp3",taps:[]}; render(); } };
+    g("mf").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ await idbSet("inst",f); MP3=URL.createObjectURL(f); delete S.sync.mp3; save(); }catch(x){ alert("저장 실패"); } render(); };
+    return; }
+  const n=st.taps.length, port=innerHeight>innerWidth;
+  if(!st.built){ st.built=true; app.innerHTML=topBar(src==="yt"?"⚙️ 유튜브 박자 맞추기":"⚙️ 반주 박자 맞추기")+`<div class="main"><div class="split ${port?"port":""}"><div class="vid">${src==="yt"?`<div class="vbox"><div id="yt"></div></div>`:`<div class="emo">🎹</div>`}<div class="row" id="ctl"></div><div class="msg" id="ms"></div></div><div id="lys" style="flex:1;min-width:0;display:flex"></div></div></div>`;
+    bindBack(); if(src==="yt") mountYT("yt"); }
+  document.getElementById("lys").innerHTML=lyr(n<L.length?n:-1).replace('class="lyr"','class="lyr" style="flex:1"');
+  document.getElementById("ms").textContent=n===0?(st.go?"노란 줄이 시작될 때 눌러요":"▶ 를 누르고 노래가 시작되면 첫 줄에서 눌러요"):n<L.length?`${n+1}번째 줄이 시작될 때 눌러요`:n===L.length?"마지막 줄이 끝날 때 눌러요":"";
+  const c=document.getElementById("ctl");
+  c.innerHTML=!st.go?`<button class="btn big" id="st">▶ 노래 틀기</button>`:n<=L.length?`<button class="btn big tapbig" id="tap">${n<L.length?"👆 지금 시작!":"🏁 끝!"}</button><button class="btn" id="re">처음부터</button>`:"";
+  const g=id=>document.getElementById(id), now=()=>src==="yt"?(YT_P&&YT_P.getCurrentTime?YT_P.getCurrentTime():0):(st.au?st.au.currentTime:0);
+  if(g("st")) g("st").onclick=()=>{ st.go=true; if(src==="yt"){ try{ YT_P.seekTo(0,true); YT_P.playVideo(); }catch(e){} } else { st.au=new Audio(MP3); st.au.play(); } render(); };
+  if(g("re")) g("re").onclick=()=>{ stopAll(); st={src,taps:[]}; render(); };
+  if(g("tap")) g("tap").onclick=()=>{ st.taps.push(Math.max(0,+(now()-.25).toFixed(2))); if(st.taps.length===L.length+1){ for(let k=1;k<st.taps.length;k++) if(st.taps[k]<=st.taps[k-1]) st.taps[k]=st.taps[k-1]+.5;
+      S.sync[src]=st.taps; save(); stopAll(); party("✅"); setTimeout(()=>{ st={}; render(); },900); return; } render(); }; }
+render();
+window.__C={S,L,okSaid,get st(){return st}};
+</script></body></html>
