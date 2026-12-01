@@ -516,7 +516,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/01-3"; // shown on home (under the chips) and in the parent screen
+const APPV="12/01-4"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
@@ -2004,14 +2004,19 @@ async function cwPut(l,btn){ if(CW.busy) return; const r=cwRec(), x=r.b.words[CW
     const e=document.getElementById("cwend"); if(e) e.onclick=()=>{ CW=null; if(pend){ stkGive(); view="finish"; render(); fanfare(); } else { view="home"; render(); } }; return; }
   const n=r.b.words.findIndex(w=>!cwFull(r,w)); cwPick(n); }
 addEventListener("keydown",e=>{ if(view==="cw"&&CW&&/^[a-z]$/i.test(e.key)) cwPut(e.key.toLowerCase()); });
-const cwBonusBtn=()=>{ const k=bonusKind(), r=S[k]&&S[k][todayStr()]; return `<button class="big" id="cwgo" style="background:var(--sun);color:var(--ink)">🎁 보너스 ${k==="ld"?"🪜 사다리 퀴즈":"낱말퀴즈"}${r&&r.done?" ✅":""}</button>`; };
-const cwBind=()=>{ const e=document.getElementById("cwgo"); if(e) e.onclick=bonusStart; };
+const cwBonusBtn=()=>{ // dad 2026-12-01: "서현아 오늘 사다리퀴즈 할래, 가로세로퀴즈 할래?" → she picks, then that game is today's bonus
+  if(!bonusPicked()){ const st="background:var(--sun);color:var(--ink);width:auto;padding:14px 22px"; return `<div class="bpick"><div class="cheer" style="margin:0">서현아, 오늘은 어떤 퀴즈 할래? 🎁</div><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="big" id="cwgo-ld" style="${st}">🪜 사다리 퀴즈</button><button class="big" id="cwgo-cw" style="${st}">🧩 가로세로 낱말퀴즈</button></div></div>`; }
+  const k=bonusKind(), r=S[k]&&S[k][todayStr()]; return `<button class="big" id="cwgo" style="background:var(--sun);color:var(--ink)">🎁 보너스 ${k==="ld"?"🪜 사다리 퀴즈":"🧩 낱말퀴즈"}${r&&r.done?" ✅":""}</button>`; };
+const cwBind=()=>{ const e=document.getElementById("cwgo"); if(e) e.onclick=bonusStart; [["cwgo-ld","ld"],["cwgo-cw","cw"]].forEach(([id,k])=>{ const b=document.getElementById(id); if(b) b.onclick=()=>bonusGo(k); }); };
 // ---------- 🪜 bonus 사다리 퀴즈 (서현 + dad 2026-12-01, design A) ----------
 // every other day instead of the 낱말퀴즈: tap an animal → it rides the ladder down to a box → the box holds a Korean sentence from today / yesterday → say it in English
 const LDA=["🐶","🐰","🐱","🐻"], LDLV=7;
 function bonusKind(d){ d=d||todayStr(); const want=Math.round(Date.parse(d+"T00:00:00Z")/864e5)%2===1?"ld":"cw", other=want==="ld"?"cw":"ld"; // 2026-12-02 = ladder
+  if(S.bpick&&S.bpick[d]) return S.bpick[d]; // dad 2026-12-01: 서현 picks the game herself
   const has=k=>{ const m=S[k]; return !!(m&&m[d]&&m[d].b); }; return has(want)?want:has(other)?other:want; }
-const bonusName=()=>bonusKind()==="ld"?"사다리 퀴즈":"낱말퀴즈";
+const bonusPicked=()=>!!(S.bpick&&S.bpick[todayStr()]);
+function bonusGo(k){ const d=todayStr(); S.bpick=S.bpick||{}; S.bpick[d]=k; Object.keys(S.bpick).sort().slice(0,-30).forEach(x=>delete S.bpick[x]); save(); return k==="ld"?ldStart():cwStart(); }
+const bonusName=()=>!bonusPicked()?"퀴즈":bonusKind()==="ld"?"사다리 퀴즈":"낱말퀴즈";
 function bonusRec(){ const k=bonusKind(); return k==="ld"?(ldRec()||cwRec()):(cwRec()||ldRec()); }
 function ldSrc(){ const m=new Map(); ITEMS.forEach(i=>{ if(i.ko&&i.text) m.set(i.text,{t:i.text,ko:i.ko,a:i.src_audio||null}); });
   PHONE.forEach(p=>{ if(p.ko&&p.text&&!m.has(p.text)) m.set(p.text,{t:p.text,ko:p.ko,a:p.url||null}); }); return m; }
@@ -2215,7 +2220,7 @@ function renderParent(){
   if($("today0")) $("today0").onclick=()=>{ confirmToday=false; const today=todayStr(), sn=S.daySnap; // undo everything done today: answers, timer, sticker
     if(sn&&sn.date===today){ S.items=sn.items; S.talks=sn.talks; S.weekPass=sn.weekPass; S.nextWeek=sn.nextWeek; if("wr" in sn) S.wr=sn.wr; } S.spk=null;
     if(S.days[today]){ const k=S.stickers.lastIndexOf(S.days[today].sticker); if(k>=0) S.stickers.splice(k,1); delete S.days[today]; }
-    S.heardLog=(S.heardLog||[]).filter(x=>x.d!==today); S.session=null; S.daySnap=null; S.wsess=null; if(S.cw) delete S.cw[today]; if(S.ld) delete S.ld[today]; CW=null; LD=null; save(); view="home"; render(); };
+    S.heardLog=(S.heardLog||[]).filter(x=>x.d!==today); S.session=null; S.daySnap=null; S.wsess=null; if(S.cw) delete S.cw[today]; if(S.ld) delete S.ld[today]; if(S.bpick) delete S.bpick[today]; CW=null; LD=null; save(); view="home"; render(); };
   if($("real")) $("real").onclick=()=>{S.offset=0;save();render();};
   $("pinchg").onclick=()=>{ gate={mode:"new",input:"",first:null,err:""}; view="gate"; render(); };
   if($("reset")) $("reset").onclick=()=>{confirmReset=true;render();};
