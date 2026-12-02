@@ -516,7 +516,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/01-4"; // shown on home (under the chips) and in the parent screen
+const APPV="12/02-1"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
@@ -595,7 +595,7 @@ function listenRaw(onStart){
     try{ r.start(); }catch(e){ fin({err:"start"}); } // a restart while the last one is still closing throws: retried by listenOnce, never switches the poodle off
   });
 }
-const EXP=[[/\bi'm\b/g,"i am"],[/\byou're\b/g,"you are"],[/\bhe's\b/g,"he is"],[/\bshe's\b/g,"she is"],[/\bthat's\b/g,"that is"],[/\bit's\b/g,"it is"],[/\bthere's\b/g,"there is"],[/\bisn't\b/g,"is not"],[/\baren't\b/g,"are not"],[/\bdon't\b/g,"do not"],[/\bdoesn't\b/g,"does not"],[/\blet's\b/g,"let us"],[/\bim\b/g,"i am"],[/\b(see|sea|shi|shee)\b/g,"she"],[/\b(hi|hee)\b/g,"he"],[/\bhis\b/g,"he is"],[/\bshes\b/g,"she is"],[/\bhes\b/g,"he is"],[/\bokay\b|\bok\b/g,"okay"],
+const EXP=[[/\b(jesus|jejus|jeju's|jejuz|cheju's|chejus)\b/g,"jeju is"],[/\bi'm\b/g,"i am"],[/\byou're\b/g,"you are"],[/\bhe's\b/g,"he is"],[/\bshe's\b/g,"she is"],[/\bthat's\b/g,"that is"],[/\bit's\b/g,"it is"],[/\bthere's\b/g,"there is"],[/\bisn't\b/g,"is not"],[/\baren't\b/g,"are not"],[/\bdon't\b/g,"do not"],[/\bdoesn't\b/g,"does not"],[/\blet's\b/g,"let us"],[/\bim\b/g,"i am"],[/\b(see|sea|shi|shee)\b/g,"she"],[/\b(hi|hee)\b/g,"he"],[/\bhis\b/g,"he is"],[/\bshes\b/g,"she is"],[/\bhes\b/g,"he is"],[/\bokay\b|\bok\b/g,"okay"],
  // dad 2026-12-01: "its" / "it s" for It's, "lunch time", "o clock", "grand ma"
  [/\bits\b/g,"it is"],[/\bit s\b/g,"it is"],[/\b(lunch|launch|lunge) ?time\b/g,"lunchtime"],[/\bo'? ?clocks?\b/g,"oclock"],[/\bgrand (ma|mother|pa|father|mom|dad)\b/g,"grand$1"]];
 function toks(s){ s=" "+s.toLowerCase().replace(/[’]/g,"'")+" "; s=s.replace(/[^a-z' ]/g," "); for(const [a,b] of EXP) s=s.replace(a,b); return s.replace(/\s+/g," ").trim().split(" ").filter(Boolean); }
@@ -631,7 +631,7 @@ const SAME=[["restroom","toilet","washroom","bathroom"],["mom","mommy","mother",
  ["desk","disk","desks","dusk"],["rabbit","rabbits","rabit","robert"],["present","presents","president"],["party","potty","parties"],["cake","cakes","kick"],
  ["hairband","hairbands","headband","headbands"],["take","takes","tech","taken","tax","text","tags","tick"],["took","tuck","tuk","toke","talk","took"],["wake","woke","weak","wait up"],["seven","sevens"],["ten","tin","tan","then","tim","10"],
  ["five","fight","fife"],["one","won","want","an","a","1"],["eight","ate","a"],["pe","pee","pea","p","phy","pe's"]];
-const SMALL=new Set(["a","an","the","oclock"]); // dad 2026-12-01: "It's four" is fine for "It's four o'clock"
+const SMALL=new Set(["a","an","the","oclock","jeju","island"]); // dad 2026-12-02: the recognizer rarely hears "Jeju (Island)", so those words are never required // dad 2026-12-01: "It's four" is fine for "It's four o'clock"
 const NUMW=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
 // dad 2026-12-01: the recognizer writes times and numbers as digits ("4:00", "4:30", "10 minutes")
 const TENW={2:"twenty",3:"thirty",4:"forty",5:"fifty"};
@@ -1111,7 +1111,7 @@ function wrTarget(c){ if(c.k==="role") return roleText(c,Math.min(c.st.li,c.line
 // word-by-word check of a read line against all 5 recognizer guesses
 function gradeLine(line,alts){ const H=new Set(); (alts||[]).forEach(a=>toks(numAlt(a)).forEach(x=>H.add(x)));
   const near=(t)=>{ if(H.has(t)) return true; const v=SWOK[t]||WR_OK[t]; if(v&&v.some(x=>H.has(x))) return true; if(t.length>=4) for(const x of H) if(x[0]===t[0]&&lev(x,t)<=(t.length>=6?2:1)) return true; return false; };
-  return line.split(" ").map(w=>{ const ts=toks(w); return ts.length?ts.every(near):true; }); }
+  return line.split(" ").map(w=>{ const ts=toks(w); return ts.length?ts.every(t=>t==="jeju"||t==="island"||near(t)):true; }); }
 // dad 2026-11-22: shadowing check — only meaning words count (not the/a/and/up…), and ONE recognizer guess must hold ~75% of them
 const SHSTOP=new Set("a an the and or but so up down to of in on at by for with from off out is am are was were be been it its i me my we us our you your he him his she her they them their this that these those there here what who can do does did not no yes oh look come go see".split(" "));
 function shadowOK(line,alts){ const ws=line.split(" "), keyIx=ws.map((w,i)=>toks(w).some(t=>!SHSTOP.has(t))?i:-1).filter(i=>i>=0), ix=keyIx.length?keyIx:ws.map((w,i)=>i);
