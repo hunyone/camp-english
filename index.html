@@ -175,6 +175,8 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .cmprow .cen{font-family:var(--f-en);font-size:clamp(26px,4.4vw,36px);color:var(--muted)}
 .cmprow.cant{opacity:1;background:#FFE3EC}.cmprow.cant .cen{font-size:clamp(34px,6vw,50px);color:var(--ink)}.cmprow.cant b{color:#D6336C;font-size:1.15em}
 .cmprow.on{border-color:var(--pine);opacity:1;transform:scale(1.03);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.askother{position:fixed;inset:0;background:rgba(60,40,90,.35);display:flex;align-items:center;justify-content:center;z-index:9999}
+.askother .box{background:#fff;border-radius:28px;padding:28px 34px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
 .coach{background:#FFF4D6;border:2px solid #F5C451;color:#6A4A00;border-radius:18px;padding:10px 16px;font-size:20px;margin-top:6px;text-align:center}
 .testbanner{background:#FFE1E1;color:#B3261E;border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:16px;text-align:center}
 .wd small{display:block;font-size:11px;color:var(--muted)}
@@ -529,7 +531,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/07-3"; // shown on home (under the chips) and in the parent screen
+const APPV="12/07-4"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
@@ -900,7 +902,9 @@ function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.fi
   const TK2=cw.filter(t=>!S.talks[t.id]||S.talks[t.id].last!==y).concat(cw,ow).filter((t,k,a)=>a.indexOf(t)===k).slice(0,2).map(t=>({type:"talk",id:t.id}));
   const N=news.map(i=>({type:"say",id:i.id,fresh:true}));
   // dad 2026-11-30: feeling pictures, 2 a day once week 9's interesting/amazing/exciting have been met; after 6 right first tries in the 3-choice stage, 1 a day
-  const fm=["w9s2","w9s3","w9s7"].some(id=>S.items[id]), FL=fm?notRecent(FEEL,(S.feelOK||0)>=6?1:2).map(x=>({type:"pick",kind:"feel",id:x.id})):[];
+  // dad 2026-12-07: too many → 1 every two days; one missed yesterday comes back today (instead of the day off)
+  const fm=["w9s2","w9s3","w9s7"].some(id=>S.items[id]), fMiss=FEEL.filter(x=>{ const s=S.items[x.id]; return s&&s.last===y&&s.recentWrong===2; }), fYest=FEEL.some(x=>lastOf(x.id)===y);
+  const FL=!fm?[]:(fMiss.length?fMiss.slice(0,1):fYest?[]:notRecent(FEEL,1)).map(x=>({type:"pick",kind:"feel",id:x.id}));
   return [GM[0],N[0],rv[0],FL[0],N[1],WHO[0],rv[1],N[2],TF[0],rv[2],FL[1],N[3],rv[3],OLD[0],OLD[1],TK2[0],TK2[1]].filter(Boolean); }
 // dad 2026-11-22: 대분류(주차) › 중분류(구역) › 소분류(카드 종류) — one name for every card
 const GAMENM={wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",ww:"갔어? 가고 싶어? (went·want)",feel:"어떤 기분일까? (interesting·exciting·amazing)",tt:"가까울까, 멀까?"};
@@ -1861,9 +1865,14 @@ function renderFinish(){
   if(d&&d.pend){ app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div><h2>야호! 미션 성공!</h2><div class="cheer">서현이 정말 대단해요! 💜</div>${streakBox()}<div class="cheer">🎁 보너스 ${bonusName()}를 다 풀면 스티커를 골라요!</div>${cwBonusBtn()}</div>`;
     confetti(); cwBind(); return; }
   app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div>${L&&L.stkOpts?`<h2>야호! 미션 성공!</h2><div class="cheer">마음에 드는 스티커를 골라요!</div><div class="pickstk">${L.stkOpts.map(x=>`<button class="${x===d.sticker&&L.stkPicked?"on":""}" data-stk="${x}">${x}</button>`).join("")}</div>`:`<div class="bigsticker">${h(d.sticker)}</div><h2>야호! 미션 성공!</h2>`}<div class="cheer">서현이 정말 대단해요! 💜</div>${L&&L.stkOpts?"":streakBox()}${L&&L.stkOpts?"":cwBonusBtn()}<button class="big next" id="home">스티커 붙이러 가기 ✨</button></div>`;
+  // dad 2026-12-07: after the sticker, offer the other quiz too (no sticker for it)
+  const oth=bonusKind()==="ld"?"cw":"ld", othDone=!!(S[oth]&&S[oth][todayStr()]&&S[oth][todayStr()].done);
+  if(L&&L.askOther&&!othDone) app.insertAdjacentHTML("beforeend",`<div class="askother"><div class="box"><div style="font-size:64px">${oth==="ld"?"🪜":"🧩"}</div><div class="ko big" style="margin:0">서현아, ${oth==="ld"?"사다리 퀴즈":"가로세로 낱말퀴즈"}도 할래?</div><div style="display:flex;gap:12px;justify-content:center"><button class="big next" id="oyes" style="width:auto">할래! 🙌</button><button class="big soft" id="ono" style="width:auto">다음에</button></div></div></div>`);
+  const oy=document.getElementById("oyes"); if(oy){ oy.onclick=()=>{ L.askOther=false; L.askedOther=true; oth==="ld"?ldStart():cwStart(); }; document.getElementById("ono").onclick=()=>{ L.askOther=false; L.askedOther=true; render(); }; }
   confetti(); cwBind();
   document.getElementById("home").onclick=()=>{view="home";render();};
-  app.querySelectorAll("[data-stk]").forEach(b=>b.onclick=()=>{ const x=b.dataset.stk; const k=S.stickers.lastIndexOf(d.sticker); if(k>=0) S.stickers[k]=x; d.sticker=x; L.stkPicked=true; save(); app.querySelectorAll("[data-stk]").forEach(y=>y.classList.toggle("on",y===b)); chime(true); });
+  app.querySelectorAll("[data-stk]").forEach(b=>b.onclick=()=>{ const x=b.dataset.stk; const k=S.stickers.lastIndexOf(d.sticker); if(k>=0) S.stickers[k]=x; d.sticker=x; L.stkPicked=true; save(); app.querySelectorAll("[data-stk]").forEach(y=>y.classList.toggle("on",y===b)); chime(true);
+    if(!L.askedOther){ const oth=bonusKind()==="ld"?"cw":"ld", ok=oth==="ld"?!!ldRec():!!cwRec(); if(ok) setTimeout(()=>{ if(view==="finish"&&L&&!L.askedOther){ L.askOther=true; render(); } },1200); } });
 }
 
 // ---------- 🧩 bonus 낱말퀴즈 (dad 2026-11-24: after the mission, 5 words a day, always 1 sight word) ----------
@@ -2261,7 +2270,7 @@ function seeded(key,fn){ const R=Math.random; Math.random=_rng(_seed(key)); try{
 { const bq=buildQueue, wp=wrPlan, wq=wrQueue, ec=enterCard, we=wrEnter;
   buildQueue=w=>seeded("q"+todayStr()+(w||""),()=>bq(w)); wrPlan=()=>seeded("p"+todayStr(),()=>wp()); wrQueue=P=>seeded("w"+todayStr(),()=>wq(P));
   enterCard=()=>seeded("c"+todayStr()+":"+L.i+":"+((cur()||{}).id||""),()=>ec()); wrEnter=()=>seeded("e"+todayStr()+":"+(W?W.i:0),()=>we()); }
-window.__dbg=()=>({wsOK,W,wrStart,wrEnter,L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
+window.__dbg=()=>({stkGive,go:v=>{view=v;render();},ldRec,cwRec,bonusKind,buildQueue,FEEL,wsOK,W,wrStart,wrEnter,L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
 fixOffset();
 // dad 2026-11-30: the 자주 틀리는 문장 were mostly the recognizer's fault, not hers → all but the 'worried' ones count as right, and they get easier grading from now on
 function markRight(id){ const s=S.items[id]; if(!s) return; s.wrong=0; s.recentWrong=0; s.box=Math.max(s.box,2); S.easy=S.easy||{}; S.easy[id]=1; }
