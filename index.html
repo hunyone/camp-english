@@ -529,7 +529,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/07-2"; // shown on home (under the chips) and in the parent screen
+const APPV="12/07-3"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
@@ -1246,12 +1246,14 @@ function wrBody(c){ const st=c.st, P=W.P, part=["intro","listen","say"].includes
     return `<div class="tags">${part}<span class="tag rev">${story?`📚 그림책 ${c.page}쪽${c.old?(W.P.B3?" · 🔁 예전 문장 다시":" · 🔁 예전 쪽 다시"):c.again?(W.P.B3?" · 🔁 어제 문장 다시":" · 🔁 어제 쪽 다시"):(W.P.B3?" · ✨ 오늘의 새 문장":" · ✨ 오늘의 새 쪽")} · 따라 읽기`:"🤫 아는 문장 먼저 읽기"}</span></div>${pg?`<div class="storybox"><img src="${pg.img}" alt=""><div class="story">${inner}</div></div>`:inner}`; }
   return ""; }
 function renderWR(){ const c=wrCur(), pct=Math.round((W.off+W.i)/(W.off+W.q.length)*100);
-  app.innerHTML=`<div class="lesson wr"><div class="lbar"><button class="x" id="quit" aria-label="그만하기">✕</button><button class="backbtn" id="prev" aria-label="뒤로" ${W.i?"":"style=\"opacity:.3\""}>←</button><button class="backbtn" id="fwd" aria-label="앞으로">→</button><div class="prog"><i style="width:${pct}%"></i></div><div class="pnum">${(()=>{ const u=W.u||(W.u=wrUnitIdx(W.q)); return `${W.off+u[Math.min(W.i,u.length-1)]+1} / ${W.off+u[u.length-1]+1}`; })()}</div><div class="clock">⏱ ${mmss(W.base+Date.now()-W.t0)}</div></div>
+  app.innerHTML=`<div class="lesson wr"><div class="lbar"><button class="x" id="quit" aria-label="그만하기">✕</button><button class="backbtn" id="prev" aria-label="뒤로" ${W.i||(isRL(c)&&c.st.li>0)?"":"style=\"opacity:.3\""}>←</button><button class="backbtn" id="fwd" aria-label="앞으로">→</button><div class="prog"><i style="width:${pct}%"></i></div><div class="pnum">${(()=>{ const u=W.u||(W.u=wrUnitIdx(W.q)); return `${W.off+u[Math.min(W.i,u.length-1)]+1} / ${W.off+u[u.length-1]+1}`; })()}</div><div class="clock">⏱ ${mmss(W.base+Date.now()-W.t0)}</div></div>
    <div class="card">${W.flash?`<div class="combo">COMBO ${W.combo}! 🔥</div>`:""}${wrBody(c)}</div></div>`;
   { const m=wrCatOf(c), b3=W.P.B3; stdTags(c.k==="story"?[m[0],`그림책 ${c.page}쪽 · ${c.old?(b3?"예전 문장 다시":"예전 쪽 다시"):c.again?(b3?"어제 문장 다시":"어제 쪽 다시"):(b3?"오늘의 새 문장":"오늘의 새 쪽")}`]:c.k==="pic"||c.k==="role"?[m[0],`${m[1]} · 그림책 ${c.page}쪽`]:m); }
   document.getElementById("quit").onclick=()=>{ stopAll(); const d=W.daily; W=null; view=d?"home":"parent"; render(); };
-  document.getElementById("prev").onclick=()=>{ if(!W.i) return; stopAll(); W.flash=false; W.i--; wrEnter(); render(); };
-  document.getElementById("fwd").onclick=()=>wrAdvance(); // dad 2026-11-21: ← → in 단어·읽기 too
+  // dad 2026-12-07: in 읽기 the top ← → move one sentence inside the page first, then to the card before/after
+  const lineGo=d=>{ stopAll(); if(curRec) curRec.stop(); const st=c.st; st.listening=false; st.okLine=false; st.round=0; st.heard=""; st.fb=null; st.li+=d; render(); wrLineStart(c); };
+  document.getElementById("prev").onclick=()=>{ if(isRL(c)&&c.st.li>0&&c.lines.length>1) return lineGo(-1); if(!W.i) return; stopAll(); W.flash=false; W.i--; wrEnter(); render(); };
+  document.getElementById("fwd").onclick=()=>{ if(isRL(c)&&!c.st.fb&&c.st.li<c.lines.length-1) return lineGo(1); wrAdvance(); }; // dad 2026-11-21: ← → in 단어·읽기 too
   app.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>wrPick(c,+b.dataset.pick));
   app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>wrSay(W.P.words[+b.dataset.say].w));
   app.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>wrSay(W.P.snd.words[+b.dataset.sw].w));
