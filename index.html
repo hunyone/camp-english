@@ -177,6 +177,13 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .cmprow.on{border-color:var(--pine);opacity:1;transform:scale(1.03);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .askother{position:fixed;inset:0;background:rgba(60,40,90,.35);display:flex;align-items:center;justify-content:center;z-index:9999}
 .askother .box{background:#fff;border-radius:28px;padding:28px 34px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.xs{position:relative;display:inline-block;line-height:1}.xs .tree{position:absolute;font-size:.45em;right:-.25em;bottom:-.1em}.slot:has(.xs){overflow:visible}.xs .hat{position:absolute;width:.62em;height:.52em;top:-.3em;left:.36em;transform:rotate(14deg)}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.snow i{position:absolute;top:-30px;color:#fff;text-shadow:0 0 4px #B9A6E8;font-style:normal;opacity:.9;animation:snowf linear infinite}
+@keyframes snowf{to{transform:translate(30px,105vh) rotate(200deg)}}
+.xmas .top,.xmas .mission{position:relative;z-index:1}
+.xmas .mission{background:linear-gradient(135deg,#C2453F 0%,#D9637A 50%,#3E8E5E 100%);box-shadow:0 0 0 4px #fff,0 0 0 7px #E8C35A}
+.xmas .mission::before{content:"🎄 ⭐ 🔔 ⭐ 🎁 ⭐ 🔔 ⭐ 🎄";position:absolute;top:6px;left:0;right:0;text-align:center;font-size:18px;letter-spacing:4px;opacity:.95}
+.xmas .mission h2{margin-top:10px}
 .coach{background:#FFF4D6;border:2px solid #F5C451;color:#6A4A00;border-radius:18px;padding:10px 16px;font-size:20px;margin-top:6px;text-align:center}
 .testbanner{background:#FFE1E1;color:#B3261E;border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:16px;text-align:center}
 .wd small{display:block;font-size:11px;color:var(--muted)}
@@ -397,7 +404,12 @@ function setupScreen(msg){
 })();
 async function getPhone(){ try{ const r=await fetch("phone/phone.json?t="+Date.now(),{cache:"no-store"}); if(r.ok) return await r.json(); }catch(e){} return null; }
 function main(DATA){
-const STICKERS = ["🐰","🧁","🦄","💗","🐼","🍓","🌈","🌸","🐥","👑","🐱","🍰","🧚","💖","🐶","🍩","🪄","🌷","🐹","🍭","👸","💕","🐨","🍦","🎀","🌼","🦋","🍒","⭐","🎂"];
+// dad 2026-12-07: Christmas look for December (home snow + garland, santa-hat poodle) and cute Christmas character stickers; back to normal on 1/1
+const XMAS=new Date().getMonth()===11; if(XMAS) document.body.classList.add("xmas");
+const XHAT='<svg class="hat" viewBox="0 0 60 50" aria-hidden="true"><path d="M6 40 C14 14 34 2 52 10 C46 16 44 24 46 34 Z" fill="#E0464E"/><circle cx="52" cy="10" r="7" fill="#fff"/><rect x="2" y="34" width="50" height="13" rx="6.5" fill="#fff"/></svg>';
+const XSTK=["🐶","🐱","🐰","🐻","🐼","🐨","🐹","🦊","🐯","🐷","🐸","🐵","🦁","🐮","🐭","🐥","🐧","🦄","🐻‍❄️","🦉","🐿️","🦔"].map(a=>a+"🎅").concat(["🎅","🤶","⛄","🐻🎄"]);
+const stk=x=>{ x=String(x||""); if(x.length>2&&x.endsWith("🎄")) return `<span class="xs">${h(x.slice(0,-2))}<span class="tree">🎄</span></span>`; return x.length>2&&x.endsWith("🎅")?`<span class="xs">${h(x.slice(0,-2))}${XHAT}</span>`:h(x); };
+const STICKERS = XMAS?XSTK:["🐰","🧁","🦄","💗","🐼","🍓","🌈","🌸","🐥","👑","🐱","🍰","🧚","💖","🐶","🍩","🪄","🌷","🐹","🍭","👸","💕","🐨","🍦","🎀","🌼","🦋","🍒","⭐","🎂"];
 const INTERVALS = [0,1,2,4,7,14,30];
 const LS_KEY = "cheonilmun-camp-v3";
 const SKIP = new Set(["He doesn't have a bike.", "He doesn't have a dream.", "He doesn't have a plan.", "He doesn't have a sister.", "He's not angry.", "He's not busy.", "He's not hurt.", "He's not kind.", "He's not late.", "He's not nervous.", "He's not popular.", "He's not sleepy.", "He's not sure.", "He's not tired.", "He's not worried.", "Is he brave?", "Is he busy?", "Is he in the bathroom?", "Is he in the classroom?", "Is he in the kitchen?", "Is he kind?", "Is he late?", "Is he popular?", "Is he sleepy?", "Is he sure?", "Is she cute?", "Is she funny?", "Is she hungry?", "Is she in the playground?", "Is she in the room?", "Is she okay?", "Is she ready?", "Is she smart?", "Is she tall?", "Is she thirsty?", "She doesn't have a brother.", "She doesn't have a pet.", "She doesn't have a question.", "She doesn't have a test.", "She doesn't have homework.", "She's not angry.", "She's not funny.", "She's not hungry.", "She's not hurt.", "She's not nervous.", "She's not okay.", "She's not ready.", "She's not smart.", "She's not tall.", "She's not thirsty.", "She's not tired.", "She's not worried."]); // drills dad asked to drop (2026-11-03): one he + one she per sentence
@@ -531,9 +543,10 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/07-4"; // shown on home (under the chips) and in the parent screen
+const APPV="12/07-5"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
-const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
+const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
+const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
 const TTS = DATA.tts||{};
 const TTSX={}; fetch("tts/tts.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(m=>Object.assign(TTSX,m)).catch(()=>{}); // dad 2026-11-22: recorded voice for every sentence that had only the tablet voice
@@ -1295,7 +1308,8 @@ function render(){
   if(view==="lesson"){ const f=app.querySelector(".feedback"); if(f){ const r=f.getBoundingClientRect(); if(r.bottom>innerHeight||r.top<0) f.scrollIntoView({block:"center",behavior:"smooth"}); } }
 }
 function topBar(){
-  return `<div class="top"><div class="brand" id="logo">💗 서현이 영어 비밀 연구소!</div>
+  const xm=XMAS?`<div class="snow" aria-hidden="true">${Array.from({length:16},(_,k)=>`<i style="left:${(k*6.3+3)%100}%;animation-duration:${9+(k*7)%8}s;animation-delay:-${(k*3.7)%12}s;font-size:${14+(k*5)%14}px">❄</i>`).join("")}</div>`:"";
+  return `${xm}<div class="top"><div class="brand" id="logo">${XMAS?"🎄":"💗"} 서현이 영어 비밀 연구소!${XMAS?" 🎅":""}</div>
   <div class="chips"><span class="chip">🔥 ${streak()}</span><span class="chip">⭐ ${S.stickers.length}</span>${S.bestCombo?`<span class="chip">💥 최고 콤보 ${S.bestCombo}</span>`:""}</div></div><div style="text-align:right;font-size:13px;color:var(--muted);margin-top:-12px">앱 버전 ${APPV}</div>`;
 }
 function bindLogo(){
@@ -1313,7 +1327,7 @@ function renderHome(){
   let mission;
   const wrLeft=wrOn()&&wrRec().last!==today&&(doneToday()||(S.spk&&S.spk.date===today)); // dad 2026-11-20: one mission straight through, no extra buttons
   if(wrLeft) mission=`<div class="mission"><h2>오늘의 미션 · 이어서 하기</h2><div class="plan">말하기 끝! 👏 이제 🔤 단어 + 📖 읽기만 하면 돼요</div><button class="go" id="wrstart">이어서 하기 ▶</button></div>`;
-  else if(doneToday()) mission=`<div class="mission done"><div class="spark" aria-hidden="true">✨ 🌟 ✨</div><h2>야호! 오늘 미션 성공! 🎉</h2>${S.days[today].pend?`<div class="donerow"><span class="donestk">🎁</span><div class="done-msg">보너스 ${bonusName()}를 다 풀면<br>스티커를 골라 붙여요!</div></div>`:`<div class="donerow"><span class="donestk">${h(S.days[today].sticker)}</span><div class="done-msg">새 스티커를 받았어요!<br>서현이 최고! 💜 내일 또 만나요</div></div>`}<div class="sub">오늘 배운 문장을 아빠한테 영어로 자랑해 봐요.</div><div style="display:flex;justify-content:center;margin-top:10px">${cwBonusBtn()}</div></div>`;
+  else if(doneToday()) mission=`<div class="mission done"><div class="spark" aria-hidden="true">✨ 🌟 ✨</div><h2>야호! 오늘 미션 성공! 🎉</h2>${S.days[today].pend?`<div class="donerow"><span class="donestk">🎁</span><div class="done-msg">보너스 ${bonusName()}를 다 풀면<br>스티커를 골라 붙여요!</div></div>`:`<div class="donerow"><span class="donestk">${stk(S.days[today].sticker)}</span><div class="done-msg">새 스티커를 받았어요!<br>서현이 최고! 💜 내일 또 만나요</div></div>`}<div class="sub">오늘 배운 문장을 아빠한테 영어로 자랑해 봐요.</div><div style="display:flex;justify-content:center;margin-top:10px">${cwBonusBtn()}</div></div>`;
   else if(!q.some(c=>c.type!=="tip")) mission=`<div class="mission"><h2>오늘은 할 게 없어요</h2><div class="sub">내일 다시 와요!</div></div>`;
   else {
     const w=curWeek(), ss=S.session, resume=ss&&ss.qv===QV&&ss.date===today&&ss.week===w&&ss.i>0&&ss.i<ss.queue.length;
@@ -1323,9 +1337,9 @@ function renderHome(){
   }
   const dn=["일","월","화","수","목","금","토"], wk=[];
   for(let i=6;i>=0;i--){ const d=addDays(today,-i); const [y,m,dd]=d.split("-").map(Number);
-    wk.push(`<div class="wd ${S.days[d]?"on":""} ${i===0?"today":""}">${dn[new Date(y,m-1,dd).getDay()]}<b>${S.days[d]?h(S.days[d].sticker):"·"}</b>${(S.comboLog||{})[d]>=2?`<small>콤보 ${S.comboLog[d]}</small>`:""}</div>`); }
+    wk.push(`<div class="wd ${S.days[d]?"on":""} ${i===0?"today":""}">${dn[new Date(y,m-1,dd).getDay()]}<b>${S.days[d]?stk(S.days[d].sticker):"·"}</b>${(S.comboLog||{})[d]>=2?`<small>콤보 ${S.comboLog[d]}</small>`:""}</div>`); }
   const slots=[]; const N=Math.max(20,Math.ceil((S.stickers.length+1)/10)*10);
-  for(let i=0;i<N;i++) slots.push(S.stickers[i]?`<div class="slot">${S.stickers[i]}</div>`:`<div class="slot empty">${i+1}</div>`);
+  for(let i=0;i<N;i++) slots.push(S.stickers[i]?`<div class="slot">${stk(S.stickers[i])}</div>`:`<div class="slot empty">${i+1}</div>`);
   const banner=S.offset?`<div class="testbanner">⚠️ 테스트 날짜 모드예요 (실제보다 ${S.offset}일 뒤). 아빠 화면 → "오늘로 돌아오기"를 눌러 주세요.</div>`:"";
   app.innerHTML=topBar()+banner+mission+`<div class="section-t">이번 주 <small>매일 하면 불꽃이 커져요</small></div><div class="week">${wk.join("")}</div>`+
     `<div class="section-t">스티커 모음 <small>${S.stickers.length}개 모았어요</small></div><div class="board">${slots.join("")}</div>`;
@@ -1857,14 +1871,14 @@ function fanfare(){ try{ const C=window.AudioContext||window.webkitAudioContext;
 // dad 11/24: no count/time on the success screen (she got hung up on them) → only the streak
 const MILES=[3,5,7,10,14,21,30,50,100];
 function streakBox(){ const n=streak(), today=todayStr(), dt=new Date(today+"T00:00:00"), mon=addDays(today,-((dt.getDay()+6)%7)), nx=MILES.find(m=>m>n);
-  const cells=["월","화","수","목","금","토","일"].map((nm,k)=>{ const d=addDays(mon,k), x=S.days[d]; return `<div class="wkc ${d===today?"tdy":""} ${x?"on":""}"><span>${x?h(x.sticker||"⭐"):d<today?"·":""}</span><b>${nm}</b></div>`; }).join("");
+  const cells=["월","화","수","목","금","토","일"].map((nm,k)=>{ const d=addDays(mon,k), x=S.days[d]; return `<div class="wkc ${d===today?"tdy":""} ${x?"on":""}"><span>${x?stk(x.sticker||"⭐"):d<today?"·":""}</span><b>${nm}</b></div>`; }).join("");
   return `<div class="stk"><div class="stkn">🔥 ${n}일 연속!</div><div class="wkrow">${cells}</div><div class="stkm">${MILES.includes(n)?`🏅 ${n}일 연속 달성! `:""}${nx?`${nx}일 연속까지 ${nx-n}일 남았어요!`:""}</div></div>`; }
 function stkGive(){ const d=S.days[todayStr()]; if(!d||!d.pend) return; const o=d.pend; delete d.pend; d.sticker=o[0]; S.stickers.push(o[0]); if(!L) L={}; L.stkOpts=o; L.stkPicked=false; save(); }
 function renderFinish(){
   const d=S.days[todayStr()];
   if(d&&d.pend){ app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div><h2>야호! 미션 성공!</h2><div class="cheer">서현이 정말 대단해요! 💜</div>${streakBox()}<div class="cheer">🎁 보너스 ${bonusName()}를 다 풀면 스티커를 골라요!</div>${cwBonusBtn()}</div>`;
     confetti(); cwBind(); return; }
-  app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div>${L&&L.stkOpts?`<h2>야호! 미션 성공!</h2><div class="cheer">마음에 드는 스티커를 골라요!</div><div class="pickstk">${L.stkOpts.map(x=>`<button class="${x===d.sticker&&L.stkPicked?"on":""}" data-stk="${x}">${x}</button>`).join("")}</div>`:`<div class="bigsticker">${h(d.sticker)}</div><h2>야호! 미션 성공!</h2>`}<div class="cheer">서현이 정말 대단해요! 💜</div>${L&&L.stkOpts?"":streakBox()}${L&&L.stkOpts?"":cwBonusBtn()}<button class="big next" id="home">스티커 붙이러 가기 ✨</button></div>`;
+  app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div>${L&&L.stkOpts?`<h2>야호! 미션 성공!</h2><div class="cheer">마음에 드는 스티커를 골라요!</div><div class="pickstk">${L.stkOpts.map(x=>`<button class="${x===d.sticker&&L.stkPicked?"on":""}" data-stk="${x}">${stk(x)}</button>`).join("")}</div>`:`<div class="bigsticker">${stk(d.sticker)}</div><h2>야호! 미션 성공!</h2>`}<div class="cheer">서현이 정말 대단해요! 💜</div>${L&&L.stkOpts?"":streakBox()}${L&&L.stkOpts?"":cwBonusBtn()}<button class="big next" id="home">스티커 붙이러 가기 ✨</button></div>`;
   // dad 2026-12-07: after the sticker, offer the other quiz too (no sticker for it)
   const oth=bonusKind()==="ld"?"cw":"ld", othDone=!!(S[oth]&&S[oth][todayStr()]&&S[oth][todayStr()].done);
   if(L&&L.askOther&&!othDone) app.insertAdjacentHTML("beforeend",`<div class="askother"><div class="box"><div style="font-size:64px">${oth==="ld"?"🪜":"🧩"}</div><div class="ko big" style="margin:0">서현아, ${oth==="ld"?"사다리 퀴즈":"가로세로 낱말퀴즈"}도 할래?</div><div style="display:flex;gap:12px;justify-content:center"><button class="big next" id="oyes" style="width:auto">할래! 🙌</button><button class="big soft" id="ono" style="width:auto">다음에</button></div></div></div>`);
@@ -2202,7 +2216,7 @@ function renderParent(){
   const dday=diffDays(today,S.depart), days7=[...Array(7)].map((_,k)=>addDays(today,-k)).filter(d=>S.days[d]).length;
   const [y,m,d]=today.split("-").map(Number), dow=new Date(y,m-1,d).getDay(), start=addDays(today,-dow-21);
   const cells=["일","월","화","수","목","금","토"].map(x=>`<div class="dow">${x}</div>`);
-  for(let k=0;k<28;k++){ const dd=addDays(start,k); cells.push(`<div class="${S.days[dd]?"on":""} ${dd===today?"today":""}">${S.days[dd]?S.days[dd].sticker:+dd.slice(8)}</div>`); }
+  for(let k=0;k<28;k++){ const dd=addDays(start,k); cells.push(`<div class="${S.days[dd]?"on":""} ${dd===today?"today":""}">${S.days[dd]?stk(S.days[dd].sticker):+dd.slice(8)}</div>`); }
   const weak=ITEMS.filter(i=>S.items[i.id]&&S.items[i.id].wrong>0).sort((a,b)=>S.items[b.id].recentWrong-S.items[a.id].recentWrong||S.items[b.id].wrong-S.items[a.id].wrong).slice(0,8);
   const hsWrong=ITEMS.filter(i=>(i.who===HE||i.who===SHE)&&S.items[i.id]).reduce((a,i)=>a+S.items[i.id].wrong,0);
   const label={know:["아는 문장","p-know"],learn:["익히는 중","p-learn"],weak:["헷갈림","p-weak"],new:["아직","p-new"]};
