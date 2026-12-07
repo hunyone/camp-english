@@ -185,6 +185,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .xmas .mission{background:linear-gradient(135deg,#C2453F 0%,#D9637A 50%,#3E8E5E 100%);box-shadow:0 0 0 4px #fff,0 0 0 7px #E8C35A}
 .xmas .mission::before{content:"🎄 ⭐ 🔔 ⭐ 🎁 ⭐ 🔔 ⭐ 🎄";position:absolute;top:6px;left:0;right:0;text-align:center;font-size:18px;letter-spacing:4px;opacity:.95}
 .xmas .mission h2{margin-top:10px}
+.rl.sh .ck{border-radius:10px;padding:0 4px;transition:background .15s}.rl.sh .ck.on{background:#FFE28A}.rl.sh .ck.you{background:#CDEFD9;box-shadow:0 0 0 2px #5DBB8A}
 .rl.sh .cs{color:var(--maple);opacity:.6;font-weight:400}
 .coach{background:#FFF4D6;border:2px solid #F5C451;color:#6A4A00;border-radius:18px;padding:10px 16px;font-size:20px;margin-top:6px;text-align:center}
 .testbanner{background:#FFE1E1;color:#B3261E;border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:16px;text-align:center}
@@ -545,7 +546,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/08-1"; // shown on home (under the chips) and in the parent screen
+const APPV="12/08-2"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -719,7 +720,7 @@ function matches0(target,alts,allowIt){
 // ---------- audio ----------
 const audioCache={};
 let voices=[]; function loadVoices(){ try{ voices=speechSynthesis.getVoices(); }catch(e){} } loadVoices(); try{ speechSynthesis.onvoiceschanged=loadVoices; }catch(e){}
-function stopAll(){ hiTok++; if(curRec) curRec.stop(); Object.values(audioCache).forEach(a=>{try{a.pause()}catch(e){}}); try{ if(speechSynthesis.speaking||speechSynthesis.pending){ speechSynthesis.cancel(); window._cancelAt=Date.now(); } }catch(e){} }
+function stopAll(){ hiTok++; try{ if(window._seg){ window._seg.stop(); window._seg=null; } }catch(e){} if(curRec) curRec.stop(); Object.values(audioCache).forEach(a=>{try{a.pause()}catch(e){}}); try{ if(speechSynthesis.speaking||speechSynthesis.pending){ speechSynthesis.cancel(); window._cancelAt=Date.now(); } }catch(e){} }
 function playSrc(key,src,text,role,rate){ rate=rate||1;
   stopAll();
   if(!src && TTS[text]){ src="data:audio/mpeg;base64,"+TTS[text]; key="t:"+text; }
@@ -1084,8 +1085,9 @@ function wrQueue(P){ if(P.B3) return wrQueue3(P); return [{k:"intro"}, ...shuffl
     // dad 2026-11-22: 📖 읽기 = picture book only, all shadowing (app reads slowly → she repeats); reviews pile up: an older page (longest unread) + yesterday's page + today's new page
     ...(P.oldLines.length?[{k:"story",pk:P.oldPk,page:P.oldPage,lines:P.oldLines,old:true,follow:true}]:[]), ...(P.prevLines.length?[{k:"story",pk:P.prevPk,page:P.prevPage,lines:P.prevLines,again:true,follow:true}]:[]), ...(P.lines.length?[{k:"story",pk:P.pk,page:P.page,lines:P.lines,follow:true}]:[])]; }
 const SHADOW=true;
-const SHBRK=new Set(["and","but","in","on","at","by","for","with","where","when","because","into","says","said","can","will","then"]);
-function chunks(t){ const out=[]; let cur=[]; t.split(" ").forEach(w=>{ const k=w.toLowerCase().replace(/[^a-z']/g,""); if(cur.length>=2&&SHBRK.has(k)){ out.push(cur.join(" ")); cur=[]; } cur.push(w); if(/[.!?]["”]?$/.test(w)||(/,["”]?$/.test(w)&&cur.length>=2)){ out.push(cur.join(" ")); cur=[]; } }); if(cur.length) out.push(cur.join(" ")); return out; }
+const SHBRK=new Set(["and","but","in","on","at","by","for","with","where","when","because","into","says","said","then"]);
+function chunks(t){ const out=[]; let cur=[]; t.split(" ").forEach(w=>{ const k=w.toLowerCase().replace(/[^a-z']/g,""); if(cur.length>=2&&SHBRK.has(k)){ out.push(cur.join(" ")); cur=[]; } cur.push(w); if(/[.!?]["”]?$/.test(w)||(/,["”]?$/.test(w)&&cur.length>=2)){ out.push(cur.join(" ")); cur=[]; } }); if(cur.length) out.push(cur.join(" "));
+  const o2=[]; out.forEach(c=>{ const p=o2[o2.length-1]; if(p&&(c.split(" ").length===1||(p.split(" ").length===1&&!/[,.!?]["”]?$/.test(p)))) o2[o2.length-1]=p+" "+c; else o2.push(c); }); return o2; }
 function wrQueue3(P){ const {U,nu,yu,old}=P.B3, nU=U[nu], pg=k=>BOOK_NW[k]?BOOK_NW[k][0]:BOOK.pages[k].p;
   const words=[{k:"intro"}, ...shuffle(P.words).map(x=>({k:"say",x})), ...shuffle(P.words).map(x=>({k:"say",x,rev:true})), ...P.rev.map(x=>({k:"say",x,rev:true}))];
   const ol=old.map(bkLine), opk=ol.length?+ol[0].k.split(":")[0]:0;
@@ -1129,6 +1131,19 @@ function slowSrc(text){ const ws=text.split(" ");
   const it=ITEMS.find(i=>i.text===text&&i.src_audio); if(it) return it.src_audio; return TTSX[text]||null; }
 // dad 2026-11-23: the yellow word jumped around when paging with ← → → a stale clip can no longer light the new card, and the light waits for the clip's real length
 let hiTok=0;
+// dad 2026-12-07: read the book line chunk by chunk (at the / marks) — the line's own clip is cut at the quietest moment near each mark (no new recording)
+const segCache={};
+async function lineSegs(text){ if(segCache[text]) return segCache[text]; const src=slowSrc(text); if(!src) return null;
+  try{ const C=window.AudioContext||window.webkitAudioContext, ac=chime.c||(chime.c=new C()); if(ac.state==="suspended") await ac.resume();
+    const buf=await ac.decodeAudioData(await (await fetch(src)).arrayBuffer()), x=buf.getChannelData(0), sr=buf.sampleRate, fr=Math.round(sr/100), n=Math.floor(x.length/fr), E=new Float32Array(n);
+    for(let i=0;i<n;i++){ let q=0; for(let j=i*fr;j<(i+1)*fr;j++) q+=x[j]*x[j]; E[i]=Math.sqrt(q/fr); }
+    const mx=Math.max(...E), th=mx*.06; let a=0,b=n-1; while(a<n&&E[a]<th) a++; while(b>a&&E[b]<th) b--;
+    const ch=chunks(text), wt=c=>c.split(" ").reduce((t,w)=>t+w.replace(/[^A-Za-z']/g,"").length+1.5+(/[,.!?]["”]?$/.test(w)?2.5:0),0), W=ch.map(wt), tot=W.reduce((p,q)=>p+q,0);
+    const cut=[a]; let acc=0; for(let k=0;k<ch.length-1;k++){ acc+=W[k]; const t=Math.round(a+(b-a)*acc/tot); let best=t, bv=1e9; for(let i=Math.max(cut[cut.length-1]+15,t-45);i<=Math.min(b-10,t+45);i++){ const v=E[i-1]+E[i]+E[i+1]; if(v<bv){ bv=v; best=i; } } cut.push(best); }
+    cut.push(b+8); const out={buf,ch,t:cut.map(i=>i/100)}; segCache[text]=out; return out; }catch(e){ return null; } }
+function playSeg(sg,k){ const tok=hiTok; return new Promise(res=>{ try{ const ac=chime.c, s0=ac.createBufferSource(), g=ac.createGain(), t0=Math.max(0,sg.t[k]-.04), d=sg.t[k+1]-t0+.04, now=ac.currentTime;
+  s0.buffer=sg.buf; g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(1,now+.015); g.gain.setValueAtTime(1,now+d-.03); g.gain.linearRampToValueAtTime(0,now+d);
+  s0.connect(g).connect(ac.destination); window._seg=s0; s0.onended=()=>res(tok===hiTok); s0.start(now,t0,d); setTimeout(()=>res(tok===hiTok),d*1000+800); }catch(e){ res(false); } }); }
 function playHi(src,ws,onWord){ const tok=++hiTok, ow=i=>{ if(tok===hiTok) onWord(i); }; return new Promise(res=>{ const a=new Audio(src); audioCache.slow=a; let done=false, tm=null;
   const wt=ws.map(w=>w.replace(/[^A-Za-z']/g,"").length+1.5+(/[,.!?]["”]?$/.test(w)?2.5:0)), tot=wt.reduce((x,y)=>x+y,0);
   const fin=()=>{ if(done) return; done=true; clearInterval(tm); ow(-1); res(); };
@@ -1208,10 +1223,12 @@ async function wrMic(c){ if(c.st.listening||(c.st.fb&&!c.st.echo)||c.st.okLine) 
   render(); if(speechOK&&!r.aborted) setTimeout(()=>{ if(wrCur()===c&&!c.st.listening&&!document.hidden) wrMic(c); },700); }
 async function wrGrey(c){ const li=c.st.li, ws=c.lines[li].t.split(" "), G=c.st.green[li]; // read only the grey words to her, slowly, each one lit
   for(let i=0;i<ws.length;i++){ if(G[i]) continue; if(view!=="wr"||wrCur()!==c) return; wrLit(li,i); await wrSlow(ws[i].replace(/[^A-Za-z']/g,""),()=>wrLit(li,i)); await new Promise(r=>setTimeout(r,250)); } wrLit(li,-1); }
-async function wrLineStart(c){ if(c.sh){ const li=c.st.li, st=c.st, live=()=>view==="wr"&&wrCur()===c&&st.li===li;
-    st.hearing=true; st.sp=0; render(); await wrSlow(c.lines[li].t,()=>{}); if(!live()) return; await new Promise(r=>setTimeout(r,500)); if(!live()) return;
-    st.sp=1; render(); await wrSlow(c.lines[li].t,()=>{}); if(!live()) return; await new Promise(r=>setTimeout(r,700)); if(!live()) return;
-    st.sp=2; st.hearing=false; render(); return wrMic(c); }
+async function wrLineStart(c){ if(c.sh){ const li=c.st.li, st=c.st, live=()=>view==="wr"&&wrCur()===c&&st.li===li, wait=ms=>new Promise(r=>setTimeout(r,ms));
+    stopAll(); st.hearing=true; st.sp=0; st.ck=-1; render(); const sg=await lineSegs(c.lines[li].t); if(!live()) return;
+    if(!sg||sg.ch.length<2){ await wrSlow(c.lines[li].t,()=>{}); if(!live()) return; await wait(500); st.sp=1; render(); await wrSlow(c.lines[li].t,()=>{}); if(!live()) return; await wait(700); }
+    else { for(let k=0;k<sg.ch.length;k++){ if(!live()) return; st.ck=k; render(); await playSeg(sg,k); await wait(350); }
+      if(!live()) return; st.sp=1; for(let k=0;k<sg.ch.length;k++){ if(!live()) return; st.ck=k; st.yt=false; render(); await playSeg(sg,k); if(!live()) return; st.yt=true; render(); await wait(Math.max(1400,(sg.t[k+1]-sg.t[k])*1500+600)); } }
+    if(!live()) return; st.sp=2; st.ck=-1; st.yt=false; st.hearing=false; render(); return wrMic(c); }
   if(c.follow){ const li=c.st.li; c.st.hearing=true; render(); await wrSlow(c.lines[li].t,i=>wrLit(li,i)); c.st.hearing=false; if(view!=="wr"||wrCur()!==c||c.st.li!==li) return; render(); } return wrMic(c); } // 따라 읽기: hear the line slowly first
 async function wrLineDone(c,helped){ const st=c.st; wrCombo(!helped&&!st.round); st.okLine=true; st.helped=helped; st.heard=""; render();
   const li=st.li; if(c.k==="cold"&&!helped) await playItem(c.it); else if(!c.follow||helped) await wrSlow(c.lines[li].t,i=>wrLit(li,i)); if(view!=="wr"||wrCur()!==c) return;
@@ -1245,7 +1262,7 @@ const ul=(w,snd)=>{ const parts=snd.split("_"); if(parts.length===2){ const re=n
 const goodMsg=st=>st.helped?"잘했어요! 같이 들어 봐요 🔊":"딩동댕! 💖";
 const lnWin=(n,li)=>{ const a=Math.max(0,Math.min(li-1,n-4)); return [a,a+4]; }; // dad 2026-11-23: whole-page text → show 4 lines around the current one (no scrolling)
 function shHTML(c){ const st=c.st, [wa,wb]=lnWin(c.lines.length,st.fb?c.lines.length-1:st.li); return `<div class="rl sh ${c.lines.length>2?"many":""}">${c.lines.map((l,li)=>{ if(li<wa||li>=wb) return ""; const cur=!st.fb&&li===st.li, past=st.fb||li<st.li;
-  return `${cur&&l.ko?`<div class="slko">${h(l.ko)}</div>`:""}<div class="sl ${cur?"on":past?"ok":""}" ${!past&&!cur?'style="opacity:.25"':""}><b>${chunks(l.t).map(x=>h(x)).join('<span class="cs"> / </span>')}</b>${past?"<i>✔</i>":""}</div>`; }).join("")}</div>`; }
+  return `${cur&&l.ko?`<div class="slko">${h(l.ko)}</div>`:""}<div class="sl ${cur?"on":past?"ok":""}" ${!past&&!cur?'style="opacity:.25"':""}><b>${chunks(l.t).map((x,k)=>`<span class="ck ${cur&&st.ck===k?(st.yt?"you":"on"):""}">${h(x)}</span>`).join('<span class="cs"> / </span>')}</b>${past?"<i>✔</i>":""}</div>`; }).join("")}</div>`; }
 function rlHTML(c){ if(c.sh) return shHTML(c); const st=c.st, [wa,wb]=lnWin(c.lines.length,st.fb?c.lines.length-1:st.li); return `<div class="rl ${c.lines.length>2?"many":""}">${c.lines.map((l,li)=>{ if(li<wa||li>=wb) return ""; const cur=!st.fb&&li===st.li, past=st.fb||li<st.li, G=st.green[li];
   return `${cur&&c.k==="story"&&l.ko?`<div class="slko">${h(l.ko)}</div>`:""}<div class="sl ${cur?"on":past?"ok":""}" ${!past&&!cur?'style="opacity:.25"':""}><b>${l.t.split(" ").map((w,i)=>`<span class="wd${l.hide&&!past&&!st.okLine&&!(st.rev&&st.rev[li])?" hid":""}" data-l="${li}" data-i="${i}">${h(w)}</span>`).join(" ")}</b>${past?"<i>✔</i>":""}</div>`; }).join("")}</div>`; }
 function wrBody(c){ const st=c.st, P=W.P, part=["intro","listen","say"].includes(c.k)?`<span class="tag">🔤 단어</span>`:`<span class="tag talk">📖 읽기</span>`;
@@ -1275,7 +1292,7 @@ function wrBody(c){ const st=c.st, P=W.P, part=["intro","listen","say"].includes
     const inner=`<div class="ko big rlmsg">${h(msg)}</div><div class="rl role many">${rows}</div>${st.fb?"":wrMicHTML(c,"")}<div class="btns"><button class="big ${st.fb?"next":"skip"}" data-w="${st.fb?"skip":"rnext"}">${st.fb?"끝! ✨":"다음 →"}</button></div>`;
     return `<div class="tags">${part}<span class="tag rev">🎭 역할 놀이 · 그림책 ${c.page}쪽</span></div><div class="storybox"><img src="${pg.img}" alt=""><div class="story">${inner}</div></div>`; }
   if(isRL(c)){ const li=Math.min(st.li,c.lines.length-1), story=c.k==="story", pg=story&&BOOK&&BOOK.pages&&BOOK.pages[c.pk];
-    const msg=st.fb?"다 읽었어요! 🎉":c.sh&&!st.okLine&&!st.round?["① 👂 잘 들어 봐요","② 🗣️ 소리랑 같이 말해요!","③ 🤫 이제 혼자 말해 봐요!"][st.sp||0]:st.okLine?(st.helped?"괜찮아요, 같이 들어 봐요 🔊":goodMsg(st)):st.round>0?"한 번 더 듣고 따라 읽어 봐요!":c.follow?(st.hearing?"👂 잘 들어 봐요":c.lines[li].hide&&!(st.rev&&st.rev[li])?"🙈 글자 없이 따라 말해 봐요!":"🗣️ 이제 따라 읽어 봐요!"):c.alone?"🤫 이번엔 혼자 읽어 봐요!":"🤫 듣기 전에 먼저 혼자 읽어 봐요!";
+    const msg=st.fb?"다 읽었어요! 🎉":c.sh&&!st.okLine&&!st.round?["① 👂 덩어리로 잘 들어 봐요","② 🗣️ 한 덩어리씩 듣고 따라 말해요!","③ 🤫 이제 문장 전체를 혼자 말해 봐요!"][st.sp||0]+(st.sp===1&&st.yt?" 👉 지금 말해요!":""):st.okLine?(st.helped?"괜찮아요, 같이 들어 봐요 🔊":goodMsg(st)):st.round>0?"한 번 더 듣고 따라 읽어 봐요!":c.follow?(st.hearing?"👂 잘 들어 봐요":c.lines[li].hide&&!(st.rev&&st.rev[li])?"🙈 글자 없이 따라 말해 봐요!":"🗣️ 이제 따라 읽어 봐요!"):c.alone?"🤫 이번엔 혼자 읽어 봐요!":"🤫 듣기 전에 먼저 혼자 읽어 봐요!";
     const inner=`<div class="ko big rlmsg">${msg}</div>${rlHTML(c)}${story?"":`<div class="ko rlko">${h(c.lines[li].ko||"")}</div>`}${st.fb||st.okLine||st.hearing?"":wrMicHTML(c,"")}
       <div class="btns">${st.fb?"":`<button class="big soft" data-w="grey">🐢 다시 듣기</button>`}<button class="big ${st.fb?"next":"skip"}" data-w="${st.fb?"skip":"line"}">${st.fb?"끝! ✨":"다음 →"}</button></div>`;
     return `<div class="tags">${part}<span class="tag rev">${story?`📚 그림책 ${c.page}쪽${c.old?(W.P.B3?" · 🔁 예전 문장 다시":" · 🔁 예전 쪽 다시"):c.again?(W.P.B3?" · 🔁 어제 문장 다시":" · 🔁 어제 쪽 다시"):(W.P.B3?" · ✨ 오늘의 새 문장":" · ✨ 오늘의 새 쪽")} · 따라 읽기`:"🤫 아는 문장 먼저 읽기"}</span></div>${pg?`<div class="storybox"><img src="${pg.img}" alt=""><div class="story">${inner}</div></div>`:inner}`; }
@@ -1299,7 +1316,7 @@ function renderWR(){ const c=wrCur(), pct=Math.round((W.off+W.i)/(W.off+W.q.leng
     if(a==="hear") return wrSay(c.x.w);
     if(a==="rnext") return roleNext(c);
     if(a==="line"){ stopAll(); if(curRec) curRec.stop(); c.st.listening=false; c.st.okLine=false; c.st.round=0; if(c.st.li<c.lines.length-1){ c.st.li++; render(); return wrLineStart(c); } c.st.fb="good"; render(); if(c.k==="cold") wrNext(c,600); return; }
-    if(a==="grey"){ if(curRec) curRec.stop(); c.st.listening=false; render(); { const li=c.st.li; await wrSlow(c.lines[li].t,i=>wrLit(li,i)); } if(wrCur()===c&&!c.st.fb&&speechOK) wrMic(c); return; }
+    if(a==="grey"){ if(curRec) curRec.stop(); c.st.listening=false; if(c.sh){ c.st.okLine=false; c.st.round=0; return wrLineStart(c); } render(); { const li=c.st.li; await wrSlow(c.lines[li].t,i=>wrLit(li,i)); } if(wrCur()===c&&!c.st.fb&&speechOK) wrMic(c); return; }
     if(a==="ans"){ stopAll(); c.st.listening=false; c.st.showAns=true; render(); await wrSay(wrTarget(c)); if(wrCur()===c&&!c.st.fb&&speechOK) wrMic(c); }
   });
   const t=setInterval(()=>{ const el=app.querySelector(".wr .clock"); if(!el||view!=="wr"||!W){ clearInterval(t); return; } el.textContent="⏱ "+mmss(W.base+Date.now()-W.t0); },1000);
