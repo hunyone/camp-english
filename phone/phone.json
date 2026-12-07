@@ -3559,112 +3559,164 @@
   ],
   "where": [
    {
-    "id": "gw00",
-    "animal": "🐱",
+    "id": "gx00",
+    "animal": "📱",
     "place": "on",
     "obj": "table",
-    "text": "The cat is on the table.",
-    "ko": "고양이가 탁자 위에 있어요",
-    "url": null
+    "text": "My phone is on the table.",
+    "ko": "내 휴대폰이 탁자 위에 있어요",
+    "who": "내 휴대폰이",
+    "url": "phone/w8908c18bcd0.mp3"
    },
    {
-    "id": "gw01",
-    "animal": "🐱",
+    "id": "gx01",
+    "animal": "📱",
     "place": "under",
     "obj": "table",
-    "text": "The cat is under the table.",
-    "ko": "고양이가 탁자 아래에 있어요",
-    "url": "phone/7d87619f6cca.mp3"
+    "text": "My phone is under the table.",
+    "ko": "내 휴대폰이 탁자 아래에 있어요",
+    "who": "내 휴대폰이",
+    "url": "phone/w5bb02c97500.mp3"
    },
    {
-    "id": "gw02",
-    "animal": "🐱",
+    "id": "gx02",
+    "animal": "📱",
     "place": "in",
     "obj": "box",
-    "text": "The cat is in the box.",
-    "ko": "고양이가 상자 안에 있어요",
-    "url": null
+    "text": "My phone is in the box.",
+    "ko": "내 휴대폰이 상자 안에 있어요",
+    "who": "내 휴대폰이",
+    "url": "phone/wb6da6a92744.mp3"
    },
    {
-    "id": "gw03",
-    "animal": "🐱",
-    "place": "on",
-    "obj": "box",
-    "text": "The cat is on the box.",
-    "ko": "고양이가 상자 위에 있어요",
-    "url": null
-   },
-   {
-    "id": "gw10",
-    "animal": "🐶",
-    "place": "on",
-    "obj": "table",
-    "text": "The dog is on the table.",
-    "ko": "강아지가 탁자 위에 있어요",
-    "url": null
-   },
-   {
-    "id": "gw11",
-    "animal": "🐶",
+    "id": "gx03",
+    "animal": "🎒",
     "place": "under",
     "obj": "table",
-    "text": "The dog is under the table.",
-    "ko": "강아지가 탁자 아래에 있어요",
-    "url": "phone/46212b23b0de.mp3"
+    "text": "My bag is under the table.",
+    "ko": "내 가방이 탁자 아래에 있어요",
+    "who": "내 가방이",
+    "url": "phone/wc61c40c75b2.mp3"
    },
    {
-    "id": "gw12",
-    "animal": "🐶",
-    "place": "in",
-    "obj": "box",
-    "text": "The dog is in the box.",
-    "ko": "강아지가 상자 안에 있어요",
-    "url": "phone/0d53ce8b42b1.mp3"
-   },
-   {
-    "id": "gw13",
-    "animal": "🐶",
-    "place": "on",
-    "obj": "box",
-    "text": "The dog is on the box.",
-    "ko": "강아지가 상자 위에 있어요",
-    "url": null
-   },
-   {
-    "id": "gw20",
-    "animal": "🐰",
+    "id": "gx04",
+    "animal": "🎒",
     "place": "on",
     "obj": "table",
-    "text": "The rabbit is on the table.",
-    "ko": "토끼가 탁자 위에 있어요",
-    "url": null
+    "text": "My bag is on the table.",
+    "ko": "내 가방이 탁자 위에 있어요",
+    "who": "내 가방이",
+    "url": "phone/w712a83669c6.mp3"
    },
    {
-    "id": "gw21",
-    "animal": "🐰",
+    "id": "gx05",
+    "animal": "👟",
     "place": "under",
     "obj": "table",
-    "text": "The rabbit is under the table.",
-    "ko": "토끼가 탁자 아래에 있어요",
-    "url": null
+    "text": "My shoes are under the table.",
+    "ko": "내 신발이 탁자 아래에 있어요",
+    "who": "내 신발이",
+    "url": "phone/wffb69ee5ad1.mp3"
    },
    {
-    "id": "gw22",
-    "animal": "🐰",
+    "id": "gx06",
+    "animal": "👟",
     "place": "in",
     "obj": "box",
-    "text": "The rabbit is in the box.",
-    "ko": "토끼가 상자 안에 있어요",
-    "url": null
+    "text": "My shoes are in the box.",
+    "ko": "내 신발이 상자 안에 있어요",
+    "who": "내 신발이",
+    "url": "phone/w2b0b20ffc79.mp3"
    },
    {
-    "id": "gw23",
-    "animal": "🐰",
+    "id": "gx07",
+    "animal": "🔑",
+    "place": "on",
+    "obj": "table",
+    "text": "The keys are on the table.",
+    "ko": "열쇠가 탁자 위에 있어요",
+    "who": "열쇠가",
+    "url": "phone/wd504928bd41.mp3"
+   },
+   {
+    "id": "gx08",
+    "animal": "🔑",
+    "place": "in",
+    "obj": "box",
+    "text": "The keys are in the box.",
+    "ko": "열쇠가 상자 안에 있어요",
+    "who": "열쇠가",
+    "url": "phone/w6feba0acc90.mp3"
+   },
+   {
+    "id": "gx09",
+    "animal": "🧸",
+    "place": "in",
+    "obj": "box",
+    "text": "My teddy bear is in the box.",
+    "ko": "내 곰인형이 상자 안에 있어요",
+    "who": "내 곰인형이",
+    "url": "phone/wd91cb0293e0.mp3"
+   },
+   {
+    "id": "gx10",
+    "animal": "🧸",
     "place": "on",
     "obj": "box",
-    "text": "The rabbit is on the box.",
-    "ko": "토끼가 상자 위에 있어요",
-    "url": null
+    "text": "My teddy bear is on the box.",
+    "ko": "내 곰인형이 상자 위에 있어요",
+    "who": "내 곰인형이",
+    "url": "phone/we2560a42337.mp3"
+   },
+   {
+    "id": "gx11",
+    "animal": "🍪",
+    "place": "in",
+    "obj": "box",
+    "text": "The cookies are in the box.",
+    "ko": "쿠키가 상자 안에 있어요",
+    "who": "쿠키가",
+    "url": "phone/w85a33b55b93.mp3"
+   },
+   {
+    "id": "gx12",
+    "animal": "📚",
+    "place": "on",
+    "obj": "table",
+    "text": "My book is on the table.",
+    "ko": "내 책이 탁자 위에 있어요",
+    "who": "내 책이",
+    "url": "phone/w40851f414a5.mp3"
+   },
+   {
+    "id": "gx13",
+    "animal": "📚",
+    "place": "under",
+    "obj": "table",
+    "text": "My book is under the table.",
+    "ko": "내 책이 탁자 아래에 있어요",
+    "who": "내 책이",
+    "url": "phone/w2c5ce8e38b7.mp3"
+   },
+   {
+    "id": "gx14",
+    "animal": "🧢",
+    "place": "on",
+    "obj": "box",
+    "text": "My cap is on the box.",
+    "ko": "내 모자가 상자 위에 있어요",
+    "who": "내 모자가",
+    "url": "phone/w97bfc925acb.mp3"
+   },
+   {
+    "id": "gx15",
+    "animal": "🕶️",
+    "place": "in",
+    "obj": "box",
+    "text": "My glasses are in the box.",
+    "ko": "내 안경이 상자 안에 있어요",
+    "who": "내 안경이",
+    "url": "phone/w386fe168150.mp3"
    }
   ]
  }

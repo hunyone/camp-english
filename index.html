@@ -185,6 +185,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .xmas .mission{background:linear-gradient(135deg,#C2453F 0%,#D9637A 50%,#3E8E5E 100%);box-shadow:0 0 0 4px #fff,0 0 0 7px #E8C35A}
 .xmas .mission::before{content:"🎄 ⭐ 🔔 ⭐ 🎁 ⭐ 🔔 ⭐ 🎄";position:absolute;top:6px;left:0;right:0;text-align:center;font-size:18px;letter-spacing:4px;opacity:.95}
 .xmas .mission h2{margin-top:10px}
+.rl.sh .cs{color:var(--maple);opacity:.6;font-weight:400}
 .coach{background:#FFF4D6;border:2px solid #F5C451;color:#6A4A00;border-radius:18px;padding:10px 16px;font-size:20px;margin-top:6px;text-align:center}
 .testbanner{background:#FFE1E1;color:#B3261E;border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:16px;text-align:center}
 .wd small{display:block;font-size:11px;color:var(--muted)}
@@ -486,7 +487,7 @@ function freshPick(list,kind,avoid){ const today=todayStr(), y=addDays(today,-1)
   const top=best.filter(x=>sc(x)===sc(best[0])); return {type:"pick",kind,id:pickOne(top.length?top:best).id}; }
 const xpand=t=>t.replace(/\bI'm\b/g,"I am").replace(/\b(You|We|They)'re\b/g,"$1 are").replace(/\b(He|She|It|That|There|What|Where)'s\b/g,"$1 is");
 const BE=[], QF=[]; // dad 2026-11-21: "It ( ? ) a secret." was the hardest blank; and she says "This is delicious?" for "Is this delicious?"
-ITEMS.filter(i=>i.src==="book"&&!/[?]/.test(i.text)).forEach(i=>{ const t=xpand(i.text), m=t.match(/^(I|You|He|She|It|This|That|There|We|They) (am|is|are) (?!not\b)(.+)[.!]$/); if(!m) return;
+ITEMS.filter(i=>i.src==="book").concat(PHONE.filter(i=>!i.base)).filter(i=>!/[?]/.test(i.text)&&i.ko).forEach(i=>{ const t=xpand(i.text), m=t.match(/^(I|You|He|She|It|This|That|There|We|They) (am|is|are) (?!not\b)(.+)[.!]$/); if(!m) return;
   BE.push({id:"be:"+i.id,base:i.id,subj:m[1],be:m[2],rest:m[3],full:`${m[1]} ${m[2]} ${m[3]}.`,ko:i.ko,emoji:i.emoji||""});
   if(m[1]!=="I"&&m[1]!=="There") QF.push({id:"qf:"+i.id,base:i.id,stmt:`${m[1]} ${m[2]} ${m[3]}.`,q:`${m[2][0].toUpperCase()+m[2].slice(1)} ${m[1].toLowerCase()} ${m[3]}?`,subj:m[1],be:m[2],ko:FEELKO[`${m[2][0].toUpperCase()+m[2].slice(1)} ${m[1].toLowerCase()} ${m[3]}?`]||i.ko.replace(/[.!]?$/,"?"),emoji:i.emoji||""}); });
 const BEZ=Object.fromEntries(BE.map(x=>[x.id,x])), QZ=Object.fromEntries(QF.map(x=>[x.id,x]));
@@ -544,7 +545,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/07-6"; // shown on home (under the chips) and in the parent screen
+const APPV="12/08-1"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -700,6 +701,8 @@ function matches0(target,alts,allowIt){
     // short "pen is" gets written as one longer word (dad 2026-11-17: "panties")
     const altP=T.includes("pen")?alt.replace(/\b(panties|pantie|pennies|penny's|penis|pen's|pens|penny)\b/g,"pen is"):alt;
     let H=dropMy(sameWords(T,fixPron(T,itFix(T,toks(T.includes("dad")?altP:altP.replace(/\b(thai|tight|dad|dat)\b(?= is\b|'s\b)/g,"that"))))));
+    // dad 2026-12-07: a plural / 3rd-person s doesn't matter (friend = friends); past vs present (had / have) still does
+    H=H.map(w=>w.length>=3&&!T.includes(w)&&T.includes(w+"s")?w+"s":w.length>=4&&w.endsWith("s")&&!T.includes(w)&&T.includes(w.slice(0,-1))?w.slice(0,-1):w);
     if(T.includes("it")&&!H.includes("it")){ const k=H.findIndex(w=>w==="that"||w==="this"); if(k>=0&&!T.includes(H[k])) H=H.map((w,i)=>i===k?"it":w); } // dad 2026-11-21: "That is funny" is fine for "It is funny" 
     // (2026-11-16) "It's great" no longer passes for "That's great": the coach bubble says "it 말고 다른 단어"
     const core=dropMy(T).filter(w=>!SMALL.has(w)); // only a / an / the (and o'clock, my before dad) may be dropped
@@ -866,6 +869,8 @@ const lastOf=id=>((S.items[id]||{}).last)||"";
 const byOld=(a,b)=>lastOf(a.id)<lastOf(b.id)?-1:lastOf(a.id)>lastOf(b.id)?1:0;
 function notRecent(list,n){ const today=todayStr(), y=addDays(today,-1); const a=list.filter(x=>{ const l=lastOf(x.id); return l!==today&&l!==y; }), b=list.filter(x=>!a.includes(x)&&lastOf(x.id)!==today);
   return shuffle(a).sort(byOld).concat(shuffle(b).sort(byOld)).slice(0,n); }
+// dad 2026-12-07: "Is it boring?" every day was too much → a game sentence waits at least 5 days when the pool allows
+function notRecentGap(list,n,gap){ const lim=addDays(todayStr(),-(gap||5)); const a=list.filter(x=>{ const l=lastOf(x.id); return !l||l<lim; }); return a.length>=n?shuffle(a).sort(byOld).slice(0,n):notRecent(list,n); }
 const FMTS=["blank","order","ko"];
 function revFmt(id){ const s=S.items[id]; let f=s.recentWrong>0||s.box<=1?"blank":s.box===2?"order":"ko"; if(s.lf===f) f=FMTS[(FMTS.indexOf(f)+1)%3]; return f; } // never the same shape twice in a row
 function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv:[],tk:[],gm:[]};
@@ -877,7 +882,7 @@ function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv
   // reviews: sentences due again (missed ones first, then the oldest due)
   const due=PHONE.filter(i=>{ const s=S.items[i.id]; return s&&s.due<=today&&s.last!==today&&!out.nw.includes(i); })
     .sort((a,b)=>(S.items[b.id].recentWrong-S.items[a.id].recentWrong)||(S.items[a.id].due<S.items[b.id].due?-1:1)||byOld(a,b));
-  out.rv=due.slice(0,3);
+  out.rv=due.slice(0,5); // dad 2026-12-07: 1.5×
   // talk: one phone talk, not yesterday's
   const tks=PTALKS.filter(t=>{ if(t.base){ const b=byId[t.base]; if(!b||!S.items[b.id]) return false; } const s=S.talks[t.id]; return !s||s.last!==today&&s.last!==y; })
     .sort((a,b)=>{ const sa=S.talks[a.id], sb=S.talks[b.id], r=s=>!s?1:s.recentWrong>0?0:s.due<=today?1:2; return r(sa)-r(sb)||(((sa||{}).last||"")<((sb||{}).last||"")?-1:1); });
@@ -889,25 +894,26 @@ function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv
   const say=x=>({type:"say",id:x.id,fresh:!S.items[x.id],phone:true});
   const N=out.nw.map(say), R=out.rv.map(x=>({...say(x),fresh:false})), T=out.tk.map(t=>({type:"talk",id:t.id,phone:true})), G=out.gm;
   const WC=notRecent(WW,2).map(x=>({type:"pick",kind:"ww",id:x.id,phone:true}));
-  return [N[0],N[1],R[0],WC[0],T[0],N[2],R[1],G[0],R[2],WC[1],G[1]].filter(Boolean).concat(N.slice(3)); }
+  return [N[0],N[1],R[0],WC[0],T[0],N[2],R[1],G[0],R[2],R[3],WC[1],G[1],R[4]].filter(Boolean).concat(N.slice(3)); }
 function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.filter(i=>i.src==="book"&&i.week===w);
   const news=book.filter(i=>!S.items[i.id]).slice(0,NEW_BOOK);
   const met=b=>S.items[b.id]&&S.items[b.id].first<today;
   // reviews: next day / ~3 days / ~7 days, a different shape each time
-  const rv=dueBook(w).filter(i=>!news.includes(i)).sort((a,b)=>(S.items[b.id].recentWrong-S.items[a.id].recentWrong)||(S.items[a.id].due<S.items[b.id].due?-1:1)||byOld(a,b)).slice(0,4)
+  const rv=dueBook(w).filter(i=>!news.includes(i)).sort((a,b)=>(S.items[b.id].recentWrong-S.items[a.id].recentWrong)||(S.items[a.id].due<S.items[b.id].due?-1:1)||byOld(a,b)).slice(0,6) // dad 2026-12-07: 1.5× (4 → 6)
     .map(i=>({type:"say",id:i.id,fresh:false,due:true,fmt:revFmt(i.id)}));
   // 바꿔 말하기: one changed sentence (question / not / he-she) of a sentence met before today
   const kinds=[/^(Is|Are|Do|Does|Can)\b/,/n't |\bnot\b/,/^(He|She)\b/], want=kinds[dayNo()%3];
   const dr=ITEMS.filter(d=>d.src==="drill"&&byId[d.base]&&byId[d.base].src==="book"&&met(byId[d.base])&&!S.items[d.id]&&byId[d.base].week>=Math.max(1,w-1));
   const tf=(dr.find(d=>want.test(d.text))||dr[0]); const TF=tf?[{type:"say",id:tf.id,fresh:true,fmt:"tf"}]:[];
   // older weeks (1 ~ last week): 2 sentences she hasn't said for longest, Korean only
-  const used=new Set(rv.map(c=>c.id)); const OLD=notRecent(ITEMS.filter(i=>i.src==="book"&&i.week<w&&S.items[i.id]&&!used.has(i.id)),2).map(i=>({type:"say",id:i.id,fresh:false,old:true,fmt:"ko"}));
+  const used=new Set(rv.map(c=>c.id)); const OLD=notRecent(ITEMS.filter(i=>i.src==="book"&&i.week<w&&S.items[i.id]&&!used.has(i.id)),3).map(i=>({type:"say",id:i.id,fresh:false,old:true,fmt:"ko"}));
   // 누구일까 (he / she): 1
   const hsP=ITEMS.filter(i=>i.week<=w&&(i.who===HE||i.who===SHE)&&/^(he|she|is he|is she|does he|does she)\b/i.test(i.text)); const hsM=hsP.filter(i=>byId[i.base]&&S.items[i.base]);
   const WHO=notRecent(hsM.length>=3?hsM:hsP,1).map(i=>({type:"pick",kind:"hs",id:i.id}));
   // game: 1, turning each day: can/can't, a/an, am·is·are, 물어보는 말로
-  const gk=["can","an","be","qf"][dayNo()%4]; const GL=gk==="can"?CAN:gk==="an"?AN:gk==="be"?metOnly(BE):metOnly(QF);
-  const GM=GL.length?[{type:"pick",kind:gk,id:notRecent(GL,1)[0].id}]:[];
+  // dad 2026-12-07: can/can't every day (important for camp) + one of a/an, am·is·are, 물어보는 말로 turning each day
+  const gk=["an","be","qf"][dayNo()%3]; const GL=gk==="an"?AN:gk==="be"?metOnly(BE):metOnly(QF);
+  const GM=[{type:"pick",kind:"can",id:notRecent(CAN,1)[0].id}].concat(GL.length?[{type:"pick",kind:gk,id:notRecentGap(GL,1,5)[0].id}]:[]);
   // 대화 2 (dad 2026-11-22): this week's book dialogue once one of its sentences has been met (or comes today), else an older dialogue due again
   const nrm=x=>x.toLowerCase().replace(/[^a-z' ]/g,"").trim(); const knows=t=>t.lines.some(l=>book.some(b=>nrm(l.text).startsWith(nrm(b.text))&&(S.items[b.id]||news.includes(b))));
   const tl=s=>(s&&s.last)||"";
@@ -919,7 +925,7 @@ function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.fi
   // dad 2026-12-07: too many → 1 every two days; one missed yesterday comes back today (instead of the day off)
   const fm=["w9s2","w9s3","w9s7"].some(id=>S.items[id]), fMiss=FEEL.filter(x=>{ const s=S.items[x.id]; return s&&s.last===y&&s.recentWrong===2; }), fYest=FEEL.some(x=>lastOf(x.id)===y);
   const FL=!fm?[]:(fMiss.length?fMiss.slice(0,1):fYest?[]:notRecent(FEEL,1)).map(x=>({type:"pick",kind:"feel",id:x.id}));
-  return [GM[0],N[0],rv[0],FL[0],N[1],WHO[0],rv[1],N[2],TF[0],rv[2],FL[1],N[3],rv[3],OLD[0],OLD[1],TK2[0],TK2[1]].filter(Boolean); }
+  return [GM[0],N[0],rv[0],FL[0],N[1],WHO[0],rv[1],N[2],TF[0],rv[2],GM[1],N[3],rv[3],OLD[0],rv[4],OLD[1],rv[5],OLD[2],TK2[0],TK2[1]].filter(Boolean); }
 // dad 2026-11-22: 대분류(주차) › 중분류(구역) › 소분류(카드 종류) — one name for every card
 const GAMENM={wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",ww:"갔어? 가고 싶어? (went·want)",feel:"어떤 기분일까? (interesting·exciting·amazing)",tt:"가까울까, 멀까?"};
 function catOf(c){ const it=byId[c.id], ph=c.phone||(it&&it.src==="phone")||(c.type==="talk"&&talkById[c.id]&&talkById[c.id].src==="phone");
@@ -1073,17 +1079,22 @@ function bk3Plan(r,today){ bkMig5(r); const U=bkUnits(), ud=r.u3||{}; let nu=U.f
     ok=pool.map((k,o)=>[k,(ln[k]||{}).d||"0000",o]).sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:a[2]-b[2]).slice(0,4).sort((a,b)=>a[2]-b[2]).map(x=>x[0]); }
   return {U,nu,yu,old:ok}; }
 let W=null;
-function wrQueue(P){ if(P.B3) return wrQueue3(P); return [{k:"intro"}, ...shuffle(P.words).map(x=>({k:"listen",x})), ...shuffle(P.words).map(x=>({k:"say",x})), ...P.rev.map(x=>({k:"say",x,rev:true})),
+// dad 2026-12-07: 🔤 = intro (sentences read aloud) → say each word in its sentence → again shuffled with Korean only
+function wrQueue(P){ if(P.B3) return wrQueue3(P); return [{k:"intro"}, ...shuffle(P.words).map(x=>({k:"say",x})), ...shuffle(P.words).map(x=>({k:"say",x,rev:true})), ...P.rev.map(x=>({k:"say",x,rev:true})),
     // dad 2026-11-22: 📖 읽기 = picture book only, all shadowing (app reads slowly → she repeats); reviews pile up: an older page (longest unread) + yesterday's page + today's new page
     ...(P.oldLines.length?[{k:"story",pk:P.oldPk,page:P.oldPage,lines:P.oldLines,old:true,follow:true}]:[]), ...(P.prevLines.length?[{k:"story",pk:P.prevPk,page:P.prevPage,lines:P.prevLines,again:true,follow:true}]:[]), ...(P.lines.length?[{k:"story",pk:P.pk,page:P.page,lines:P.lines,follow:true}]:[])]; }
+const SHADOW=true;
+const SHBRK=new Set(["and","but","in","on","at","by","for","with","where","when","because","into","says","said","can","will","then"]);
+function chunks(t){ const out=[]; let cur=[]; t.split(" ").forEach(w=>{ const k=w.toLowerCase().replace(/[^a-z']/g,""); if(cur.length>=2&&SHBRK.has(k)){ out.push(cur.join(" ")); cur=[]; } cur.push(w); if(/[.!?]["”]?$/.test(w)||(/,["”]?$/.test(w)&&cur.length>=2)){ out.push(cur.join(" ")); cur=[]; } }); if(cur.length) out.push(cur.join(" ")); return out; }
 function wrQueue3(P){ const {U,nu,yu,old}=P.B3, nU=U[nu], pg=k=>BOOK_NW[k]?BOOK_NW[k][0]:BOOK.pages[k].p;
-  const words=[{k:"intro"}, ...shuffle(P.words).map(x=>({k:"listen",x})), ...shuffle(P.words).map(x=>({k:"say",x})), ...P.rev.map(x=>({k:"say",x,rev:true}))];
+  const words=[{k:"intro"}, ...shuffle(P.words).map(x=>({k:"say",x})), ...shuffle(P.words).map(x=>({k:"say",x,rev:true})), ...P.rev.map(x=>({k:"say",x,rev:true}))];
   const ol=old.map(bkLine), opk=ol.length?+ol[0].k.split(":")[0]:0;
-  return words.concat(ol.length?[{k:"story",old:true,follow:true,pk:opk,page:BOOK.pages[opk].p,lines:ol}]:[],
-    yu>=0?[{k:"story",again:true,follow:true,pk:U[yu].pk,page:BOOK.pages[U[yu].pk].p,lines:bkUnitLines(U[yu]),u:yu}]:[],
+  // dad 2026-12-07 (shadowing): only today's ~5 new lines, each one heard → said along → said alone (old / yesterday pieces dropped)
+  return words.concat(SHADOW?[]:ol.length?[{k:"story",old:true,follow:true,pk:opk,page:BOOK.pages[opk].p,lines:ol}]:[],
+    !SHADOW&&yu>=0?[{k:"story",again:true,follow:true,pk:U[yu].pk,page:BOOK.pages[U[yu].pk].p,lines:bkUnitLines(U[yu]),u:yu}]:[],
     // dad 2026-11-30: 🎭 role play removed; the picture talk only where a picture-talk half starts
     [...(nU.first?[{k:"pic",pk:nU.pk,page:BOOK.pages[nU.pk].p,u:nu,talk:(BOOK.pages[nU.pk].talk||[])[nU.h]||""}]:[]),
-     {k:"story",follow:true,nw:true,pk:nU.pk,page:BOOK.pages[nU.pk].p,lines:bkUnitLines(nU),u:nu}]); }
+     {k:"story",follow:true,nw:true,sh:SHADOW,pk:nU.pk,page:BOOK.pages[nU.pk].p,lines:bkUnitLines(nU),u:nu}]); }
 // dad 2026-11-22: the number on top counts 🔤 단어 as ONE card and 📖 읽기 as one card per 소분류 (same study, smaller number)
 const wrUnitIdx=q=>{ const u=[]; let n=-1, last=null; q.forEach(c=>{ const m=wrCatOf(c), key=m[0].includes("단어")?"단어":c.k==="story"?"s"+c.pk+(c.old?"o":c.again?"a":"n"):c.k==="pic"||c.k==="role"?c.k+c.u:m[1]; if(key!==last){ n++; last=key; } u.push(n); }); return u; };
 const wrExtra=()=>{ try{ if(!(wrOn()&&!S.days[todayStr()])) return 0; const u=wrUnitIdx(wrQueue(wrPlan())); return u.length?u[u.length-1]+1:0; }catch(e){ return 0; } }; // dad 2026-11-21: one count for the whole mission
@@ -1134,7 +1145,7 @@ function wrSlow(text,onWord){ stopAll(); const ws=text.split(" "); { const src=s
 function wrLit(li,i){ app.querySelectorAll(".rl .wd").forEach(e=>e.classList.toggle("lit",+e.dataset.l===li&&+e.dataset.i===i)); }
 async function wrAuto(c){ if(view!=="wr"||wrCur()!==c) return;
   const P=W.P;
-  if(c.k==="intro"){ for(let k=0;k<P.words.length;k++){ if(view!=="wr"||wrCur()!==c) return; c.st.lit=k; render(); await wrSay(P.words[k].w); await new Promise(r=>setTimeout(r,350)); } c.st.lit=-1; render(); return; }
+  if(c.k==="intro"){ for(let k=0;k<P.words.length;k++){ if(view!=="wr"||wrCur()!==c) return; c.st.lit=k; render(); await wrSay(P.words[k].s||P.words[k].w); await new Promise(r=>setTimeout(r,350)); } c.st.lit=-1; render(); return; }
   if(c.k==="listen") return wrSay(c.x.w);
   if(isRL(c)) return wrLineStart(c);
   if(c.k==="role") return roleMic(c);
@@ -1197,7 +1208,11 @@ async function wrMic(c){ if(c.st.listening||(c.st.fb&&!c.st.echo)||c.st.okLine) 
   render(); if(speechOK&&!r.aborted) setTimeout(()=>{ if(wrCur()===c&&!c.st.listening&&!document.hidden) wrMic(c); },700); }
 async function wrGrey(c){ const li=c.st.li, ws=c.lines[li].t.split(" "), G=c.st.green[li]; // read only the grey words to her, slowly, each one lit
   for(let i=0;i<ws.length;i++){ if(G[i]) continue; if(view!=="wr"||wrCur()!==c) return; wrLit(li,i); await wrSlow(ws[i].replace(/[^A-Za-z']/g,""),()=>wrLit(li,i)); await new Promise(r=>setTimeout(r,250)); } wrLit(li,-1); }
-async function wrLineStart(c){ if(c.follow){ const li=c.st.li; c.st.hearing=true; render(); await wrSlow(c.lines[li].t,i=>wrLit(li,i)); c.st.hearing=false; if(view!=="wr"||wrCur()!==c||c.st.li!==li) return; render(); } return wrMic(c); } // 따라 읽기: hear the line slowly first
+async function wrLineStart(c){ if(c.sh){ const li=c.st.li, st=c.st, live=()=>view==="wr"&&wrCur()===c&&st.li===li;
+    st.hearing=true; st.sp=0; render(); await wrSlow(c.lines[li].t,()=>{}); if(!live()) return; await new Promise(r=>setTimeout(r,500)); if(!live()) return;
+    st.sp=1; render(); await wrSlow(c.lines[li].t,()=>{}); if(!live()) return; await new Promise(r=>setTimeout(r,700)); if(!live()) return;
+    st.sp=2; st.hearing=false; render(); return wrMic(c); }
+  if(c.follow){ const li=c.st.li; c.st.hearing=true; render(); await wrSlow(c.lines[li].t,i=>wrLit(li,i)); c.st.hearing=false; if(view!=="wr"||wrCur()!==c||c.st.li!==li) return; render(); } return wrMic(c); } // 따라 읽기: hear the line slowly first
 async function wrLineDone(c,helped){ const st=c.st; wrCombo(!helped&&!st.round); st.okLine=true; st.helped=helped; st.heard=""; render();
   const li=st.li; if(c.k==="cold"&&!helped) await playItem(c.it); else if(!c.follow||helped) await wrSlow(c.lines[li].t,i=>wrLit(li,i)); if(view!=="wr"||wrCur()!==c) return;
   await new Promise(r=>setTimeout(r,400)); st.okLine=false; st.helped=false; st.round=0; st.tries=0;
@@ -1229,7 +1244,9 @@ function wrMicHTML(c,label){ return micBlock({st:c.st},label); }
 const ul=(w,snd)=>{ const parts=snd.split("_"); if(parts.length===2){ const re=new RegExp(`(${parts[0]})([a-z])(e)$`); return w.replace(re,"<u>$1</u>$2<u>$3</u>"); } return w.replace(snd,`<u>${snd}</u>`); };
 const goodMsg=st=>st.helped?"잘했어요! 같이 들어 봐요 🔊":"딩동댕! 💖";
 const lnWin=(n,li)=>{ const a=Math.max(0,Math.min(li-1,n-4)); return [a,a+4]; }; // dad 2026-11-23: whole-page text → show 4 lines around the current one (no scrolling)
-function rlHTML(c){ const st=c.st, [wa,wb]=lnWin(c.lines.length,st.fb?c.lines.length-1:st.li); return `<div class="rl ${c.lines.length>2?"many":""}">${c.lines.map((l,li)=>{ if(li<wa||li>=wb) return ""; const cur=!st.fb&&li===st.li, past=st.fb||li<st.li, G=st.green[li];
+function shHTML(c){ const st=c.st, [wa,wb]=lnWin(c.lines.length,st.fb?c.lines.length-1:st.li); return `<div class="rl sh ${c.lines.length>2?"many":""}">${c.lines.map((l,li)=>{ if(li<wa||li>=wb) return ""; const cur=!st.fb&&li===st.li, past=st.fb||li<st.li;
+  return `${cur&&l.ko?`<div class="slko">${h(l.ko)}</div>`:""}<div class="sl ${cur?"on":past?"ok":""}" ${!past&&!cur?'style="opacity:.25"':""}><b>${chunks(l.t).map(x=>h(x)).join('<span class="cs"> / </span>')}</b>${past?"<i>✔</i>":""}</div>`; }).join("")}</div>`; }
+function rlHTML(c){ if(c.sh) return shHTML(c); const st=c.st, [wa,wb]=lnWin(c.lines.length,st.fb?c.lines.length-1:st.li); return `<div class="rl ${c.lines.length>2?"many":""}">${c.lines.map((l,li)=>{ if(li<wa||li>=wb) return ""; const cur=!st.fb&&li===st.li, past=st.fb||li<st.li, G=st.green[li];
   return `${cur&&c.k==="story"&&l.ko?`<div class="slko">${h(l.ko)}</div>`:""}<div class="sl ${cur?"on":past?"ok":""}" ${!past&&!cur?'style="opacity:.25"':""}><b>${l.t.split(" ").map((w,i)=>`<span class="wd${l.hide&&!past&&!st.okLine&&!(st.rev&&st.rev[li])?" hid":""}" data-l="${li}" data-i="${i}">${h(w)}</span>`).join(" ")}</b>${past?"<i>✔</i>":""}</div>`; }).join("")}</div>`; }
 function wrBody(c){ const st=c.st, P=W.P, part=["intro","listen","say"].includes(c.k)?`<span class="tag">🔤 단어</span>`:`<span class="tag talk">📖 읽기</span>`;
   const nav=(extra)=>`<div class="btns">${extra||""}<button class="big skip" data-w="skip">다음 →</button></div>`;
@@ -1258,7 +1275,7 @@ function wrBody(c){ const st=c.st, P=W.P, part=["intro","listen","say"].includes
     const inner=`<div class="ko big rlmsg">${h(msg)}</div><div class="rl role many">${rows}</div>${st.fb?"":wrMicHTML(c,"")}<div class="btns"><button class="big ${st.fb?"next":"skip"}" data-w="${st.fb?"skip":"rnext"}">${st.fb?"끝! ✨":"다음 →"}</button></div>`;
     return `<div class="tags">${part}<span class="tag rev">🎭 역할 놀이 · 그림책 ${c.page}쪽</span></div><div class="storybox"><img src="${pg.img}" alt=""><div class="story">${inner}</div></div>`; }
   if(isRL(c)){ const li=Math.min(st.li,c.lines.length-1), story=c.k==="story", pg=story&&BOOK&&BOOK.pages&&BOOK.pages[c.pk];
-    const msg=st.fb?"다 읽었어요! 🎉":st.okLine?(st.helped?"괜찮아요, 같이 들어 봐요 🔊":goodMsg(st)):st.round>0?"한 번 더 듣고 따라 읽어 봐요!":c.follow?(st.hearing?"👂 잘 들어 봐요":c.lines[li].hide&&!(st.rev&&st.rev[li])?"🙈 글자 없이 따라 말해 봐요!":"🗣️ 이제 따라 읽어 봐요!"):c.alone?"🤫 이번엔 혼자 읽어 봐요!":"🤫 듣기 전에 먼저 혼자 읽어 봐요!";
+    const msg=st.fb?"다 읽었어요! 🎉":c.sh&&!st.okLine&&!st.round?["① 👂 잘 들어 봐요","② 🗣️ 소리랑 같이 말해요!","③ 🤫 이제 혼자 말해 봐요!"][st.sp||0]:st.okLine?(st.helped?"괜찮아요, 같이 들어 봐요 🔊":goodMsg(st)):st.round>0?"한 번 더 듣고 따라 읽어 봐요!":c.follow?(st.hearing?"👂 잘 들어 봐요":c.lines[li].hide&&!(st.rev&&st.rev[li])?"🙈 글자 없이 따라 말해 봐요!":"🗣️ 이제 따라 읽어 봐요!"):c.alone?"🤫 이번엔 혼자 읽어 봐요!":"🤫 듣기 전에 먼저 혼자 읽어 봐요!";
     const inner=`<div class="ko big rlmsg">${msg}</div>${rlHTML(c)}${story?"":`<div class="ko rlko">${h(c.lines[li].ko||"")}</div>`}${st.fb||st.okLine||st.hearing?"":wrMicHTML(c,"")}
       <div class="btns">${st.fb?"":`<button class="big soft" data-w="grey">🐢 다시 듣기</button>`}<button class="big ${st.fb?"next":"skip"}" data-w="${st.fb?"skip":"line"}">${st.fb?"끝! ✨":"다음 →"}</button></div>`;
     return `<div class="tags">${part}<span class="tag rev">${story?`📚 그림책 ${c.page}쪽${c.old?(W.P.B3?" · 🔁 예전 문장 다시":" · 🔁 예전 쪽 다시"):c.again?(W.P.B3?" · 🔁 어제 문장 다시":" · 🔁 어제 쪽 다시"):(W.P.B3?" · ✨ 오늘의 새 문장":" · ✨ 오늘의 새 쪽")} · 따라 읽기`:"🤫 아는 문장 먼저 읽기"}</span></div>${pg?`<div class="storybox"><img src="${pg.img}" alt=""><div class="story">${inner}</div></div>`:inner}`; }
@@ -1273,7 +1290,7 @@ function renderWR(){ const c=wrCur(), pct=Math.round((W.off+W.i)/(W.off+W.q.leng
   document.getElementById("prev").onclick=()=>{ if(isRL(c)&&c.st.li>0&&c.lines.length>1) return lineGo(-1); if(!W.i) return; stopAll(); W.flash=false; W.i--; wrEnter(); render(); };
   document.getElementById("fwd").onclick=()=>{ if(isRL(c)&&!c.st.fb&&c.st.li<c.lines.length-1) return lineGo(1); wrAdvance(); }; // dad 2026-11-21: ← → in 단어·읽기 too
   app.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>wrPick(c,+b.dataset.pick));
-  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>wrSay(W.P.words[+b.dataset.say].w));
+  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{ const x=W.P.words[+b.dataset.say]; wrSay(x.s||x.w); });
   app.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>wrSay(W.P.snd.words[+b.dataset.sw].w));
   app.querySelectorAll('[data-act="mic"]').forEach(b=>b.onclick=()=>c.k==="role"?roleMic(c):wrMic(c));
   app.querySelectorAll(".rl .wd.x").forEach(b=>b.onclick=()=>{ if(curRec) curRec.stop(); wrSlow(b.textContent.replace(/[^A-Za-z']/g,""),()=>{}); });
@@ -1606,7 +1623,7 @@ function pickBody(c){
     // dad 2026-11-24: make in / on / under unmistakable — on: whole animal above (closed lid on the box), in: only the top of the head peeks out, under: whole animal on the floor below the table
     const an=`<span class="g-an" style="bottom:${tb?(g.place==="on"?150:0):(g.place==="on"?124:70)}px">${g.animal}</span>`;
     const scene=tb?`<div class="g-top"></div><div class="g-leg" style="left:44px"></div><div class="g-leg" style="right:44px"></div>`:`<div class="g-box ${g.place==="on"?"shut":""}"></div>${g.place==="on"?`<div class="g-lid"></div>`:""}`;
-    return `<div class="tags"><span class="tag phone">📞 📦 어디 있을까?</span></div><div class="gamebox">${scene}${an}</div><div class="ko big">${done?h(g.ko):h(g.ko.split(" ")[0])+" 어디에 있을까요?"}</div>
+    return `<div class="tags"><span class="tag phone">📞 📦 어디 있을까?</span></div><div class="gamebox">${scene}${an}</div><div class="ko big">${done?h(g.ko):h(g.who||g.ko.split(" ")[0])+" 어디에 있을까요?"}</div>
       ${done?"":`${(c.st.tried||[]).length?`<div class="hint">앗, 다시 골라 봐요! 🤔</div>`:""}<div class="opts">${c.opts.map((o,k)=>{ const no=(c.st.tried||[]).includes(k); return `<button class="opt ${no?"no":""}" data-pick="${k}" ${no?"disabled":""}>${o}</button>`; }).join("")}</div>`}
       ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗! 이렇게 말해요"}${echoBlock(c)}</div>`:""}`; }
   if(c.kind==="grab"){ // dad 2026-11-18: take = 집어서 가져가요. Hear a real-life line, move the right thing into the bag, then say "I took ___."
