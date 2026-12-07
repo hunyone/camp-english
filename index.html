@@ -529,7 +529,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/07-1"; // shown on home (under the chips) and in the parent screen
+const APPV="12/07-2"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
@@ -1078,7 +1078,11 @@ function wrStart(daily){ const today=todayStr(), ws=S.wsess, again=daily&&ws&&ws
 const wrCur=()=>W?W.q[W.i]:null;
 const isRL=c=>c.k==="cold"||c.k==="story"; // read-a-line cards: she reads first, then each word turns green or stays grey
 const wtok=w=>w.toLowerCase().replace(/[^a-z']/g,"");
+// dad 2026-12-07: one word alone sounded wrong ("sun" → 순, "tea") and the mic missed it → she says the word inside its short sentence instead
+const wsOK=(x,alts)=>{ if(!x.s) return false; const T=toks(x.s), A=alts.map(a=>toks(a)); return wrHit(wtok(x.w),alts)&&A.some(a=>T.filter(t=>a.includes(t)).length>=Math.ceil(T.length/2)); };
+const ulW=(s,w)=>h(s).replace(new RegExp("\\b("+w.replace(/[^a-z' ]/gi,"")+"[a-z]*)\\b","i"),"<u>$1</u>");
 function wrEnter(){ const c=wrCur(); if(!c) return; c.st={tries:0,heard:"",fb:null,listening:false,phase:0,line:0,miss:[],empty:0,li:0,round:0};
+  if(c.k==="say"&&c.x.s){ c.st.phase=1; c.st.p1=true; }
   if(c.k==="listen"){ c.opts=shuffle(W.P.words); }
   if(isRL(c)){ if(c.k==="cold") c.lines=[{t:c.it.text,ko:c.it.ko||""}]; c.st.green=c.lines.map(l=>l.t.split(" ").map(()=>false)); }
   if(W.P.B3&&W.daily&&(c.k==="story"||c.k==="pic"||c.k==="role")){ const r=wrRec(), t=todayStr(); if(c.u!==undefined&&!c.again) (r.u3||(r.u3={}))[c.u]=t; if(c.old) r.op3={d:t,keys:c.lines.map(l=>l.k)}; save(); }
@@ -1116,11 +1120,12 @@ async function wrAuto(c){ if(view!=="wr"||wrCur()!==c) return;
   if(c.k==="listen") return wrSay(c.x.w);
   if(isRL(c)) return wrLineStart(c);
   if(c.k==="role") return roleMic(c);
+  if(c.k==="say"&&c.st.phase&&!c.rev){ await wrSay(c.x.s); if(view!=="wr"||wrCur()!==c) return; return wrMic(c); }
   if(c.k==="say"||c.k==="read"||c.k==="sight") return wrMic(c); // reading cards: no sound first, she reads it herself
   if(c.k==="sound"){ for(const x of P.snd.words){ if(view!=="wr"||wrCur()!==c) return; await wrSay(x.w); await new Promise(r=>setTimeout(r,300)); } }
 }
 function wrTarget(c){ if(c.k==="role") return roleText(c,Math.min(c.st.li,c.lines.length-1)); if(c.k==="say") return c.st.phase?c.x.s:c.x.w; if(c.k==="read"||c.k==="sight") return c.x.w; if(isRL(c)) return c.lines[c.st.li].t;
-  if(c.k==="listen") return c.x.w; return ""; }
+  if(c.k==="listen") return c.st.echo&&c.x.s?c.x.s:c.x.w; return ""; }
 // word-by-word check of a read line against all 5 recognizer guesses
 function gradeLine(line,alts){ const H=new Set(); (alts||[]).forEach(a=>toks(numAlt(a)).forEach(x=>H.add(x)));
   const near=(t)=>{ if(H.has(t)) return true; const v=SWOK[t]||WR_OK[t]; if(v&&v.some(x=>H.has(x))) return true; if(t.length>=4) for(const x of H) if(x[0]===t[0]&&lev(x,t)<=(t.length>=6?2:1)) return true; return false; };
@@ -1165,7 +1170,7 @@ async function wrMic(c){ if(c.st.listening||(c.st.fb&&!c.st.echo)||c.st.okLine) 
     if(pass){ chime(); return wrLineDone(c,false); }
     c.st.round++; if(c.lines[c.st.li].hide) c.st.rev[c.st.li]=true; if(c.st.round>=3) return wrLineDone(c,true); // dad 2026-11-30: 2 misses → hear it slowly once more, then a 3rd try with time to speak; after that praise + move on
     render(); { const li=c.st.li; await wrSlow(c.lines[li].t,i=>wrLit(li,i)); } if(wrCur()===c&&!c.st.listening) wrMic(c); return; }
-  const one=!/\s/.test(tg.trim()), ok=!!(alts.length&&(one?(wrHit(wtok(tg),alts)||(SWOK[wtok(tg)]||[]).some(v=>alts.some(a=>toks(a).includes(v)))):matches(tg,alts,true)));
+  const one=!/\s/.test(tg.trim()), ok=!!(alts.length&&(((c.k==="say"||c.k==="listen")&&tg===c.x.s&&wsOK(c.x,alts))||one?(wrHit(wtok(tg),alts)||(SWOK[wtok(tg)]||[]).some(v=>alts.some(a=>toks(a).includes(v)))):matches(tg,alts,true)));
   if(W.daily&&alts.length) logHeard(tg,alts,ok);
   if(ok){ chime(); return wrGood(c); }
   if(alts.length){ c.st.tries++; c.st.empty=0;
@@ -1180,7 +1185,7 @@ async function wrLineDone(c,helped){ const st=c.st; wrCombo(!helped&&!st.round);
   await new Promise(r=>setTimeout(r,400)); st.okLine=false; st.helped=false; st.round=0; st.tries=0;
   if(st.li<c.lines.length-1){ st.li++; render(); return wrLineStart(c); }
   st.fb="good"; render(); if(c.k==="cold"||c.follow) wrNext(c,900); }
-async function wrGood(c){ const st=c.st; if(!st.echo&&!(c.k==="say"&&st.phase)) wrCombo(!st.helped&&!st.tries&&!st.showAns); st.tries=0; st.heard=""; st.empty=0;
+async function wrGood(c){ const st=c.st; if(!st.echo&&!(c.k==="say"&&st.phase&&!st.p1)) wrCombo(!st.helped&&!st.tries&&!st.showAns); st.tries=0; st.heard=""; st.empty=0;
   if(st.echo){ st.echoOk=true; render(); await wrSay(wrTarget(c)); return wrNext(c,600); }
   if(c.k==="say"&&!st.phase&&c.rev){ st.fb="good"; render(); await wrSay(c.x.w); if(wrCur()!==c) return; st.phase=1; st.fb=null; st.helped=false; render(); return wrMic(c); } // review: say the sentence alone first
   if(c.k==="say"&&!st.phase){ st.fb="good"; render(); await wrSay(c.x.w); await new Promise(r=>setTimeout(r,400)); if(wrCur()!==c) return; st.phase=1; st.fb=null; st.helped=false; render(); await wrSay(c.x.s); return wrMic(c); }
@@ -1201,7 +1206,7 @@ function wrFinish(){ W.end=Date.now();
   finalizeDay(sp.n+W.q.length,sp.wrong,sp.week,sp.secs+ws); }
 async function wrPick(c,k){ if(c.st.fb) return; const o=c.opts[k], right=c.x.w, val=o.w;
   if(val!==right){ if(!c.st.miss.includes(k)) c.st.miss.push(k); buzz(); render(); setTimeout(()=>wrSay(right),500); return; }
-  wrCombo(!c.st.miss.length); c.st.fb="good"; c.st.echo=true; chime(); render(); await wrSay(c.x.w); if(wrCur()===c) wrMic(c); } // standing rule: every pick ends with it said aloud once
+  wrCombo(!c.st.miss.length); c.st.fb="good"; c.st.echo=true; chime(); render(); await wrSay(c.x.w); if(c.x.s&&wrCur()===c){ await new Promise(r=>setTimeout(r,300)); if(wrCur()===c) await wrSay(c.x.s); } if(wrCur()===c) wrMic(c); } // standing rule: every pick ends with it said aloud once
 function wrMicHTML(c,label){ return micBlock({st:c.st},label); }
 const ul=(w,snd)=>{ const parts=snd.split("_"); if(parts.length===2){ const re=new RegExp(`(${parts[0]})([a-z])(e)$`); return w.replace(re,"<u>$1</u>$2<u>$3</u>"); } return w.replace(snd,`<u>${snd}</u>`); };
 const goodMsg=st=>st.helped?"잘했어요! 같이 들어 봐요 🔊":"딩동댕! 💖";
@@ -1213,12 +1218,12 @@ function wrBody(c){ const st=c.st, P=W.P, part=["intro","listen","say"].includes
   if(c.k==="intro") return `<div class="tags">${W.daily?`<span class="tag bonus">말하기 끝! 이제 단어랑 읽기 🎉</span>`:""}${part}<span class="tag rev">오늘의 새 단어 ${P.words.length}개</span></div><div class="ko big">그림을 보고 잘 들어 봐요!</div>
     <div class="wgrid">${P.words.map((x,k)=>`<button class="wtile ${st.lit===k?"lit":""}" data-say="${k}"><span class="we">${x.e}</span><b>${h(x.w)}</b><small>${h(x.ko)}</small></button>`).join("")}</div>
     <div class="ko">그림을 누르면 다시 들려요</div>${nav()}`;
-  if(c.k==="listen"){ if(st.fb) return `<div class="tags">${part}<span class="tag rev">👂 듣고 그림 고르기</span></div><div class="pic"><span>${c.x.e}</span></div><div class="feedback good">맞아요! 💖<div class="en">${h(c.x.w)}</div><small>${h(c.x.ko)}</small>${st.echoOk?"따라 말하기 성공! 💖":wrMicHTML(c,"따라 말해 봐요!")}</div>${nav(`<button class="big soft" data-w="hear">🔊 다시 듣기</button>`)}`;
+  if(c.k==="listen"){ if(st.fb) return `<div class="tags">${part}<span class="tag rev">👂 듣고 그림 고르기</span></div><div class="pic"><span>${c.x.e}</span></div><div class="feedback good">맞아요! 💖 ${h(c.x.w)} = ${h(c.x.ko)}${c.x.s?`<div class="en">${ulW(c.x.s,c.x.w)}</div>`:`<div class="en">${h(c.x.w)}</div>`}${st.echoOk?"따라 말하기 성공! 💖":wrMicHTML(c,c.x.s?"문장으로 따라 말해 봐요!":"따라 말해 봐요!")}</div>${nav(`<button class="big soft" data-w="hear">🔊 다시 듣기</button>`)}`;
     return `<div class="tags">${part}<span class="tag rev">👂 듣고 그림 고르기</span></div><div class="ko big">무슨 단어일까요? 그림을 눌러요</div>
     <div class="wgrid">${c.opts.map((o,k)=>`<button class="wtile ${st.miss.includes(k)?"no":""}" data-pick="${k}"><span class="we">${o.e}</span></button>`).join("")}</div>${nav(`<button class="big soft" data-w="hear">🔊 다시 듣기</button>`)}`; }
   if(c.k==="say"){ const ph=st.phase;
     return `<div class="tags">${part}<span class="tag rev">${c.rev?"🔁 복습 · ":""}🗣️ 그림 보고 말하기</span></div><div class="pic"><span>${c.x.e}</span></div>
-    ${ph&&st.fb?`<div class="feedback good">${goodMsg(st)}<div class="en">${h(c.x.s)}</div></div><div class="ko">${h(c.x.sko)}</div>`:ph?`<div class="ko big">${h(c.x.sko)}</div>${c.rev&&!st.showAns&&!st.helped?`<div class="ko">이번엔 문장을 혼자 말해 봐요!</div>`:`<div class="en">${h(c.x.s)}</div><div class="ko">문장으로 따라 말해 봐요!</div>`}`:st.fb?`<div class="feedback good">${goodMsg(st)}<div class="en">${h(c.x.w)}</div></div>`:`<div class="ko big">이건 영어로 뭘까요?</div>${st.showAns?`<div class="en">${h(c.x.w)}</div>`:""}`}
+    ${ph&&st.fb?`<div class="feedback good">${goodMsg(st)}<div class="en">${h(c.x.s)}</div></div><div class="ko">${h(c.x.sko)}</div>`:ph?`<div class="ko big">${h(c.x.sko)}</div>${c.rev&&!st.showAns&&!st.helped?`<div class="ko">이번엔 문장을 혼자 말해 봐요!</div>`:`<div class="en">${ulW(c.x.s,c.x.w)}</div><div class="ko">문장으로 따라 말해 봐요!</div>`}`:st.fb?`<div class="feedback good">${goodMsg(st)}<div class="en">${h(c.x.w)}</div></div>`:`<div class="ko big">이건 영어로 뭘까요?</div>${st.showAns?`<div class="en">${h(c.x.w)}</div>`:""}`}
     ${st.fb?"":wrMicHTML(c,"영어로 말해요")}${nav(`<button class="big soft" data-w="ans">🔊 정답 듣기</button>`)}`; }
   if(c.k==="sight"){ const ln=c.x.line;
     return `<div class="tags">${part}<span class="tag rev">👀 보자마자 읽기 · 자주 나오는 단어</span></div><div class="ko big">${st.fb?goodMsg(st):"이 단어 읽어 봐요!"}</div><div class="en wbig sightw">${h(c.x.w)}</div>
@@ -2254,7 +2259,7 @@ function seeded(key,fn){ const R=Math.random; Math.random=_rng(_seed(key)); try{
 { const bq=buildQueue, wp=wrPlan, wq=wrQueue, ec=enterCard, we=wrEnter;
   buildQueue=w=>seeded("q"+todayStr()+(w||""),()=>bq(w)); wrPlan=()=>seeded("p"+todayStr(),()=>wp()); wrQueue=P=>seeded("w"+todayStr(),()=>wq(P));
   enterCard=()=>seeded("c"+todayStr()+":"+L.i+":"+((cur()||{}).id||""),()=>ec()); wrEnter=()=>seeded("e"+todayStr()+":"+(W?W.i:0),()=>we()); }
-window.__dbg=()=>({L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
+window.__dbg=()=>({wsOK,W,wrStart,wrEnter,L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
 fixOffset();
 // dad 2026-11-30: the 자주 틀리는 문장 were mostly the recognizer's fault, not hers → all but the 'worried' ones count as right, and they get easier grading from now on
 function markRight(id){ const s=S.items[id]; if(!s) return; s.wrong=0; s.recentWrong=0; s.box=Math.max(s.box,2); S.easy=S.easy||{}; S.easy[id]=1; }
