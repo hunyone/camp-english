@@ -140,6 +140,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .timer{width:100%;max-width:520px;height:16px;background:var(--line);border-radius:999px;overflow:hidden}
 .timer i{display:block;height:100%;width:0;background:var(--sun);border-radius:999px}
 .timer.late i{background:var(--maple)}
+.lbar .clock{display:none}/* dad 2026-12-07: 서현 doesn't want to see the time while studying */
 .clock{font-family:var(--f-en);font-weight:600;font-size:18px;color:var(--muted);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:2px 12px;white-space:nowrap}
 .timeout{font-family:var(--f-en);font-weight:700;font-size:44px;color:var(--maple)}
 .wtable{width:100%;border-collapse:collapse;font-size:16px}
@@ -543,7 +544,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/07-5"; // shown on home (under the chips) and in the parent screen
+const APPV="12/07-6"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -1884,7 +1885,7 @@ function renderFinish(){
   if(L&&L.askOther&&!othDone) app.insertAdjacentHTML("beforeend",`<div class="askother"><div class="box"><div style="font-size:64px">${oth==="ld"?"🪜":"🧩"}</div><div class="ko big" style="margin:0">서현아, ${oth==="ld"?"사다리 퀴즈":"가로세로 낱말퀴즈"}도 할래?</div><div style="display:flex;gap:12px;justify-content:center"><button class="big next" id="oyes" style="width:auto">할래! 🙌</button><button class="big soft" id="ono" style="width:auto">다음에</button></div></div></div>`);
   const oy=document.getElementById("oyes"); if(oy){ oy.onclick=()=>{ L.askOther=false; L.askedOther=true; oth==="ld"?ldStart():cwStart(); }; document.getElementById("ono").onclick=()=>{ L.askOther=false; L.askedOther=true; render(); }; }
   confetti(); cwBind();
-  document.getElementById("home").onclick=()=>{view="home";render();};
+  document.getElementById("home").onclick=()=>{ if(L&&L.stkOpts&&!L.askedOther&&!othDone&&(oth==="ld"?!!ldRec():!!cwRec())){ L.askOther=true; return render(); } view="home"; render(); };
   app.querySelectorAll("[data-stk]").forEach(b=>b.onclick=()=>{ const x=b.dataset.stk; const k=S.stickers.lastIndexOf(d.sticker); if(k>=0) S.stickers[k]=x; d.sticker=x; L.stkPicked=true; save(); app.querySelectorAll("[data-stk]").forEach(y=>y.classList.toggle("on",y===b)); chime(true);
     if(!L.askedOther){ const oth=bonusKind()==="ld"?"cw":"ld", ok=oth==="ld"?!!ldRec():!!cwRec(); if(ok) setTimeout(()=>{ if(view==="finish"&&L&&!L.askedOther){ L.askOther=true; render(); } },1200); } });
 }
@@ -2060,7 +2061,7 @@ const cwBonusBtn=()=>{ // dad 2026-12-01: "서현아 오늘 사다리퀴즈 할�
 const cwBind=()=>{ const e=document.getElementById("cwgo"); if(e) e.onclick=bonusStart; [["cwgo-ld","ld"],["cwgo-cw","cw"]].forEach(([id,k])=>{ const b=document.getElementById(id); if(b) b.onclick=()=>bonusGo(k); }); };
 // ---------- 🪜 bonus 사다리 퀴즈 (서현 + dad 2026-12-01, design A) ----------
 // every other day instead of the 낱말퀴즈: tap an animal → it rides the ladder down to a box → the box holds a Korean sentence from today / yesterday → say it in English
-const LDA=["🐶","🐰","🐱","🐻"], LDLV=7;
+const LDA=["🐶","🐰","🐱","🐻"], LDT=["🦴","🥕","🐟","🍯"], LDLV=7; // dad 2026-12-07: each animal gets its own treat (cat got a bone)
 function bonusKind(d){ d=d||todayStr(); const want=Math.round(Date.parse(d+"T00:00:00Z")/864e5)%2===1?"ld":"cw", other=want==="ld"?"cw":"ld"; // 2026-12-02 = ladder
   if(S.bpick&&S.bpick[d]) return S.bpick[d]; // dad 2026-12-01: 서현 picks the game herself
   const has=k=>{ const m=S[k]; return !!(m&&m[d]&&m[d].b); }; return has(want)?want:has(other)?other:want; }
@@ -2097,7 +2098,7 @@ function renderLD(){ const r=ldRec(); if(!r){ view="home"; return render(); } co
   const legs=[0,1,2,3].map(i=>`<line x1="${12.5+25*i}" y1="0" x2="${12.5+25*i}" y2="100"/>`).join("")+b.R.map(([lv,a])=>{ const y=(lv+1)*100/(LDLV+1); return `<line x1="${12.5+25*a}" y1="${y}" x2="${12.5+25*(a+1)}" y2="${y}"/>`; }).join("");
   const trails=Object.keys(r.used).map(i=>`<polyline class="t${i}" points="${ldPath(b.R,+i).pts.map(p=>p.join(",")).join(" ")}"/>`).join("");
   const tops=LDA.map((a,i)=>`<button data-top="${i}" class="${r.used[i]!==undefined?"used":""}" ${LD.phase!=="pick"||r.used[i]!==undefined?"disabled":""}>${a}</button>`).join("");
-  const boxes=[0,1,2,3].map(j=>{ const st=r.res[j]; return `<div class="ldbx ${st?"open":""} ${LD.box===j&&LD.phase==="ask"?"cur":""}">${st?(st==="ok"?"🦴":"⭐"):"🎁"}<s>${j+1}</s></div>`; }).join("");
+  const boxes=[0,1,2,3].map(j=>{ const st=r.res[j]; return `<div class="ldbx ${st?"open":""} ${LD.box===j&&LD.phase==="ask"?"cur":""}">${st?(st==="ok"?(ends[j]!==undefined?LDT[ends[j]]:"🦴"):"⭐"):"🎁"}<s>${j+1}</s></div>`; }).join("");
   let panel="";
   if(LD.phase==="ask"&&q){ panel=`<div class="cwclue"><div class="ds">${LDA[ends[LD.box]]} ${LD.box+1}번 상자</div><div class="ldko">${h(q.ko)}</div><div class="sk">영어로 말해 봐요!</div>
       ${LD.ans?`<div class="hintans">${h(q.t)}</div>`:LD.hint?`<div class="hintans frame">${h(frameOf(q.t))}</div>`:""}</div>
@@ -2134,7 +2135,7 @@ async function ldListen(){ const me=LD, r=ldRec(); if(!me||me.phase!=="ask"||me.
   me.listening=true; render(); const res=await listenOnce(); if(LD!==me||view!=="ld") return; me.listening=false;
   if(res.aborted){ render(); return; } // stopped by 정답 듣기 → that button listens again
   const alts=res.alts||[]; const ok=!!(alts.length&&(matches(q.t,alts,true)||easyMatch(q.t,alts))); logHeard(q.t,alts,ok); me.heard=alts[0]||"(잘 안 들렸어요)";
-  if(ok){ ynTip(); chime(); me.ans=true; me.msg="딩동댕! 🦴"; r.res[me.box]=me.tries||me.helped?"try":"ok"; save(); render(); await ldSay(q); return ldNext(me); }
+  if(ok){ ynTip(); chime(); me.ans=true; me.msg="딩동댕! "+(LDT[Object.keys(r.used).find(i=>r.used[i]===me.box)]||"🦴"); r.res[me.box]=me.tries||me.helped?"try":"ok"; save(); render(); await ldSay(q); return ldNext(me); }
   me.tries++;
   if(me.tries===1){ buzz(); me.hint=true; render(); return ldListen(); } // 1st miss: the 💡 frame shows, she tries again
   // 2nd miss: hear the answer, say it once after it, and move on (never blocks)
@@ -2284,7 +2285,7 @@ function seeded(key,fn){ const R=Math.random; Math.random=_rng(_seed(key)); try{
 { const bq=buildQueue, wp=wrPlan, wq=wrQueue, ec=enterCard, we=wrEnter;
   buildQueue=w=>seeded("q"+todayStr()+(w||""),()=>bq(w)); wrPlan=()=>seeded("p"+todayStr(),()=>wp()); wrQueue=P=>seeded("w"+todayStr(),()=>wq(P));
   enterCard=()=>seeded("c"+todayStr()+":"+L.i+":"+((cur()||{}).id||""),()=>ec()); wrEnter=()=>seeded("e"+todayStr()+":"+(W?W.i:0),()=>we()); }
-window.__dbg=()=>({stkGive,go:v=>{view=v;render();},ldRec,cwRec,bonusKind,buildQueue,FEEL,wsOK,W,wrStart,wrEnter,L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
+window.__dbg=()=>({ldStart,ldPath,stkGive,go:v=>{view=v;render();},ldRec,cwRec,bonusKind,buildQueue,FEEL,wsOK,W,wrStart,wrEnter,L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
 fixOffset();
 // dad 2026-11-30: the 자주 틀리는 문장 were mostly the recognizer's fault, not hers → all but the 'worried' ones count as right, and they get easier grading from now on
 function markRight(id){ const s=S.items[id]; if(!s) return; s.wrong=0; s.recentWrong=0; s.box=Math.max(s.box,2); S.easy=S.easy||{}; S.easy[id]=1; }
