@@ -170,6 +170,11 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .pickstk button.on{border-color:#A77BF3;background:#F3ECFF;transform:scale(1.08)}
 .big.skip{background:var(--lake);color:#fff}
 .hintans.frame{letter-spacing:1px;color:#6B4FA0}
+.cmp{display:flex;flex-direction:column;gap:10px;width:100%;max-width:640px}
+.cmprow{display:flex;align-items:center;gap:14px;border:3px solid transparent;border-radius:20px;padding:6px 18px;background:#fff;opacity:.75;transition:all .2s}
+.cmprow .cen{font-family:var(--f-en);font-size:clamp(26px,4.4vw,36px);color:var(--muted)}
+.cmprow.cant{opacity:1;background:#FFE3EC}.cmprow.cant .cen{font-size:clamp(34px,6vw,50px);color:var(--ink)}.cmprow.cant b{color:#D6336C;font-size:1.15em}
+.cmprow.on{border-color:var(--pine);opacity:1;transform:scale(1.03);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .coach{background:#FFF4D6;border:2px solid #F5C451;color:#6A4A00;border-radius:18px;padding:10px 16px;font-size:20px;margin-top:6px;text-align:center}
 .testbanner{background:#FFE1E1;color:#B3261E;border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:16px;text-align:center}
 .wd small{display:block;font-size:11px;color:var(--muted)}
@@ -449,6 +454,14 @@ const TK=Object.fromEntries(TAKE.map(t=>[t.id,t]));
 // dad 2026-11-19 (from 11/20, a little each day): can / can't listening and a / an choice. Both end with the whole sentence heard + said once.
 const CAN=[["cn0","🏊","swim","수영"],["cn1","🚲","ride a bike","자전거 타기"],["cn2","⛸️","skate","스케이트"],["cn3","🎤","sing","노래"],["cn4","💃","dance","춤"],["cn5","🍳","cook","요리"],["cn6","🎨","draw","그림 그리기"],["cn7","⛷️","ski","스키"],["cn8","🤸","jump rope","줄넘기"],["cn9","🎹","play the piano","피아노 치기"]]
   .map(([id,emoji,verb,ko])=>({id,emoji,verb,ko})); const CZ=Object.fromEntries(CAN.map(x=>[x.id,x]));
+// dad 2026-12-07: after a right can/can't answer, a "can't 는 어떻게 들릴까요?" card: can → CAN'T twice, then she says the can't sentence. Only the first 2 a day.
+const CMPMAX=2; function cmpLeft(){ const t=todayStr(); return !S.cmpDay||S.cmpDay.d!==t||S.cmpDay.n<CMPMAX; }
+function cmpUse(){ const t=todayStr(); if(!S.cmpDay||S.cmpDay.d!==t) S.cmpDay={d:t,n:0}; S.cmpDay.n++; save(); }
+async function cmpPlay(c){ const x=CZ[c.id], yes=`I can ${x.verb}.`, no=`I can't ${x.verb}.`, tok=(c.st.cmpTok=(c.st.cmpTok||0)+1);
+  const live=()=>cur()===c&&view==="lesson"&&c.st.cmpTok===tok;
+  for(let r=0;r<2;r++) for(const k of [0,1]){ if(!live()) return; c.st.hl=k; render();
+    await (k?playSrc("cmpn",TTSX["^"+no],no):playSrc("cmpy",null,yes)); if(!live()) return; await new Promise(z=>setTimeout(z,450)); }
+  if(live()){ c.st.hl=-1; render(); } }
 const AN=[["an0","🍎","apple","사과",1],["an1","🥚","egg","달걀",1],["an2","🍊","orange","오렌지",1],["an3","☂️","umbrella","우산",1],["an4","🐘","elephant","코끼리",1],["an5","🦉","owl","부엉이",1],["an6","🍦","ice cream","아이스크림",1],
   ["an7","🐶","dog","강아지",0],["an8","🍌","banana","바나나",0],["an9","✏️","pencil","연필",0],["an10","⚽","ball","공",0],["an11","🐱","cat","고양이",0],["an12","🍪","cookie","쿠키",0]]
   .map(([id,emoji,word,ko,an])=>({id,emoji,word,ko,an:!!an})); const AZ=Object.fromEntries(AN.map(x=>[x.id,x]));
@@ -516,7 +529,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/02-1"; // shown on home (under the chips) and in the parent screen
+const APPV="12/07-1"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const LIMIT=Infinity; // dad 2026-11-11: no answer time limit
@@ -1367,7 +1380,7 @@ function enterCard(){
       const boy=Math.random()<.5; c.boy=boy; const P=boy?pickOne([["👨","아빠","아빠는"],["👦","도현 (남동생)","도현이는"],["🧒","로한 (오빠)","로한이는"],["👴","할아버지","할아버지는"]]):pickOne([["👩","엄마","엄마는"],["👧","예은 (여동생)","예은이는"],["👱‍♀️","시온 (언니)","시온이는"],["👵","할머니","할머니는"]]);
       const pron=boy?"He":"She";
       const isQ=/^(Is|Does) (he|she)\b/.test(it.text);
-      const rest=isQ? it.text.replace(/^(Is|Does) (he|she)\b/,(m,v)=>v+" #") : it.text.replace(/^(He|She)('s| is| has| doesn't)/,(m,p,v)=>"#"+v);
+      const rest=isQ? it.text.replace(/^(Is|Does) (he|she)\b/,(m,v)=>v+" #") : it.text.replace(/^(He|She)\b/,"#"); // dad 2026-12-07: "She likes sports." showed the same sentence on both buttons (only 's/is/has/doesn't were swapped)
       const mk=p=>rest.replace("#",isQ?p.toLowerCase():p);
       c.person=P; c.right=mk(pron); c.opts=shuffle([mk("He"),mk("She")]);
       c.ko=P[2]+" "+it.ko.replace(/^(그는|그녀는)\s*/,"");
@@ -1545,8 +1558,8 @@ function talkBody(c){
 }
 // dad 2026-11-19: every tap/pick game ends with the whole sentence, heard and said aloud once
 const ECHO=new Set(["where","tense","wm","hs","tt","can","an","be","qf","feel","ww"]);
-function echoText(c){ if(c.kind==="where") return GZ[c.id].text; if(c.kind==="wm") return MZ[c.id].text; return c.right; }
-function echoPlay(c){ if(c.kind==="where"){ const g=GZ[c.id]; return playSrc(g.id,g.url,g.text); } if(c.kind==="tense"){ const z=TZ[c.id]; return playSrc(z.id,z.url,z.right); } if(c.kind==="wm"){ const m=MZ[c.id]; return playSrc(m.id,m.url,m.text); } if(c.kind==="feel"){ const it=ITEMS.find(i=>i.text===c.right); if(it) return playItem(it); } return playSrc("pick",null,c.right); }
+function echoText(c){ if(c.kind==="can"&&c.st.cmp) return `I can't ${CZ[c.id].verb}.`; if(c.kind==="where") return GZ[c.id].text; if(c.kind==="wm") return MZ[c.id].text; return c.right; }
+function echoPlay(c){ if(c.kind==="can"&&c.st.cmp) return cmpPlay(c); if(c.kind==="where"){ const g=GZ[c.id]; return playSrc(g.id,g.url,g.text); } if(c.kind==="tense"){ const z=TZ[c.id]; return playSrc(z.id,z.url,z.right); } if(c.kind==="wm"){ const m=MZ[c.id]; return playSrc(m.id,m.url,m.text); } if(c.kind==="feel"){ const it=ITEMS.find(i=>i.text===c.right); if(it) return playItem(it); } return playSrc("pick",null,c.right); }
 function echoBlock(c,extra){ return `<div class="en">${h(echoText(c))}</div>${extra||""}${c.st.echoOk?"따라 말하기 성공! 💖":micBlock(c,c.kind==="wm"?"따라 말해 봐요!":"문장으로 따라 말해 봐요!")}<div class="btns"><button class="big soft" data-act="playe">🔊 다시 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
 // dad 2026-11-30: the am/is/are rule as a big picture chart; open on a wrong pick, or by the 💡 button; the card waits while it is open
 function beChart(c,x){ const rows=[["am","🙋","I"],["are","👫","you · we · they"],["is","👦👧","he · she · it · this · that"]], ch=c.opts[c.st.chosen], picked=ch?["am","is","are"][c.st.chosen]:null;
@@ -1583,6 +1596,12 @@ function pickBody(c){
       <div class="opts">${c.opts.map((o,k)=>`<button class="opt ${done&&o===c.right?"right":""} ${done&&c.st.chosen===k&&o!==c.right?"wrong":""}" data-pick="${k}" ${done?"disabled":""}>${h(o)}</button>`).join("")}</div>
       ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"}${echoBlock(c,`<small>${h(m.ko)} = ${h(m.text)}</small>`)}</div>`:""}`; }
   if(c.kind==="can"){ const x=CZ[c.id];
+    if(done&&c.st.cmp){ const hl=c.st.hl, row=(k,t)=>`<div class="cmprow ${k?"cant":""} ${hl===k?"on":""}"><span>${k?"❌":"⭕"}</span><span class="cen">${t}</span></div>`;
+      return `<div class="tags"><span class="tag">👂 can't 는 어떻게 들릴까요?</span></div><div class="pic" style="font-size:64px">${x.emoji}</div>
+      <div class="cmp">${row(0,`I <b>can</b> ${h(x.verb)}.`)}${row(1,`I <b>can't</b> ${h(x.verb)}.`)}</div>
+      <div class="coach" style="font-size:24px">can't 는 더 세고 길게 들려요 💪 <small style="display:block;font-size:18px">can 은 짧고 약하게 "큰", can't 는 길고 세게 "캐앤ㅌ"</small></div>
+      ${c.st.echoOk?`<div class="feedback good" style="padding:8px">따라 말하기 성공! 💖</div>`:hl>=0?`<div class="hint">잘 들어 봐요… 👂</div>`:micBlock(c,"can't 문장을 따라 말해 봐요!")}
+      <div class="btns"><button class="big soft" data-act="playe">🔊 다시 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
     return `<div class="tags"><span class="tag">👂 할 수 있대요? 못 한대요?</span></div><div class="pic"><span>${x.emoji}</span></div><div class="ko big">${h(x.ko)}</div>${done?"":`<div class="ko">잘 듣고 골라요! <b>can</b> 은 짧게, <b>can't</b> 는 길고 세게</div>`}
       ${done?"":`<div class="opts">${c.opts.map((o,k)=>`<button class="opt" data-pick="${k}">${k?"❌ 못 해요":"⭕ 할 수 있어요"}</button>`).join("")}</div><div class="btns"><button class="big soft" data-act="playe">🔊 다시 듣기</button></div>`}
       ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗! 다시 들어 봐요"}${echoBlock(c,`<small>${/can't/.test(c.right)?"can't = 못 해요":"can = 할 수 있어요"}</small>`)}</div>`:""}`; }
@@ -1649,6 +1668,7 @@ function bindCard(c){
     if(c.kind==="where"&&!ok&&!(c.st.tried||[]).length){ (c.st.tried=[]).push(k); c.st.firstTry=false; buzz(); render(); return; } // dad 2026-11-24: one more try
     c.st.fb=ok?"good":"bad"; ok?chime():buzz(); if(c.kind==="be"&&!ok){ c.st.chart=true; c.st.echo=true; render(); setTimeout(()=>echoPlay(c),300); srs(S.items,c.id,false); return; } render();
     if(c.kind==="tense"||c.kind==="wm"||c.kind==="can"||c.kind==="an"||c.kind==="be") srs(S.items,c.id,ok);
+    if(c.kind==="can"&&ok&&cmpLeft()){ cmpUse(); c.st.cmp=true; c.st.echo=true; c.st.hl=-1; render(); new Promise(r=>setTimeout(r,900)).then(()=>cmpPlay(c)).then(()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk&&c.st.hl===-1) act(c,"mic"); },350)); return; }
     if(ECHO.has(c.kind)&&c.kind!=="where"){ c.st.echo=true; render(); new Promise(r=>setTimeout(r,300)).then(()=>echoPlay(c)).then(()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk) act(c,"mic"); },350)); return; }
     if(c.kind==="where"){ const g=GZ[c.id]; c.st.echo=true; new Promise(r=>setTimeout(r,300)).then(()=>playSrc(g.id,g.url,g.text)).then(()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk) act(c,"mic"); },350)); return; }
     autoNext(c,new Promise(r=>setTimeout(r,300)).then(()=>playSrc("pick",null,c.right)),ok?1500:2200); });
