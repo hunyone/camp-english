@@ -553,7 +553,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/08-4"; // shown on home (under the chips) and in the parent screen
+const APPV="12/08-6"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -903,6 +903,7 @@ function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv
   const N=out.nw.map(say), R=out.rv.map(x=>({...say(x),fresh:false})), T=out.tk.map(t=>({type:"talk",id:t.id,phone:true})), G=out.gm;
   const WC=notRecent(WW,2).map(x=>({type:"pick",kind:"ww",id:x.id,phone:true}));
   return [N[0],N[1],R[0],WC[0],T[0],N[2],R[1],G[0],R[2],R[3],WC[1],G[1],R[4]].filter(Boolean).concat(N.slice(3)); }
+const QRX=/^(Is|Are|Do|Does|Can|Was|Were|Will|Should|Did)\b/;
 function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.filter(i=>i.src==="book"&&i.week===w);
   const news=book.filter(i=>!S.items[i.id]).slice(0,NEW_BOOK);
   const met=b=>S.items[b.id]&&S.items[b.id].first<today;
@@ -910,9 +911,13 @@ function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.fi
   const rv=dueBook(w).filter(i=>!news.includes(i)).sort((a,b)=>(S.items[b.id].recentWrong-S.items[a.id].recentWrong)||(S.items[a.id].due<S.items[b.id].due?-1:1)||byOld(a,b)).slice(0,6) // dad 2026-12-07: 1.5× (4 → 6)
     .map(i=>({type:"say",id:i.id,fresh:false,due:true,fmt:revFmt(i.id)}));
   // 바꿔 말하기: one changed sentence (question / not / he-she) of a sentence met before today
-  const kinds=[/^(Is|Are|Do|Does|Can)\b/,/n't |\bnot\b/,/^(He|She)\b/], want=kinds[dayNo()%3];
-  const dr=ITEMS.filter(d=>d.src==="drill"&&byId[d.base]&&byId[d.base].src==="book"&&met(byId[d.base])&&!S.items[d.id]&&byId[d.base].week>=Math.max(1,w-1));
-  const tf=(dr.find(d=>want.test(d.text))||dr[0]); const TF=tf?[{type:"say",id:tf.id,fresh:true,fmt:"tf"}]:[];
+  // dad 2026-12-08: 1 → 3 a day (질문+대답 / 부정 / he·she), this & last week first, then ones never shown from older weeks
+  const kinds=[QRX,/n't |\bnot\b/,/^(He|She)\b/], k0=dayNo()%3;
+  const dr0=ITEMS.filter(d=>d.src==="drill"&&byId[d.base]&&byId[d.base].src==="book"&&met(byId[d.base])&&!S.items[d.id]);
+  const dr=dr0.filter(d=>byId[d.base].week>=Math.max(1,w-1)).concat(dr0.filter(d=>byId[d.base].week<Math.max(1,w-1)));
+  const pk=[]; [0,1,2].forEach(j=>{ const d=dr.find(x=>kinds[(k0+j)%3].test(x.text)&&!pk.includes(x)); if(d) pk.push(d); });
+  dr.forEach(d=>{ if(pk.length<3&&!pk.includes(d)) pk.push(d); });
+  const TF=pk.map(d=>({type:"say",id:d.id,fresh:true,fmt:"tf"}));
   // older weeks (1 ~ last week): 2 sentences she hasn't said for longest, Korean only
   const used=new Set(rv.map(c=>c.id)); const OLD=notRecent(ITEMS.filter(i=>i.src==="book"&&i.week<w&&S.items[i.id]&&!used.has(i.id)),3).map(i=>({type:"say",id:i.id,fresh:false,old:true,fmt:"ko"}));
   // 누구일까 (he / she): 1
@@ -933,7 +938,7 @@ function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.fi
   // dad 2026-12-07: too many → 1 every two days; one missed yesterday comes back today (instead of the day off)
   const fm=["w9s2","w9s3","w9s7"].some(id=>S.items[id]), fMiss=FEEL.filter(x=>{ const s=S.items[x.id]; return s&&s.last===y&&s.recentWrong===2; }), fYest=FEEL.some(x=>lastOf(x.id)===y);
   const FL=!fm?[]:(fMiss.length?fMiss.slice(0,1):fYest?[]:notRecent(FEEL,1)).map(x=>({type:"pick",kind:"feel",id:x.id}));
-  return [GM[0],N[0],rv[0],FL[0],N[1],WHO[0],rv[1],N[2],TF[0],rv[2],GM[1],N[3],rv[3],OLD[0],rv[4],OLD[1],rv[5],OLD[2],TK2[0],TK2[1]].filter(Boolean); }
+  return [GM[0],N[0],rv[0],FL[0],N[1],WHO[0],rv[1],N[2],TF[0],rv[2],GM[1],N[3],rv[3],TF[1],OLD[0],rv[4],OLD[1],TF[2],rv[5],OLD[2],TK2[0],TK2[1]].filter(Boolean); }
 // dad 2026-11-22: 대분류(주차) › 중분류(구역) › 소분류(카드 종류) — one name for every card
 const GAMENM={wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",ww:"갔어? 가고 싶어? (went·want)",feel:"어떤 기분일까? (interesting·exciting·amazing)",tt:"가까울까, 멀까?"};
 function catOf(c){ const it=byId[c.id], ph=c.phone||(it&&it.src==="phone")||(c.type==="talk"&&talkById[c.id]&&talkById[c.id].src==="phone");
@@ -1342,7 +1347,7 @@ function wrPanel(){ const r=wrRec(), P=wrPlan(), pg=BOOK_NW[P.pk][0];
 // ---------- views ----------
 let view="home", L=null, gate=null, confirmReset=false, confirmToday=false;
 const app=document.getElementById("app");
-function render(){
+function render(){ if(view==="home") applyRedo8();
   ({home:renderHome,lesson:renderLesson,finish:renderFinish,gate:renderGate,parent:renderParent,cw:renderCW,ld:renderLD,wr:renderWR,wrdone:renderWRDone})[view]();
   if(render.last!==view){ window.scrollTo(0,0); render.last=view; }
   { let b=document.getElementById("pvbar"); if(PREVIEW){ if(!b){ b=document.createElement("div"); b.id="pvbar"; document.body.appendChild(b); } b.innerHTML=`👀 내일(${todayStr().slice(5).replace("-","/")}) 미션 미리 해보는 중 · 기록은 안 남아요 <button id="pvend">끝내기</button>`; b.querySelector("#pvend").onclick=endPreview; } else if(b) b.remove(); }
@@ -1411,7 +1416,7 @@ function enterCard(){
     const s0=S.items[c.id];
     if(it.src==="phone"){ c.lv=!s0?1:(s0.box<2||s0.recentWrong>0)?2:3; }
     // dad 2026-11-19: a new sentence is repeated 4 times, a bit harder each time; first-time drills get 2 steps
-    if(c.fmt==="tf"&&it.base&&byId[it.base]){ c.steps=["tf"]; c.lv=0; }
+    if(c.fmt==="tf"&&it.base&&byId[it.base]){ c.steps=it.q?["tf","answer"]:["tf"]; c.lv=0; } // dad 2026-12-08: a question drill is answered too ("Yes, I do. I like sports.")
     else if(isLadder(it,s0,c)){ c.steps=["r1","r2","r3","r4"]; c.lv=0; }
     else if(c.fmt&&s0&&it.src!=="phone"){ c.lv=0; c.steps=c.fmt==="order"?["order","r1"]:["speak"]; if(c.fmt==="blank") c.lv=2; }
     else if(!s0&&(it.src==="drill"||it.src==="phone")){ c.steps=["r1","r4"]; c.lv=0; }
@@ -1555,7 +1560,7 @@ function sayBody(c){
     return `${tg}<div class="ko big">${h(it.ko)}</div>${micBlock(c,"이제 혼자서 영어로 말해 봐요!")}${helpRow(c,it.text)}`;
   }
   if(step==="tf"&&!c.st.fb){ const b=byId[it.base], t=it.text;
-    const how=/^Do(es)? /.test(t)?"❓ 물어보는 말로 바꿔 말하기":/n't /.test(t)?"🙅 '없어요'로 바꿔 말하기":/^(He|She) /.test(t)?(/^He/.test(t)?"👦 '그는'":"👧 '그녀는'")+" 으로 바꿔 말하기":"🔄 바꿔 말하기";
+    const how=QRX.test(t)?"❓ 물어보는 말로 바꿔 말하기":/n't /.test(t)?"🙅 '없어요'로 바꿔 말하기":/^(He|She) /.test(t)?(/^He/.test(t)?"👦 '그는'":"👧 '그녀는'")+" 으로 바꿔 말하기":"🔄 바꿔 말하기";
     return `<div class="tags"><span class="tag">📗 천일문</span><span class="tag rev">${how}</span></div><div class="ko">배운 말: <b>${h(b.text)}</b></div><div style="font-size:30px;line-height:1">⬇️</div><div class="ko big">${h(it.ko)}</div>${micBlock(c,"바꿔서 영어로 말해 봐요!")}${helpRow(c,t)}`; }
   if(step==="speak"&&c.lv===1&&!c.st.fb) return `<div class="tags"><span class="tag phone">📞 👂 듣고 따라 말하기</span></div><div class="en big">${h(it.text)}</div><div class="ko">${h(it.ko)}</div>
       <div class="btns"><button class="big soft" data-act="play">🔊 다시 듣기</button></div>${micBlock(c,"듣고 똑같이 따라 말해 봐요!")}`;
@@ -1888,9 +1893,14 @@ function advance(){
   if(L.i>=L.queue.length) return finishLesson();
   enterCard(); render();
 }
+// dad 2026-12-08: week 8 had no records on the tablet → from 12/9 learn week 8 as new sentences, then go back to the week she was on
+function nextAfter(wk){ if(wk===8&&S.redo8&&S.redo8.back){ const b=S.redo8.back; S.redo8.back=null; S.redo8.done=true; return b; } return wk===0||wk>=S.bookWeek?1:wk+1; }
+function applyRedo8(){ const r=S.redo8, t=todayStr(); if(!r||r.started||t<r.from) return; if(S.session&&S.session.date===t) return;
+  r.started=true; if(ITEMS.some(i=>i.src==="book"&&i.week===8&&S.items[i.id])){ r.done=true; save(); return; }
+  const cur=S.nextWeek||1; if(cur!==8){ r.back=cur; S.nextWeek=8; } S.phoneOnly=null; save(); }
 function finishLesson(){ logCards();
   const today=todayStr(), owned=new Set(S.stickers), choices=STICKERS.filter(s=>!owned.has(s));
-  const wk=curWeek(); const left=wk>0&&ITEMS.some(i=>i.src==="book"&&i.week===wk&&!S.items[i.id]); if(wk!==-1&&!left){ S.nextWeek = wk===0||wk>=S.bookWeek ? 1 : wk+1; S.weekPass=S.weekPass||{}; S.weekPass[wk]=(S.weekPass[wk]||0)+1; } S.session=null;
+  const wk=curWeek(); const left=wk>0&&ITEMS.some(i=>i.src==="book"&&i.week===wk&&!S.items[i.id]); if(wk!==-1&&!left){ S.nextWeek=nextAfter(wk); S.weekPass=S.weekPass||{}; S.weekPass[wk]=(S.weekPass[wk]||0)+1; } S.session=null;
   const secs=Math.round(elapsed()/1000);
   if(wrOn()&&!S.days[today]){ S.spk={date:today,n:L.total,wrong:L.wrong.size,week:wk,secs}; save(); return wrStart(true); } // dad 2026-11-20: 단어 + 읽기 6 min after speaking
   finalizeDay(L.total,L.wrong.size,wk,secs);
@@ -2218,7 +2228,7 @@ const bigLab=()=>{ const w=curWeek(); return w===-1?"📞 전화영어 데이":w
 // dad 2026-11-23: card order by day — saved days, today, and tomorrow (computed on a copy, her records untouched)
 function logCards(){ try{ const t=todayStr(), L0=S.cardLog||(S.cardLog={}); L0[t]={big:bigLab(),rows:todayTable(true)}; Object.keys(L0).sort().slice(0,-30).forEach(k=>delete L0[k]); }catch(e){} }
 function onCopy(fn,mod){ const bak=S, sv=save; try{ save=()=>{}; S=JSON.parse(JSON.stringify(bak)); S.session=null; mod(S); return fn(); }catch(e){ return null; } finally{ S=bak; save=sv; } }
-const tmrRows=()=>onCopy(()=>({big:bigLab(),rows:todayTable(true)}),x=>{ x.offset=(x.offset||0)+1; });
+const tmrRows=()=>onCopy(()=>({big:bigLab(),rows:todayTable(true)}),x=>{ x.offset=(x.offset||0)+1; applyRedo8(); });
 // dad 2026-11-23: any week's day as on its first day (the week's sentences shown as new), computed on a copy
 const weekRows=n=>onCopy(()=>({big:n+"주차",rows:todayTable(true)}),x=>{ x.phoneOnly=null; x.nextWeek=n; x.bookWeek=Math.max(x.bookWeek||1,n); ITEMS.forEach(i=>{ if(i.week===n&&(i.src==="book"||i.src==="drill")) delete x.items[i.id]; }); });
 let SEL=null, FOPEN=false, POPEN={};
@@ -2324,7 +2334,7 @@ function renderParent(){
   $("dep").onchange=e=>{ if(e.target.value){S.depart=e.target.value;save();render();} };
   $("skip").onclick=()=>{S.offset++;save();render();};
   if($("markdone")) $("markdone").onclick=()=>{ const today=todayStr(), wk=curWeek(), owned=new Set(S.stickers), ch=STICKERS.filter(x=>!owned.has(x)), pk=pickOne(ch.length?ch:STICKERS);
-    S.days[today]={sticker:pk,n:0,wrong:0,week:wk,secs:0}; S.stickers.push(pk); if(wk!==-1){ S.weekPass=S.weekPass||{}; S.weekPass[wk]=(S.weekPass[wk]||0)+1; S.nextWeek=wk===0||wk>=S.bookWeek?1:wk+1; } S.session=null; save(); render(); };
+    S.days[today]={sticker:pk,n:0,wrong:0,week:wk,secs:0}; S.stickers.push(pk); if(wk!==-1){ S.weekPass=S.weekPass||{}; S.weekPass[wk]=(S.weekPass[wk]||0)+1; S.nextWeek=nextAfter(wk); } S.session=null; save(); render(); };
   if($("today0ask")) $("today0ask").onclick=()=>{ confirmToday=true; render(); };
   if($("today0no")) $("today0no").onclick=()=>{ confirmToday=false; render(); };
   if($("today0")) $("today0").onclick=()=>{ confirmToday=false; const today=todayStr(), sn=S.daySnap; // undo everything done today: answers, timer, sticker
@@ -2349,6 +2359,7 @@ fixOffset();
 // dad 2026-11-30: the 자주 틀리는 문장 were mostly the recognizer's fault, not hers → all but the 'worried' ones count as right, and they get easier grading from now on
 function markRight(id){ const s=S.items[id]; if(!s) return; s.wrong=0; s.recentWrong=0; s.box=Math.max(s.box,2); S.easy=S.easy||{}; S.easy[id]=1; }
 if(!S.mig1130){ S.mig1130=true; ITEMS.filter(i=>S.items[i.id]&&S.items[i.id].wrong>0).sort((a,b)=>S.items[b.id].recentWrong-S.items[a.id].recentWrong||S.items[b.id].wrong-S.items[a.id].wrong).slice(0,8).filter(i=>!/worried/i.test(i.text)).forEach(i=>markRight(i.id)); save(); }
+if(!S.redo8){ S.redo8={from:"2026-12-09"}; save(); }
 // dad 2026-12-08: a pack with more weeks (17~30, later ~52) continues the new-sentence path after the last week instead of going back to week 1
 if(MAXW>(S.packMax||16)){ if(S.bookWeek>=(S.packMax||16)&&S.bookWeek<MAXW) S.bookWeek=MAXW; S.packMax=MAXW; save(); }
 if(!S.rev1120){ S.rev1120=true; if(S.session&&S.session.date>="2026-11-20"&&!S.session.queue.some(c=>c.fmt)) S.session=null; save(); } // a 11/20 mission previewed before the new mixing must be rebuilt
@@ -2357,7 +2368,7 @@ if(!S.rev1119){ S.rev1119=true; if(S.bookWeek<8) S.bookWeek=8; if(MAXW>8){ S.boo
 if(!S.rev1118){ S.rev1118=true; if(todayStr()<="2026-11-18") S.phoneOnly="2026-11-18"; save(); } // dad 2026-11-17: tomorrow = 11/17 phone lesson only, no 천일문
 if(!S.rev1117){ S.rev1117=true; if(S.days["2026-11-16"]&&S.nextWeek===1&&todayStr()<="2026-11-17"){ S.nextWeek=0; S.session=null; } save(); } // dad: whole review on 11/17 after week 7
 render();
-window._dbg={matches,buildQueue,finishLesson,get S(){return S},get L(){return L},render:()=>render(),save:()=>save(),setView:v=>{view=v;render();},get view(){return view}};
+window._dbg={matches,buildQueue,finishLesson,enterCard,get S(){return S},get L(){return L},render:()=>render(),save:()=>save(),setView:v=>{view=v;render();},get view(){return view}};
 }
 </script>
 
