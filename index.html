@@ -265,6 +265,13 @@ b.vk{color:#7B4FD6;font-size:1.25em;text-decoration:underline;text-underline-off
 .bar i{display:block;height:100%}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.allw{max-height:62vh;overflow-y:auto;border:1px solid var(--line);border-radius:14px;padding:4px 12px;-webkit-overflow-scrolling:touch}
+.allw details{border-top:1px solid var(--line)}.allw details:first-child{border-top:0}
+.allw summary{cursor:pointer;padding:10px 0;font-size:17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.allw summary b{min-width:64px}.allw .wbar{flex:1;min-width:120px;height:12px}
+.allw .srow{display:grid;grid-template-columns:30px 1fr auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed var(--line)}
+.allw .srow small{display:block;color:#8A80A0;font-size:13px}.allw .srow.no{opacity:.55}
+.allw .later{padding:12px 0;color:#8A80A0;border-top:1px solid var(--line)}
 .list{display:flex;flex-direction:column}
 .row{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
@@ -546,7 +553,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/08-2"; // shown on home (under the chips) and in the parent screen
+const APPV="12/08-3"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -2242,6 +2249,22 @@ function todayTable(raw){ // dad 2026-11-22: today's cards in the order she sees
     rows.push([m,sb,h(c.x?c.x.w+(c.k==="say"?" → "+c.x.s:""):c.k==="intro"?P.words.map(w=>w.w).join(", "):c.k==="sound"?P.snd.snd+" : "+P.snd.words.map(w=>w.w).join(", "):c.k==="cold"?c.it.text:c.k==="story"?c.page+"쪽 "+(c.old?"(예전 쪽 다시)":c.again?"(어제 쪽 다시)":"(오늘의 새 쪽)"):"")]); }); }
   if(raw) return rows; const big=bigLab();
   return `<table class="wtable ttbl"><tr><th>#</th><th>대분류</th><th>중분류</th><th>소분류</th><th style="text-align:left">문장 / 단어</th></tr>${rows.map((r,k)=>`<tr><td>${k+1}</td><td>${big}</td><td>${r[0]}</td><td>${r[1]}</td><td style="text-align:left">${r[2]}</td></tr>`).join("")}</table>`; }
+// dad 2026-12-08: every 천일문 book sentence, week by week, with whether 서현 has done it (parent screen only)
+let AOPEN={};
+function allBook(){ const md=d=>d?d.slice(5).replace("-","/"):"";
+  const book=ITEMS.filter(i=>i.src==="book"), weeks=[...new Set(book.map(i=>i.week))].sort((a,b)=>a-b);
+  const st=s=>!s?"no":status(s)==="weak"?"weak":"ok";
+  const done=book.filter(i=>S.items[i.id]).length, tot=book.length;
+  const icon={ok:"✅",weak:"🔁",no:"⬜"}, word={ok:"했음",weak:"자주 틀림",no:"아직 안 배움"};
+  const body=weeks.map(w=>{ const its=book.filter(i=>i.week===w), tk=TALKS.filter(t=>t.week===w&&t.src==="book");
+    const d=its.filter(i=>S.items[i.id]).length, wk=its.filter(i=>st(S.items[i.id])==="weak").length;
+    const rows=its.map(i=>{ const s=S.items[i.id], k=st(s); return `<div class="srow ${k==="no"?"no":""}"><span style="font-size:22px">${icon[k]}</span><div>${h(i.text)}<small>${h(i.ko||"")}</small></div><span class="pill ${k==="ok"?"p-know":k==="weak"?"p-weak":"p-new"}">${word[k]}${s&&s.last?" · "+md(s.last):""}</span><button class="mini" data-play="${i.id}" aria-label="듣기">🔊</button></div>`; }).join("")
+      + tk.map(t=>{ const s=S.talks[t.id], k=st(s); return `<div class="srow ${k==="no"?"no":""}"><span style="font-size:22px">${icon[k]}</span><div>💬 ${t.lines.map(l=>h(l.text)).join(" / ")}<small>대화</small></div><span class="pill ${k==="ok"?"p-know":k==="weak"?"p-weak":"p-new"}">${word[k]}${s&&s.last?" · "+md(s.last):""}</span><span></span></div>`; }).join("");
+    return `<details data-aw="${w}" ${AOPEN[w]?"open":""}><summary><b>${w}주차</b><span>${d}/${its.length}</span><div class="bar wbar"><i style="width:${its.length?d/its.length*100:0}%;background:var(--pine)"></i></div>${wk?`<span>🔁 ${wk}</span>`:""}${d===its.length&&!wk?"<span>⭐</span>":""}</summary>${rows}</details>`; }).join("");
+  const last=weeks[weeks.length-1]||0;
+  return `<div style="font-size:19px;margin-bottom:6px">배운 문장 <b>${done}개</b> / 전체 ${tot}개</div><div class="bar"><i style="width:${tot?done/tot*100:0}%;background:var(--pine)"></i></div>
+    <div class="note">✅ 했음 (+ 마지막으로 한 날) · 🔁 자주 틀림 (요즘 틀린 문장) · ⬜ 아직 안 배움 · 주차를 누르면 문장이 펼쳐져요</div>
+    <div class="allw">${body}${last<52?`<div class="later">${last+1}~52주차: 아직 소리 파일이 없어요</div>`:""}</div>`; }
 const PORD={know:0,learn:1,weak:2,new:3}; // dad 2026-11-24: 아는 문장 → 익히는 중 → 헷갈림 → 아직
 function renderParent(){
   const today=todayStr();
@@ -2272,11 +2295,13 @@ function renderParent(){
     <div class="note">${syncState} · 앱 버전 ${APPV} · 전화영어 문장 ${PHONE.length}개 · 🎁 보너스 오늘 ${(()=>{ const k=bonusKind(today), m=S[k]&&S[k][today]; return (k==="ld"?"🪜 사다리 퀴즈 ":"🧩 낱말퀴즈 ")+(m&&m.done?"다 풀었어요 ✅":m?"하는 중":"아직"); })()}${S.offset?` · 지금 보는 날짜 ${today} (실제보다 ${S.offset}일 뒤)`:""}</div></div>
   <div class="panel"><h3>📦 천일문 파일</h3><div class="note">지금 파일: ${MAXW}주차까지 들어 있어요. 새 파일을 받으면 여기서 골라 주세요 (공부 기록은 그대로예요). 그림책 파일(picture-book.json)도 여기서 골라요.</div><div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.voice==="matilda"?" 🔊 Matilda 목소리 (12/1 새 파일)":" ⚠️ 12/1에 보낸 새 그림책 파일(picture-book-matilda.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요.`}</div><label class="tbtn" style="cursor:pointer;display:inline-block">새 천일문 파일 고르기<input id="packin2" type="file" hidden></label><span id="packmsg" class="note"></span></div>
   <div class="panel"><h3>📋 카드 순서 (대분류 › 중분류 › 소분류 › 문장)</h3><div id="ctbl">${cardTables()}</div></div>
+  <div class="panel"><h3>📘 천일문 전체 문장</h3>${allBook()}</div>
   <div class="panel"><h3>자주 틀리는 문장 <span class="note">요즘 틀린 문장이 먼저, 그다음 많이 틀린 순서 (최대 8개)</span></h3><div class="list">${weak.length?weak.map(row).join(""):`<div class="note">아직 틀린 문장이 없어요.</div>`}</div></div>
   ${PHONE.length?`<div class="panel"><h3>📞 전화영어 (수업 문장 ${PBASE.length}개 · 바꿔 말하기 포함 ${PHONE.length}개)</h3><div class="note">매일 미션 맨 앞에 새 수업 문장 1개 + 바꿔 말하기 2개, 복습 3개, 선생님 질문 1개, 게임 2개(단어 맞추기 · 어제/매일 · 챙겨 가기 · in/on/under 중 날마다 돌아가며)가 나와요. 각 문장은 ① 뒤 단어 바꾸기 → ② 앞 사람 바꾸기 → ③ 질문하고 대답하기 순서로, 앞 단계 문장을 다 맞히면 다음 단계가 열려요.</div><div class="note">익히는 중 = 맞힌 적은 있지만 아직 덜 익은 문장 · 헷갈림 = 최근에 틀린 문장 (그 뒤 두 번 맞히면 풀려요) · 아는 문장 = 최근 안 틀리고 세 번 넘게 이어서 맞힌 문장 · 아직 = 안 나온 문장</div><div class="list">${PBASE.slice().sort((a,b)=>PORD[status(S.items[a.id])]-PORD[status(S.items[b.id])]).map(i=>{ const s=S.items[i.id], k=status(s), st=openStage(i), stl=[1,2,3].some(n=>pDrills(i,n).length)?" · 지금 "+["","① 뒤 단어 바꾸기","② 앞 사람 바꾸기","③ 질문·대답"][st]:""; return `<div class="row" style="grid-template-columns:1fr auto auto"><div class="t">${h(i.text)}<small>${h(i.ko)} · ${i.lesson.slice(5).replace("-","/")} 수업${stl}${s?` · 틀림 ${s.wrong}번`:""}</small></div><span class="pill ${label[k][1]}">${label[k][0]}</span><button class="mini" data-play="${i.id}" aria-label="듣기">🔊</button></div>`; }).join("")}${PTALKS.filter(t=>!t.base).sort((a,b)=>PORD[status(S.talks[a.id])]-PORD[status(S.talks[b.id])]).map(t=>{ const s=S.talks[t.id], k=status(s); return `<div class="row" style="grid-template-columns:1fr auto"><div class="t">${h(t.lines[0].text)} → ${h(t.lines[1].text)}<small>선생님 질문 · ${t.lines[1].ko}</small></div><span class="pill ${label[k][1]}">${label[k][0]}</span></div>`; }).join("")}</div></div>`:""}
 </div>`;
   // dad 2026-11-23: every box folds open/closed by its title; all open at first
   app.querySelectorAll(".parent .panel").forEach((p,k)=>{ const h3=p.querySelector(":scope>h3"); if(!h3) return; const d=document.createElement("details"), sm=document.createElement("summary"); sm.className="psum"; sm.innerHTML=h3.innerHTML; h3.remove(); d.append(sm,...p.childNodes); p.append(d); d.open=POPEN[k]===true; d.ontoggle=()=>{ POPEN[k]=d.open; }; });
+  app.querySelectorAll("[data-aw]").forEach(d=>d.ontoggle=()=>{ AOPEN[d.dataset.aw]=d.open; });
   const reTbl=()=>{ const el=document.getElementById("ctbl"); if(el){ el.innerHTML=cardTables(); bindTbl(); } };
   const bindTbl=()=>{ app.querySelectorAll("[data-fbtn]").forEach(b=>b.onclick=()=>{ FOPEN=!FOPEN; reTbl(); });
     app.querySelectorAll("[data-fk]").forEach(b=>b.onchange=()=>{ b.checked?SEL.add(b.dataset.fk):SEL.delete(b.dataset.fk); reTbl(); });
