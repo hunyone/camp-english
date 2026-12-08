@@ -1165,6 +1165,11 @@ async function lineSegs(text){ if(segCache[text]) return segCache[text]; const s
     const ch=chunks(text), wt=c=>c.split(" ").reduce((t,w)=>t+w.replace(/[^A-Za-z']/g,"").length+1.5+(/[,.!?]["”]?$/.test(w)?2.5:0),0), W=ch.map(wt), tot=W.reduce((p,q)=>p+q,0);
     const cut=[a]; let acc=0; for(let k=0;k<ch.length-1;k++){ acc+=W[k]; const t=Math.round(a+(b-a)*acc/tot); let best=t, bv=1e9; for(let i=Math.max(cut[cut.length-1]+15,t-45);i<=Math.min(b-10,t+45);i++){ const v=E[i-1]+E[i]+E[i+1]; if(v<bv){ bv=v; best=i; } } cut.push(best); }
     cut.push(b+8); const out={buf,ch,t:cut.map(i=>i/100)}; segCache[text]=out; return out; }catch(e){ return null; } }
+function playLit(c,sg){ const tok=hiTok, src=slowSrc(c.lines[c.st.li].t); return new Promise(res=>{ const a=new Audio(src); audioCache.slow=a; let done=false, tm=null;
+  const set=k=>{ if(c.st.ck===k) return; c.st.ck=k; app.querySelectorAll(".rl.sh .sl.on .ck").forEach((e,i)=>e.classList.toggle("on",i===k)); };
+  const fin=()=>{ if(done) return; done=true; clearInterval(tm); set(-1); res(); };
+  a.onplaying=()=>{ clearInterval(tm); tm=setInterval(()=>{ if(tok!==hiTok){ fin(); return; } const t=a.currentTime; let k=0; while(k<sg.ch.length-1&&t>=sg.t[k+1]) k++; set(k); },60); };
+  a.onended=fin; a.onpause=fin; a.onerror=fin; a.play().catch(fin); setTimeout(fin,20000); }); }
 function playSeg(sg,k){ const tok=hiTok; return new Promise(res=>{ try{ const ac=chime.c, s0=ac.createBufferSource(), g=ac.createGain(), t0=Math.max(0,sg.t[k]-.04), d=sg.t[k+1]-t0+.04, now=ac.currentTime;
   s0.buffer=sg.buf; g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(1,now+.015); g.gain.setValueAtTime(1,now+d-.03); g.gain.linearRampToValueAtTime(0,now+d);
   s0.connect(g).connect(ac.destination); window._seg=s0; s0.onended=()=>res(tok===hiTok); s0.start(now,t0,d); setTimeout(()=>res(tok===hiTok),d*1000+800); }catch(e){ res(false); } }); }
@@ -1250,8 +1255,8 @@ async function wrGrey(c){ const li=c.st.li, ws=c.lines[li].t.split(" "), G=c.st.
 async function wrLineStart(c){ if(c.sh){ const li=c.st.li, st=c.st, live=()=>view==="wr"&&wrCur()===c&&st.li===li, wait=ms=>new Promise(r=>setTimeout(r,ms));
     stopAll(); st.hearing=true; st.sp=0; st.ck=-1; render(); const sg=await lineSegs(c.lines[li].t); if(!live()) return;
     if(!sg||sg.ch.length<2){ await wrSlow(c.lines[li].t,()=>{}); if(!live()) return; await wait(500); st.sp=1; render(); await wrSlow(c.lines[li].t,()=>{}); if(!live()) return; await wait(700); }
-    else { for(let k=0;k<sg.ch.length;k++){ if(!live()) return; st.ck=k; render(); await playSeg(sg,k); await wait(350); }
-      if(!live()) return; st.sp=1; for(let k=0;k<sg.ch.length;k++){ if(!live()) return; st.ck=k; st.yt=false; render(); await playSeg(sg,k); if(!live()) return; st.yt=true; render(); await wait(Math.max(1400,(sg.t[k+1]-sg.t[k])*1500+600)); } }
+    else { // dad 2026-12-08: cut pieces sounded like other voices → the whole line plays as recorded, only the light moves chunk by chunk
+      await playLit(c,sg); if(!live()) return; await wait(600); if(!live()) return; st.sp=1; render(); await playLit(c,sg); if(!live()) return; await wait(800); }
     if(!live()) return; st.sp=2; st.ck=-1; st.yt=false; st.hearing=false; render(); return wrMic(c); }
   if(c.follow){ const li=c.st.li; c.st.hearing=true; render(); await wrSlow(c.lines[li].t,i=>wrLit(li,i)); c.st.hearing=false; if(view!=="wr"||wrCur()!==c||c.st.li!==li) return; render(); } return wrMic(c); } // 따라 읽기: hear the line slowly first
 async function wrLineDone(c,helped){ const st=c.st; wrCombo(!helped&&!st.round); st.okLine=true; st.helped=helped; st.heard=""; render();
@@ -1316,7 +1321,7 @@ function wrBody(c){ const st=c.st, P=W.P, part=["intro","listen","say"].includes
     const inner=`<div class="ko big rlmsg">${h(msg)}</div><div class="rl role many">${rows}</div>${st.fb?"":wrMicHTML(c,"")}<div class="btns"><button class="big ${st.fb?"next":"skip"}" data-w="${st.fb?"skip":"rnext"}">${st.fb?"끝! ✨":"다음 →"}</button></div>`;
     return `<div class="tags">${part}<span class="tag rev">🎭 역할 놀이 · 그림책 ${c.page}쪽</span></div><div class="storybox"><img src="${pg.img}" alt=""><div class="story">${inner}</div></div>`; }
   if(isRL(c)){ const li=Math.min(st.li,c.lines.length-1), story=c.k==="story", pg=story&&BOOK&&BOOK.pages&&BOOK.pages[c.pk];
-    const msg=st.fb?"다 읽었어요! 🎉":c.sh&&!st.okLine&&!st.round?["① 👂 덩어리로 잘 들어 봐요","② 🗣️ 한 덩어리씩 듣고 따라 말해요!","③ 🤫 이제 문장 전체를 혼자 말해 봐요!"][st.sp||0]+(st.sp===1&&st.yt?" 👉 지금 말해요!":""):st.okLine?(st.helped?"괜찮아요, 같이 들어 봐요 🔊":goodMsg(st)):st.round>0?"한 번 더 듣고 따라 읽어 봐요!":c.follow?(st.hearing?"👂 잘 들어 봐요":c.lines[li].hide&&!(st.rev&&st.rev[li])?"🙈 글자 없이 따라 말해 봐요!":"🗣️ 이제 따라 읽어 봐요!"):c.alone?"🤫 이번엔 혼자 읽어 봐요!":"🤫 듣기 전에 먼저 혼자 읽어 봐요!";
+    const msg=st.fb?"다 읽었어요! 🎉":c.sh&&!st.okLine&&!st.round?["① 👂 잘 들어 봐요 (불빛 따라 쉬어요)","② 🗣️ 소리랑 같이 말해요!","③ 🤫 이제 혼자 말해 봐요!"][st.sp||0]:st.okLine?(st.helped?"괜찮아요, 같이 들어 봐요 🔊":goodMsg(st)):st.round>0?"한 번 더 듣고 따라 읽어 봐요!":c.follow?(st.hearing?"👂 잘 들어 봐요":c.lines[li].hide&&!(st.rev&&st.rev[li])?"🙈 글자 없이 따라 말해 봐요!":"🗣️ 이제 따라 읽어 봐요!"):c.alone?"🤫 이번엔 혼자 읽어 봐요!":"🤫 듣기 전에 먼저 혼자 읽어 봐요!";
     const inner=`<div class="ko big rlmsg">${msg}</div>${rlHTML(c)}${story?"":`<div class="ko rlko">${h(c.lines[li].ko||"")}</div>`}${st.fb||st.okLine||st.hearing?"":wrMicHTML(c,"")}
       <div class="btns">${st.fb?"":`<button class="big soft" data-w="grey">🐢 다시 듣기</button>`}<button class="big ${st.fb?"next":"skip"}" data-w="${st.fb?"skip":"line"}">${st.fb?"끝! ✨":"다음 →"}</button></div>`;
     return `<div class="tags">${part}<span class="tag rev">${story?`📚 그림책 ${c.page}쪽${c.old?(W.P.B3?" · 🔁 예전 문장 다시":" · 🔁 예전 쪽 다시"):c.again?(W.P.B3?" · 🔁 어제 문장 다시":" · 🔁 어제 쪽 다시"):(W.P.B3?" · ✨ 오늘의 새 문장":" · ✨ 오늘의 새 쪽")} · 따라 읽기`:"🤫 아는 문장 먼저 읽기"}</span></div>${pg?`<div class="storybox"><img src="${pg.img}" alt=""><div class="story">${inner}</div></div>`:inner}`; }
