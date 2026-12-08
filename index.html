@@ -553,7 +553,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/08-3"; // shown on home (under the chips) and in the parent screen
+const APPV="12/08-4"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -2349,6 +2349,8 @@ fixOffset();
 // dad 2026-11-30: the 자주 틀리는 문장 were mostly the recognizer's fault, not hers → all but the 'worried' ones count as right, and they get easier grading from now on
 function markRight(id){ const s=S.items[id]; if(!s) return; s.wrong=0; s.recentWrong=0; s.box=Math.max(s.box,2); S.easy=S.easy||{}; S.easy[id]=1; }
 if(!S.mig1130){ S.mig1130=true; ITEMS.filter(i=>S.items[i.id]&&S.items[i.id].wrong>0).sort((a,b)=>S.items[b.id].recentWrong-S.items[a.id].recentWrong||S.items[b.id].wrong-S.items[a.id].wrong).slice(0,8).filter(i=>!/worried/i.test(i.text)).forEach(i=>markRight(i.id)); save(); }
+// dad 2026-12-08: a pack with more weeks (17~30, later ~52) continues the new-sentence path after the last week instead of going back to week 1
+if(MAXW>(S.packMax||16)){ if(S.bookWeek>=(S.packMax||16)&&S.bookWeek<MAXW) S.bookWeek=MAXW; S.packMax=MAXW; save(); }
 if(!S.rev1120){ S.rev1120=true; if(S.session&&S.session.date>="2026-11-20"&&!S.session.queue.some(c=>c.fmt)) S.session=null; save(); } // a 11/20 mission previewed before the new mixing must be rebuilt
 if(S.rev1119&&!S.rev1119b&&MAXW>8){ S.rev1119b=true; if(S.bookWeek>=8&&S.bookWeek<MAXW) S.bookWeek=MAXW; save(); } // new pack with weeks 9-16: let the new-sentence path keep going past week 8
 if(!S.rev1119){ S.rev1119=true; if(S.bookWeek<8) S.bookWeek=8; if(MAXW>8){ S.bookWeek=MAXW; S.rev1119b=true; } if(!ITEMS.some(i=>i.week===8&&i.src==="book"&&S.items[i.id])){ S.nextWeek=8; } S.phoneOnly=null; if(S.session&&S.session.date===todayStr()&&S.session.i===0) S.session=null; save(); } // dad 2026-11-19: from today 천일문 = new sentences (week 8 on)
