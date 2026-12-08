@@ -504,8 +504,7 @@
    "lesson": "2026-11-11",
    "text": "My mom gave me a present.",
    "ko": "엄마가 나한테 선물을 줬어요",
-   "url": "phone/975275ed8742.mp3",
-   "pri": true
+   "url": "phone/975275ed8742.mp3"
   },
   {
    "id": "p1111s16a0",
@@ -575,8 +574,7 @@
    "lesson": "2026-11-11",
    "text": "I didn't have time to eat cake.",
    "ko": "나는 케이크 먹을 시간이 없었어요",
-   "url": "phone/9037d2b9353f.mp3",
-   "pri": true
+   "url": "phone/9037d2b9353f.mp3"
   },
   {
    "id": "p1111s17a0",
@@ -610,8 +608,7 @@
    "lesson": "2026-11-11",
    "text": "I had a party with my family.",
    "ko": "나는 가족이랑 파티를 했어요",
-   "url": "phone/80d631f9e6e3.mp3",
-   "pri": true
+   "url": "phone/80d631f9e6e3.mp3"
   },
   {
    "id": "p1111s18a0",
@@ -636,8 +633,7 @@
    "lesson": "2026-11-11",
    "text": "It's very cold in Korea.",
    "ko": "한국은 정말 추워요",
-   "url": "phone/e0cb709be43d.mp3",
-   "pri": true
+   "url": "phone/e0cb709be43d.mp3"
   },
   {
    "id": "p1111s19a0",
@@ -672,8 +668,7 @@
    "kind": "word",
    "text": "street",
    "ko": "거리",
-   "url": "phone/3ea0aa9b69e1.mp3",
-   "pri": true
+   "url": "phone/3ea0aa9b69e1.mp3"
   },
   {
    "id": "p1111w1",
@@ -681,16 +676,14 @@
    "kind": "word",
    "text": "people",
    "ko": "사람들",
-   "url": "phone/1b6948fd1d61.mp3",
-   "pri": true
+   "url": "phone/1b6948fd1d61.mp3"
   },
   {
    "id": "p1117s0",
    "lesson": "2026-11-17",
    "text": "My pen is on my book.",
    "ko": "펜이 내 책 위에 있어요",
-   "url": "phone/ffe567613750.mp3",
-   "pri": true
+   "url": "phone/ffe567613750.mp3"
   },
   {
    "id": "p1117s0a0",
@@ -742,8 +735,7 @@
    "lesson": "2026-11-17",
    "text": "The dog is under the table.",
    "ko": "강아지가 탁자 아래에 있어요",
-   "url": "phone/46212b23b0de.mp3",
-   "pri": true
+   "url": "phone/46212b23b0de.mp3"
   },
   {
    "id": "p1117s1a0",
@@ -795,8 +787,7 @@
    "lesson": "2026-11-17",
    "text": "I take a bus.",
    "ko": "나는 버스를 타요",
-   "url": "phone/579fc7091dd6.mp3",
-   "pri": true
+   "url": "phone/579fc7091dd6.mp3"
   },
   {
    "id": "p1117s2a0",
@@ -848,8 +839,7 @@
    "lesson": "2026-11-17",
    "text": "It takes a long time.",
    "ko": "시간이 오래 걸려요",
-   "url": "phone/6e861314d937.mp3",
-   "pri": true
+   "url": "phone/6e861314d937.mp3"
   },
   {
    "id": "p1117s3a0",
@@ -883,8 +873,7 @@
    "lesson": "2026-11-17",
    "text": "It was very fun!",
    "ko": "정말 재미있었어요!",
-   "url": "phone/f87b282e66d5.mp3",
-   "pri": true
+   "url": "phone/f87b282e66d5.mp3"
   },
   {
    "id": "p1117s4a0",
@@ -936,8 +925,7 @@
    "lesson": "2026-11-17",
    "text": "My fridge is white.",
    "ko": "우리 냉장고는 하얀색이에요",
-   "url": "phone/4f97f42b86a8.mp3",
-   "pri": true
+   "url": "phone/4f97f42b86a8.mp3"
   },
   {
    "id": "p1117s5a0",
@@ -989,8 +977,7 @@
    "lesson": "2026-11-17",
    "text": "I like your hairband.",
    "ko": "네 머리띠 예쁘다",
-   "url": "phone/88c9e99af5b6.mp3",
-   "pri": true
+   "url": "phone/88c9e99af5b6.mp3"
   },
   {
    "id": "p1117s6a0",
@@ -1042,8 +1029,7 @@
    "lesson": "2026-11-17",
    "text": "It's morning. Wake up!",
    "ko": "아침이야. 일어나!",
-   "url": "phone/4f8b889c9316.mp3",
-   "pri": true
+   "url": "phone/4f8b889c9316.mp3"
   },
   {
    "id": "p1117s7a0",
@@ -1086,8 +1072,7 @@
    "lesson": "2026-11-18",
    "text": "There is a troll under the bridge.",
    "ko": "다리 아래에 트롤이 있어요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1118s0a0",
@@ -1139,8 +1124,7 @@
    "lesson": "2026-11-18",
    "text": "The goats are very hungry.",
    "ko": "염소들은 정말 배고파요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1118s1a0",
@@ -1192,8 +1176,7 @@
    "lesson": "2026-11-18",
    "text": "They want to eat the grass.",
    "ko": "염소들은 풀을 먹고 싶어 해요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1118s2a0",
@@ -1245,8 +1228,7 @@
    "lesson": "2026-11-18",
    "text": "Please don't eat me!",
    "ko": "제발 나를 먹지 마세요!",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1118s3a0",
@@ -1280,8 +1262,7 @@
    "lesson": "2026-11-18",
    "text": "I had an AI class today.",
    "ko": "오늘 AI 수업을 했어요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1118s4a0",
@@ -1324,8 +1305,7 @@
    "lesson": "2026-11-18",
    "text": "Free time is very short.",
    "ko": "쉬는 시간은 정말 짧아요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1118s5a0",
@@ -1368,8 +1348,7 @@
    "lesson": "2026-11-18",
    "text": "The troll can't swim.",
    "ko": "트롤은 수영을 못해요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1118s6a0",
@@ -1412,8 +1391,7 @@
    "lesson": "2026-11-18",
    "text": "I like story books.",
    "ko": "나는 이야기책이 좋아요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1118s7a0",
@@ -1447,8 +1425,7 @@
    "lesson": "2026-11-24",
    "text": "My favorite color is purple.",
    "ko": "내가 제일 좋아하는 색은 보라색이에요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1124s0a0",
@@ -1500,8 +1477,7 @@
    "lesson": "2026-11-24",
    "text": "It's too dark.",
    "ko": "너무 어두워요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1124s1a0",
@@ -1553,8 +1529,7 @@
    "lesson": "2026-11-24",
    "text": "Oranges are very yummy.",
    "ko": "오렌지는 정말 맛있어요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1124s2a0",
@@ -1597,8 +1572,7 @@
    "lesson": "2026-11-24",
    "text": "There is a big mountain on Jeju Island.",
    "ko": "제주도에는 큰 산이 있어요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1124s3a0",
@@ -1641,8 +1615,7 @@
    "lesson": "2026-11-24",
    "text": "There are no people on the island.",
    "ko": "그 섬에는 사람이 없어요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1124s4a0",
@@ -1676,8 +1649,7 @@
    "lesson": "2026-11-24",
    "text": "I don't have my book.",
    "ko": "나는 책이 없어요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1124s5a0",
@@ -1720,8 +1692,7 @@
    "lesson": "2026-11-24",
    "text": "This is a pet shop.",
    "ko": "여기는 애완동물 가게예요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1124s6a0",
@@ -1755,8 +1726,7 @@
    "lesson": "2026-11-24",
    "text": "I want to go there.",
    "ko": "나는 거기 가고 싶어요",
-   "url": null,
-   "pri": true
+   "url": null
   },
   {
    "id": "p1124s7a0",
@@ -1799,80 +1769,510 @@
    "lesson": "2026-12-02",
    "text": "The weather is so nice in Jeju!",
    "ko": "제주도 날씨가 너무 좋아요!",
-   "url": "phone/m19013a99221.mp3",
-   "pri": true
+   "url": "phone/m19013a99221.mp3"
   },
   {
    "id": "p1202s1",
    "lesson": "2026-12-02",
    "text": "I ate a lot of yummy food.",
    "ko": "맛있는 거 많이 먹었어요.",
-   "url": "phone/mdf2ec50556b.mp3",
-   "pri": true
+   "url": "phone/mdf2ec50556b.mp3"
   },
   {
    "id": "p1202s2",
    "lesson": "2026-12-02",
    "text": "Do you want to come to Jeju?",
    "ko": "선생님도 제주도에 오고 싶어요?",
-   "url": "phone/meda9a3c639f.mp3",
-   "pri": true
+   "url": "phone/meda9a3c639f.mp3"
   },
   {
    "id": "p1202s3",
    "lesson": "2026-12-02",
    "text": "Jeju is so pretty!",
    "ko": "제주도는 너무 예뻐요!",
-   "url": "phone/md048a96eb99.mp3",
-   "pri": true
+   "url": "phone/md048a96eb99.mp3"
   },
   {
    "id": "p1202s4",
    "lesson": "2026-12-02",
    "text": "I'm in Jeju now!",
    "ko": "지금 제주도에 있어요!",
-   "url": "phone/m0e680a9251b.mp3",
-   "pri": true
+   "url": "phone/m0e680a9251b.mp3"
   },
   {
    "id": "p1202s5",
    "lesson": "2026-12-02",
    "text": "It's a family trip.",
    "ko": "가족 여행이에요.",
-   "url": "phone/m382b37ca3b9.mp3",
-   "pri": true
+   "url": "phone/m382b37ca3b9.mp3"
   },
   {
    "id": "p1202s6",
    "lesson": "2026-12-02",
    "text": "I came here by plane.",
    "ko": "비행기 타고 왔어요.",
-   "url": "phone/m6f319c96cbc.mp3",
-   "pri": true
+   "url": "phone/m6f319c96cbc.mp3"
   },
   {
    "id": "p1202s7",
    "lesson": "2026-12-02",
    "text": "I ate oranges.",
    "ko": "오렌지를 먹었어요.",
-   "url": "phone/mc32f40de6f6.mp3",
-   "pri": true
+   "url": "phone/mc32f40de6f6.mp3"
   },
   {
    "id": "p1202s8",
    "lesson": "2026-12-02",
    "text": "I'm sorry. I didn't do my homework today.",
    "ko": "미안해요. 오늘 숙제를 못 했어요.",
-   "url": "phone/m1ef7b95dbeb.mp3",
-   "pri": true
+   "url": "phone/m1ef7b95dbeb.mp3"
   },
   {
    "id": "p1202s9",
    "lesson": "2026-12-02",
    "text": "I'll do it tomorrow.",
    "ko": "내일 할게요.",
-   "url": "phone/m42d6e23ad36.mp3",
+   "url": "phone/m42d6e23ad36.mp3"
+  },
+  {
+   "id": "p1208s0",
+   "lesson": "2026-12-08",
+   "text": "It was fun.",
+   "ko": "재미있었어요.",
+   "url": "phone/ma42d2b4ce47.mp3",
    "pri": true
+  },
+  {
+   "id": "p1208s0a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s0",
+   "stage": 1,
+   "text": "It was boring.",
+   "ko": "지루했어요.",
+   "url": "phone/m17dbd76d6da.mp3"
+  },
+  {
+   "id": "p1208s0a1",
+   "lesson": "2026-12-08",
+   "base": "p1208s0",
+   "stage": 1,
+   "text": "It was okay.",
+   "ko": "그냥 그랬어요.",
+   "url": "phone/m23267801aa0.mp3"
+  },
+  {
+   "id": "p1208s0b0",
+   "lesson": "2026-12-08",
+   "base": "p1208s0",
+   "stage": 2,
+   "text": "School was fun.",
+   "ko": "학교는 재미있었어요.",
+   "url": "phone/mdfe557f1c37.mp3"
+  },
+  {
+   "id": "p1208s1",
+   "lesson": "2026-12-08",
+   "text": "I was tired.",
+   "ko": "피곤했어요.",
+   "url": "phone/m2d6d4d7606f.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s1a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s1",
+   "stage": 1,
+   "text": "I was busy.",
+   "ko": "바빴어요.",
+   "url": "phone/mda0a66b5493.mp3"
+  },
+  {
+   "id": "p1208s1a1",
+   "lesson": "2026-12-08",
+   "base": "p1208s1",
+   "stage": 1,
+   "text": "I was sad.",
+   "ko": "슬펐어요.",
+   "url": "phone/m4263cf184bd.mp3"
+  },
+  {
+   "id": "p1208s1b0",
+   "lesson": "2026-12-08",
+   "base": "p1208s1",
+   "stage": 2,
+   "text": "My brother was tired.",
+   "ko": "남동생이 피곤했어요.",
+   "url": "phone/m5c73fb26060.mp3"
+  },
+  {
+   "id": "p1208s2",
+   "lesson": "2026-12-08",
+   "text": "It's cold and sunny.",
+   "ko": "춥고 해가 쨍쨍해요.",
+   "url": "phone/m18b23c31091.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s2a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s2",
+   "stage": 1,
+   "text": "It's cold and windy.",
+   "ko": "춥고 바람이 불어요.",
+   "url": "phone/mf4c3958080c.mp3"
+  },
+  {
+   "id": "p1208s2a1",
+   "lesson": "2026-12-08",
+   "base": "p1208s2",
+   "stage": 1,
+   "text": "It's cold and cloudy.",
+   "ko": "춥고 흐려요.",
+   "url": "phone/ma8dc0135bf6.mp3"
+  },
+  {
+   "id": "p1208s2b0",
+   "lesson": "2026-12-08",
+   "base": "p1208s2",
+   "stage": 2,
+   "text": "Today is cold and sunny.",
+   "ko": "오늘은 춥고 해가 쨍쨍해요.",
+   "url": "phone/mcf0b6efa632.mp3"
+  },
+  {
+   "id": "p1208s3",
+   "lesson": "2026-12-08",
+   "text": "I had rice, soup and chicken.",
+   "ko": "밥이랑 국이랑 치킨을 먹었어요.",
+   "url": "phone/m30f21131d98.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s3a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s3",
+   "stage": 1,
+   "text": "I had rice, soup and fish.",
+   "ko": "밥이랑 국이랑 생선을 먹었어요.",
+   "url": "phone/m60a62fa9122.mp3"
+  },
+  {
+   "id": "p1208s3a1",
+   "lesson": "2026-12-08",
+   "base": "p1208s3",
+   "stage": 1,
+   "text": "I had rice, kimchi and eggs.",
+   "ko": "밥이랑 김치랑 달걀을 먹었어요.",
+   "url": "phone/mf8d33825e6b.mp3"
+  },
+  {
+   "id": "p1208s3b0",
+   "lesson": "2026-12-08",
+   "base": "p1208s3",
+   "stage": 2,
+   "text": "We had rice, soup and chicken.",
+   "ko": "우리는 밥이랑 국이랑 치킨을 먹었어요.",
+   "url": "phone/m6a132fc7e12.mp3"
+  },
+  {
+   "id": "p1208s4",
+   "lesson": "2026-12-08",
+   "text": "I went to school and I read a book.",
+   "ko": "학교에 가서 책을 읽었어요.",
+   "url": "phone/m8bf5c0e4f4c.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s4a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s4",
+   "stage": 1,
+   "text": "I went to school and I played with my friends.",
+   "ko": "학교에 가서 친구들이랑 놀았어요.",
+   "url": "phone/m92183f9546d.mp3"
+  },
+  {
+   "id": "p1208s4a1",
+   "lesson": "2026-12-08",
+   "base": "p1208s4",
+   "stage": 1,
+   "text": "I went to the academy and I studied English.",
+   "ko": "학원에 가서 영어 공부를 했어요.",
+   "url": "phone/mbaf4345d69c.mp3"
+  },
+  {
+   "id": "p1208s4b0",
+   "lesson": "2026-12-08",
+   "base": "p1208s4",
+   "stage": 2,
+   "text": "My brother went to school.",
+   "ko": "남동생은 학교에 갔어요.",
+   "url": "phone/m63a47f12e3c.mp3"
+  },
+  {
+   "id": "p1208s5",
+   "lesson": "2026-12-08",
+   "text": "I don't know the English name.",
+   "ko": "영어 이름은 몰라요.",
+   "url": "phone/me2565dad8c5.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s6",
+   "lesson": "2026-12-08",
+   "text": "In Korean, it's bibimbap.",
+   "ko": "한국말로는 비빔밥이에요.",
+   "url": "phone/me2dd3352b4d.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s6a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s6",
+   "stage": 1,
+   "text": "In Korean, it's kimbap.",
+   "ko": "한국말로는 김밥이에요.",
+   "url": "phone/mf8629b0c08b.mp3"
+  },
+  {
+   "id": "p1208s7",
+   "lesson": "2026-12-08",
+   "text": "I think it's okay.",
+   "ko": "괜찮은 것 같아요.",
+   "url": "phone/md6986b6e32d.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s7a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s7",
+   "stage": 1,
+   "text": "I think it's pretty.",
+   "ko": "예쁜 것 같아요.",
+   "url": "phone/mdb17c124020.mp3"
+  },
+  {
+   "id": "p1208s8",
+   "lesson": "2026-12-08",
+   "text": "I had five classes today.",
+   "ko": "오늘 수업이 다섯 개 있었어요.",
+   "url": "phone/mb8e50d2ea7a.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s8a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s8",
+   "stage": 1,
+   "text": "I had four classes today.",
+   "ko": "오늘 수업이 네 개 있었어요.",
+   "url": "phone/md3e63878039.mp3"
+  },
+  {
+   "id": "p1208s9",
+   "lesson": "2026-12-08",
+   "text": "I stayed at home on the weekend.",
+   "ko": "주말에 집에 있었어요.",
+   "url": "phone/ma1d686919a5.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s9a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s9",
+   "stage": 1,
+   "text": "I stayed at home on Sunday.",
+   "ko": "일요일에 집에 있었어요.",
+   "url": "phone/mec749729687.mp3"
+  },
+  {
+   "id": "p1208s9b0",
+   "lesson": "2026-12-08",
+   "base": "p1208s9",
+   "stage": 2,
+   "text": "My family stayed at home.",
+   "ko": "우리 가족은 집에 있었어요.",
+   "url": "phone/md092b1bdb91.mp3"
+  },
+  {
+   "id": "p1208s10",
+   "lesson": "2026-12-08",
+   "text": "My mom gave me a badge.",
+   "ko": "엄마가 배지를 줬어요.",
+   "url": "phone/m6d48b0bac58.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s10a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s10",
+   "stage": 1,
+   "text": "My mom gave me a calendar.",
+   "ko": "엄마가 달력을 줬어요.",
+   "url": "phone/mfecfb6aed28.mp3"
+  },
+  {
+   "id": "p1208s10b0",
+   "lesson": "2026-12-08",
+   "base": "p1208s10",
+   "stage": 2,
+   "text": "My dad gave me a present.",
+   "ko": "아빠가 선물을 줬어요.",
+   "url": "phone/ma82ba78ae3c.mp3"
+  },
+  {
+   "id": "p1208s11",
+   "lesson": "2026-12-08",
+   "text": "I must do my homework.",
+   "ko": "나는 숙제를 해야 해요.",
+   "url": "phone/mae3d482a2d4.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s11a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s11",
+   "stage": 1,
+   "text": "I must help my mom.",
+   "ko": "나는 엄마를 도와야 해요.",
+   "url": "phone/m361730545b5.mp3"
+  },
+  {
+   "id": "p1208s11a1",
+   "lesson": "2026-12-08",
+   "base": "p1208s11",
+   "stage": 1,
+   "text": "I must go to school.",
+   "ko": "나는 학교에 가야 해요.",
+   "url": "phone/m58a80ef2e7b.mp3"
+  },
+  {
+   "id": "p1208s12",
+   "lesson": "2026-12-08",
+   "text": "I have a window in my room.",
+   "ko": "내 방에는 창문이 있어요.",
+   "url": "phone/m7272652ec9e.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s12a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s12",
+   "stage": 1,
+   "text": "I have a desk in my room.",
+   "ko": "내 방에는 책상이 있어요.",
+   "url": "phone/mc0fb63e4578.mp3"
+  },
+  {
+   "id": "p1208s13",
+   "lesson": "2026-12-08",
+   "text": "I walk on the street every day.",
+   "ko": "나는 매일 길을 걸어요.",
+   "url": "phone/mda018a7dfd1.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s13a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s13",
+   "stage": 1,
+   "text": "I walk to school every day.",
+   "ko": "나는 매일 학교에 걸어가요.",
+   "url": "phone/m65bb46f8e78.mp3"
+  },
+  {
+   "id": "p1208s14",
+   "lesson": "2026-12-08",
+   "text": "Dinner will be ready soon.",
+   "ko": "저녁이 곧 준비될 거예요.",
+   "url": "phone/m6683246a624.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1208s14a0",
+   "lesson": "2026-12-08",
+   "base": "p1208s14",
+   "stage": 1,
+   "text": "Breakfast will be ready soon.",
+   "ko": "아침이 곧 준비될 거예요.",
+   "url": "phone/m4b9b36440be.mp3"
+  },
+  {
+   "id": "p1201s0",
+   "lesson": "2026-12-01",
+   "text": "My dad bought a book.",
+   "ko": "아빠가 책을 샀어요.",
+   "url": "phone/mf8cc08cd316.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1201s0a0",
+   "lesson": "2026-12-01",
+   "base": "p1201s0",
+   "stage": 1,
+   "text": "My dad bought a cake.",
+   "ko": "아빠가 케이크를 샀어요.",
+   "url": "phone/m135d9bbaecc.mp3"
+  },
+  {
+   "id": "p1201s0b0",
+   "lesson": "2026-12-01",
+   "base": "p1201s0",
+   "stage": 2,
+   "text": "My mom bought a book.",
+   "ko": "엄마가 책을 샀어요.",
+   "url": "phone/m72bb2312a73.mp3"
+  },
+  {
+   "id": "p1201s1",
+   "lesson": "2026-12-01",
+   "text": "I don't like sweets.",
+   "ko": "나는 단 것을 안 좋아해요.",
+   "url": "phone/mf165d728a3a.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1201s1a0",
+   "lesson": "2026-12-01",
+   "base": "p1201s1",
+   "stage": 1,
+   "text": "I don't like mango.",
+   "ko": "나는 망고를 안 좋아해요.",
+   "url": "phone/md4af3e287af.mp3"
+  },
+  {
+   "id": "p1201s2",
+   "lesson": "2026-12-01",
+   "text": "It is red outside and white inside.",
+   "ko": "겉은 빨갛고 속은 하얘요.",
+   "url": "phone/m925d796fdbe.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1201s2a0",
+   "lesson": "2026-12-01",
+   "base": "p1201s2",
+   "stage": 1,
+   "text": "It is brown outside and green inside.",
+   "ko": "겉은 갈색이고 속은 초록색이에요.",
+   "url": "phone/m5f3dfe641b3.mp3"
+  },
+  {
+   "id": "p1201s3",
+   "lesson": "2026-12-01",
+   "text": "I had fried chicken for dinner.",
+   "ko": "저녁으로 치킨을 먹었어요.",
+   "url": "phone/maf48782b6a3.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1201s3a0",
+   "lesson": "2026-12-01",
+   "base": "p1201s3",
+   "stage": 1,
+   "text": "I had noodles for dinner.",
+   "ko": "저녁으로 국수를 먹었어요.",
+   "url": "phone/m28142c2a3a8.mp3"
   }
  ],
  "talks": [
@@ -2206,8 +2606,7 @@
      "ko": "나는 가족이랑 파티를 했어요",
      "url": "phone/80d631f9e6e3.mp3"
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1117s0q",
@@ -2367,8 +2766,7 @@
      "ko": "정말 재미있었어요!",
      "url": "phone/f87b282e66d5.mp3"
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1117t1",
@@ -2384,8 +2782,7 @@
      "ko": "응, 재미있었어요!",
      "url": "phone/f9f655fa0806.mp3"
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1117t2",
@@ -2401,8 +2798,7 @@
      "ko": "아니요, 두근두근 갔어요",
      "url": "phone/2e7f5a789d95.mp3"
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1117t3",
@@ -2418,8 +2814,7 @@
      "ko": "저녁으로 국수를 먹었어요",
      "url": "phone/9b1fb1221089.mp3"
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1117t4",
@@ -2435,8 +2830,7 @@
      "ko": "우리 냉장고는 하얀색이에요",
      "url": "phone/4f97f42b86a8.mp3"
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1117t5",
@@ -2452,8 +2846,7 @@
      "ko": "오늘 체육 했어요",
      "url": "phone/d89688932929.mp3"
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1117t6",
@@ -2469,8 +2862,7 @@
      "ko": "네, 냉장고가 두 개 있어요",
      "url": "phone/fa9acd89136c.mp3"
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1117t7",
@@ -2486,8 +2878,7 @@
      "ko": "엄마가 김치를 만들어요",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1117t8",
@@ -2503,8 +2894,7 @@
      "ko": "그것도 하얀색이에요",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1117t9",
@@ -2520,8 +2910,7 @@
      "ko": "아니요, 귀여워요!",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1118s0q",
@@ -2681,8 +3070,7 @@
      "ko": "좋았어요. AI 수업을 했어요",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1118t1",
@@ -2698,8 +3086,7 @@
      "ko": "다리 아래에 있어요",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1118t2",
@@ -2715,8 +3102,7 @@
      "ko": "네, 이야기가 좋았어요",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1118t3",
@@ -2732,8 +3118,7 @@
      "ko": "염소들을 먹고 싶어 해요",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1118t4",
@@ -2749,8 +3134,7 @@
      "ko": "아주 큰 염소가 트롤을 쳐요",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1124s0q",
@@ -2910,8 +3294,7 @@
      "ko": "보라색이요",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1124t1",
@@ -2927,8 +3310,7 @@
      "ko": "정말 추워요",
      "url": "phone/c318e6a9526e.mp3"
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1124t2",
@@ -2944,8 +3326,7 @@
      "ko": "네, 제주도 좋아요",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1124t3",
@@ -2961,8 +3342,7 @@
      "ko": "아니요, 책이 없어요",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1124t4",
@@ -2978,8 +3358,7 @@
      "ko": "문어예요!",
      "url": null
     }
-   ],
-   "pri": true
+   ]
   },
   {
    "id": "p1124t5",
@@ -2995,8 +3374,362 @@
      "ko": "아니요, 무서워요!",
      "url": null
     }
-   ],
-   "pri": true
+   ]
+  },
+  {
+   "id": "p1208s0q",
+   "lesson": "2026-12-08",
+   "base": "p1208s0",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "How was today?",
+     "ko": "오늘 어땠어?",
+     "url": "phone/m6a9c0d667df.mp3"
+    },
+    {
+     "text": "It was fun.",
+     "ko": "재미있었어요.",
+     "url": "phone/ma42d2b4ce47.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208s1q",
+   "lesson": "2026-12-08",
+   "base": "p1208s1",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "How are you?",
+     "ko": "기분 어때?",
+     "url": "phone/mc8022df4942.mp3"
+    },
+    {
+     "text": "I'm tired.",
+     "ko": "피곤해요.",
+     "url": "phone/mc0bcab93b5f.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208s2q",
+   "lesson": "2026-12-08",
+   "base": "p1208s2",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "How is the weather today?",
+     "ko": "오늘 날씨 어때?",
+     "url": "phone/m8948ccf3480.mp3"
+    },
+    {
+     "text": "It's cold and sunny.",
+     "ko": "춥고 해가 쨍쨍해요.",
+     "url": "phone/m18b23c31091.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208s3q",
+   "lesson": "2026-12-08",
+   "base": "p1208s3",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What did you have for lunch?",
+     "ko": "점심에 뭐 먹었어?",
+     "url": "phone/m8c2f4dc926f.mp3"
+    },
+    {
+     "text": "I had rice, soup and chicken.",
+     "ko": "밥이랑 국이랑 치킨을 먹었어요.",
+     "url": "phone/m30f21131d98.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208s4q",
+   "lesson": "2026-12-08",
+   "base": "p1208s4",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What did you do today?",
+     "ko": "오늘 뭐 했어?",
+     "url": "phone/mb7807d0ae5a.mp3"
+    },
+    {
+     "text": "I went to school and I read a book.",
+     "ko": "학교에 가서 책을 읽었어요.",
+     "url": "phone/m8bf5c0e4f4c.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208s6q",
+   "lesson": "2026-12-08",
+   "base": "p1208s6",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What was your school lunch?",
+     "ko": "학교 점심 뭐였어?",
+     "url": "phone/m663b255fb71.mp3"
+    },
+    {
+     "text": "I don't know the English name. In Korean, it's bibimbap.",
+     "ko": "영어 이름은 몰라요. 한국말로는 비빔밥이에요.",
+     "url": "phone/me2efa2c4061.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208s7q",
+   "lesson": "2026-12-08",
+   "base": "p1208s7",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "Should I cut my hair?",
+     "ko": "나 머리 자를까?",
+     "url": "phone/m68697db0a86.mp3"
+    },
+    {
+     "text": "I think it's okay.",
+     "ko": "괜찮은 것 같아요.",
+     "url": "phone/md6986b6e32d.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208s8q",
+   "lesson": "2026-12-08",
+   "base": "p1208s8",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "How many classes did you have today?",
+     "ko": "오늘 수업 몇 개 했어?",
+     "url": "phone/mad7e233e44e.mp3"
+    },
+    {
+     "text": "I had five classes today.",
+     "ko": "오늘 수업이 다섯 개 있었어요.",
+     "url": "phone/mb8e50d2ea7a.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208s9q",
+   "lesson": "2026-12-08",
+   "base": "p1208s9",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What did you do on the weekend?",
+     "ko": "주말에 뭐 했어?",
+     "url": "phone/m48a0b074c06.mp3"
+    },
+    {
+     "text": "I stayed at home on the weekend.",
+     "ko": "주말에 집에 있었어요.",
+     "url": "phone/ma1d686919a5.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208s10q",
+   "lesson": "2026-12-08",
+   "base": "p1208s10",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "Who gave you the present?",
+     "ko": "그 선물 누가 줬어?",
+     "url": "phone/m74fbdba5c20.mp3"
+    },
+    {
+     "text": "My mom gave me the present.",
+     "ko": "엄마가 줬어요.",
+     "url": "phone/m587fc7b3eb1.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208s12q",
+   "lesson": "2026-12-08",
+   "base": "p1208s12",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What do you have in your room?",
+     "ko": "네 방에 뭐가 있어?",
+     "url": "phone/mdac7b417709.mp3"
+    },
+    {
+     "text": "I have a window in my room.",
+     "ko": "내 방에는 창문이 있어요.",
+     "url": "phone/m7272652ec9e.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208t0",
+   "lesson": "2026-12-08",
+   "pri": true,
+   "lines": [
+    {
+     "text": "What classes did you have today?",
+     "ko": "오늘 무슨 수업 했어?",
+     "url": "phone/m9a5aae8221e.mp3"
+    },
+    {
+     "text": "I had math, Korean, English and PE.",
+     "ko": "수학, 국어, 영어, 체육을 했어요.",
+     "url": "phone/m7fb51532fb1.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208t1",
+   "lesson": "2026-12-08",
+   "pri": true,
+   "lines": [
+    {
+     "text": "Do you have a question to ask me?",
+     "ko": "선생님한테 물어볼 거 있어?",
+     "url": "phone/m7e10aab576d.mp3"
+    },
+    {
+     "text": "Yes! What did you have for lunch?",
+     "ko": "네! 선생님은 점심 뭐 드셨어요?",
+     "url": "phone/m718f8771ade.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208t2",
+   "lesson": "2026-12-08",
+   "pri": true,
+   "lines": [
+    {
+     "text": "Who is your best friend?",
+     "ko": "제일 친한 친구가 누구야?",
+     "url": "phone/mf1f542441a2.mp3"
+    },
+    {
+     "text": "My best friend is in my class.",
+     "ko": "제일 친한 친구는 우리 반이에요.",
+     "url": "phone/m40d1ca48150.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1208t3",
+   "lesson": "2026-12-08",
+   "pri": true,
+   "lines": [
+    {
+     "text": "Where are Peter and Jane?",
+     "ko": "피터랑 제인은 어디 있어?",
+     "url": "phone/md2dfe1c45f5.mp3"
+    },
+    {
+     "text": "They are in the kitchen.",
+     "ko": "부엌에 있어요.",
+     "url": "phone/mdef16dc14b4.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1201s0q",
+   "lesson": "2026-12-01",
+   "base": "p1201s0",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What did your dad buy?",
+     "ko": "아빠가 뭘 샀어?",
+     "url": "phone/mfd3cc089ce8.mp3"
+    },
+    {
+     "text": "My dad bought a book.",
+     "ko": "아빠가 책을 샀어요.",
+     "url": "phone/mf8cc08cd316.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1201s1q",
+   "lesson": "2026-12-01",
+   "base": "p1201s1",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "Do you like candy?",
+     "ko": "사탕 좋아해?",
+     "url": "phone/md58bd882ace.mp3"
+    },
+    {
+     "text": "No, I don't like sweets.",
+     "ko": "아니요, 단 것을 안 좋아해요.",
+     "url": "phone/m1453bf28a76.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1201s2q",
+   "lesson": "2026-12-01",
+   "base": "p1201s2",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What color is a dragon fruit?",
+     "ko": "용과는 무슨 색이야?",
+     "url": "phone/md4847db7c94.mp3"
+    },
+    {
+     "text": "It is pink outside and white inside.",
+     "ko": "겉은 분홍색이고 속은 하얘요.",
+     "url": "phone/m0c6e152e679.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1201s3q",
+   "lesson": "2026-12-01",
+   "base": "p1201s3",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What did you have for dinner?",
+     "ko": "저녁에 뭐 먹었어?",
+     "url": "phone/m8c2a05d12a1.mp3"
+    },
+    {
+     "text": "I had fried chicken for dinner.",
+     "ko": "저녁으로 치킨을 먹었어요.",
+     "url": "phone/maf48782b6a3.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1201t0",
+   "lesson": "2026-12-01",
+   "pri": true,
+   "lines": [
+    {
+     "text": "Do you like mango?",
+     "ko": "망고 좋아해?",
+     "url": "phone/m2bb60426aa6.mp3"
+    },
+    {
+     "text": "No, I don't like mango.",
+     "ko": "아니요, 망고 안 좋아해요.",
+     "url": "phone/m3c99fa57c68.mp3"
+    }
+   ]
   }
  ],
  "tense": [
@@ -3504,6 +4237,234 @@
     "octopus"
    ],
    "url": null
+  },
+  {
+   "id": "pm35",
+   "lesson": "2026-12-08",
+   "text": "rice",
+   "ko": "밥",
+   "emoji": "🍚",
+   "near": [
+    "soup",
+    "noodles"
+   ],
+   "url": "phone/m21d66ab9c9a.mp3"
+  },
+  {
+   "id": "pm36",
+   "lesson": "2026-12-08",
+   "text": "soup",
+   "ko": "국",
+   "emoji": "🍲",
+   "near": [
+    "rice",
+    "fish"
+   ],
+   "url": "phone/mb7a576aa21c.mp3"
+  },
+  {
+   "id": "pm37",
+   "lesson": "2026-12-08",
+   "text": "kimchi",
+   "ko": "김치",
+   "emoji": "🥬",
+   "near": [
+    "vegetables",
+    "chicken"
+   ],
+   "url": "phone/m0f74c0a3f24.mp3"
+  },
+  {
+   "id": "pm38",
+   "lesson": "2026-12-08",
+   "text": "chicken",
+   "ko": "치킨",
+   "emoji": "🍗",
+   "near": [
+    "kimchi",
+    "fish"
+   ],
+   "url": "phone/md9cb5fdd4b0.mp3"
+  },
+  {
+   "id": "pm39",
+   "lesson": "2026-12-08",
+   "text": "noodles",
+   "ko": "국수",
+   "emoji": "🍜",
+   "near": [
+    "rice",
+    "soup"
+   ],
+   "url": "phone/mfa7acdaf06a.mp3"
+  },
+  {
+   "id": "pm40",
+   "lesson": "2026-12-08",
+   "text": "egg",
+   "ko": "달걀",
+   "emoji": "🥚",
+   "near": [
+    "fish",
+    "rice"
+   ],
+   "url": "phone/mc27dc5dce6a.mp3"
+  },
+  {
+   "id": "pm41",
+   "lesson": "2026-12-08",
+   "text": "vegetables",
+   "ko": "채소",
+   "emoji": "🥦",
+   "near": [
+    "kimchi",
+    "noodles"
+   ],
+   "url": "phone/m77fbe9a3b6b.mp3"
+  },
+  {
+   "id": "pm42",
+   "lesson": "2026-12-08",
+   "text": "boring",
+   "ko": "지루한",
+   "emoji": "🥱",
+   "near": [
+    "tired",
+    "busy"
+   ],
+   "url": "phone/m5f45b8cbb6a.mp3"
+  },
+  {
+   "id": "pm43",
+   "lesson": "2026-12-08",
+   "text": "tired",
+   "ko": "피곤한",
+   "emoji": "😪",
+   "near": [
+    "boring",
+    "sad"
+   ],
+   "url": "phone/mc7740888013.mp3"
+  },
+  {
+   "id": "pm44",
+   "lesson": "2026-12-08",
+   "text": "sad",
+   "ko": "슬픈",
+   "emoji": "😢",
+   "near": [
+    "tired",
+    "busy"
+   ],
+   "url": "phone/m5381676be58.mp3"
+  },
+  {
+   "id": "pm45",
+   "lesson": "2026-12-08",
+   "text": "busy",
+   "ko": "바쁜",
+   "emoji": "🏃",
+   "near": [
+    "boring",
+    "tired"
+   ],
+   "url": "phone/m0bcc626e02e.mp3"
+  },
+  {
+   "id": "pm46",
+   "lesson": "2026-12-08",
+   "text": "sunny",
+   "ko": "해가 쨍쨍한",
+   "emoji": "☀️",
+   "near": [
+    "cloudy",
+    "windy"
+   ],
+   "url": "phone/mb26d7faeeb3.mp3"
+  },
+  {
+   "id": "pm47",
+   "lesson": "2026-12-08",
+   "text": "cloudy",
+   "ko": "흐린",
+   "emoji": "☁️",
+   "near": [
+    "sunny",
+    "snowy"
+   ],
+   "url": "phone/m99493c6c082.mp3"
+  },
+  {
+   "id": "pm48",
+   "lesson": "2026-12-08",
+   "text": "windy",
+   "ko": "바람 부는",
+   "emoji": "🌬️",
+   "near": [
+    "cloudy",
+    "rainy"
+   ],
+   "url": "phone/m0a848cfc856.mp3"
+  },
+  {
+   "id": "pm49",
+   "lesson": "2026-12-08",
+   "text": "snowy",
+   "ko": "눈 오는",
+   "emoji": "❄️",
+   "near": [
+    "rainy",
+    "windy"
+   ],
+   "url": "phone/mbdb2dc333c1.mp3"
+  },
+  {
+   "id": "pm50",
+   "lesson": "2026-12-08",
+   "text": "rainy",
+   "ko": "비 오는",
+   "emoji": "🌧️",
+   "near": [
+    "snowy",
+    "sunny"
+   ],
+   "url": "phone/m64805c2f227.mp3"
+  },
+  {
+   "id": "pm51",
+   "lesson": "2026-12-08",
+   "text": "window",
+   "ko": "창문",
+   "emoji": "🪟",
+   "near": [
+    "chair",
+    "badge"
+   ],
+   "url": "phone/m2f0045b77ce.mp3"
+  },
+  {
+   "id": "pm52",
+   "lesson": "2026-12-08",
+   "text": "chair",
+   "ko": "의자",
+   "emoji": "🪑",
+   "near": [
+    "window",
+    "badge"
+   ],
+   "url": "phone/m98a88507add.mp3"
+  },
+  {
+   "id": "pm53",
+   "lesson": "2026-12-08",
+   "text": "badge",
+   "ko": "배지",
+   "emoji": "📛",
+   "near": [
+    "chair",
+    "window"
+   ],
+   "url": "phone/m4df9a2dd324.mp3"
   }
  ],
  "games": {
