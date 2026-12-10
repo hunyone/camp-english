@@ -561,7 +561,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/10-1"; // shown on home (under the chips) and in the parent screen
+const APPV="12/10-2"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -1104,7 +1104,7 @@ function bkUnits(){ const u=[]; BOOK.pages.forEach((pg,pk)=>{ const n=pg.lines.l
 function bkMig5(r){ if(r.u5) return; r.u5=1; const ud=r.u3||{}, ld={}; // half-page progress → 5-line pieces (a piece counts as done when all its lines were)
   bkUnitsHalf().forEach((x,i)=>{ if(ud[i]) for(let j=x.a;j<x.b;j++) ld[x.pk+":"+j]=ud[i]; });
   const nu={}; bkUnits().forEach((x,i)=>{ const ds=[]; for(let j=x.a;j<x.b;j++) ds.push(ld[x.pk+":"+j]); if(ds.every(Boolean)) nu[i]=ds.sort().pop(); }); r.u3=nu; save(); }
-const bkLine=k=>{ const [pk,i]=k.split(":").map(Number), l=BOOK.pages[pk].lines[i]; return {t:l.t,ko:l.ko||"",w:l.w,s:l.s,k}; };
+const bkLine=k=>{ const [pk,i]=k.split(":").map(Number), l=BOOK.pages[pk].lines[i]; return {t:l.t,ko:l.ko||"",w:l.w,s:l.s,k,c:l.c}; };
 const bkUnitLines=u=>BOOK.pages[u.pk].lines.slice(u.a,u.b).map((l,j)=>bkLine(u.pk+":"+(u.a+j)));
 function bk3Plan(r,today){ bkMig5(r); const U=bkUnits(), ud=r.u3||{}; let nu=U.findIndex((x,i)=>!ud[i]||ud[i]===today); if(nu<0) nu=U.length-1;
   let yu=-1; for(const i in ud){ if(+i!==nu&&ud[i]<today&&(yu<0||ud[i]>ud[yu]||ud[i]===ud[yu]&&+i>yu)) yu=+i; }
@@ -1128,7 +1128,7 @@ function wrQueue3(P){ const {U,nu,yu,old}=P.B3, nU=U[nu], pg=k=>BOOK_NW[k]?BOOK_
   return words.concat(SHADOW?[]:ol.length?[{k:"story",old:true,follow:true,pk:opk,page:BOOK.pages[opk].p,lines:ol}]:[],
     !SHADOW&&yu>=0?[{k:"story",again:true,follow:true,pk:U[yu].pk,page:BOOK.pages[U[yu].pk].p,lines:bkUnitLines(U[yu]),u:yu}]:[],
     // dad 2026-11-30: 🎭 role play removed; the picture talk only where a picture-talk half starts
-    [...(nU.first?[{k:"pic",pk:nU.pk,page:BOOK.pages[nU.pk].p,u:nu,talk:(BOOK.pages[nU.pk].talk||[])[nU.h]||""}]:[]),
+    [ // dad 2026-12-10: 🖼️ 그림 이야기 removed
      {k:"story",follow:true,nw:true,sh:SHADOW,pk:nU.pk,page:BOOK.pages[nU.pk].p,lines:bkUnitLines(nU),u:nu}]); }
 // dad 2026-11-22: the number on top counts 🔤 단어 as ONE card and 📖 읽기 as one card per 소분류 (same study, smaller number)
 const wrUnitIdx=q=>{ const u=[]; let n=-1, last=null; q.forEach(c=>{ const m=wrCatOf(c), key=m[0].includes("단어")?"단어":c.k==="story"?"s"+c.pk+(c.old?"o":c.again?"a":"n"):c.k==="pic"||c.k==="role"?c.k+c.u:m[1]; if(key!==last){ n++; last=key; } u.push(n); }); return u; };
@@ -1261,11 +1261,16 @@ async function wrMic(c){ if(c.st.listening||(c.st.fb&&!c.st.echo)||c.st.okLine) 
   render(); if(speechOK&&!r.aborted) setTimeout(()=>{ if(wrCur()===c&&!c.st.listening&&!document.hidden) wrMic(c); },700); }
 async function wrGrey(c){ const li=c.st.li, ws=c.lines[li].t.split(" "), G=c.st.green[li]; // read only the grey words to her, slowly, each one lit
   for(let i=0;i<ws.length;i++){ if(G[i]) continue; if(view!=="wr"||wrCur()!==c) return; wrLit(li,i); await wrSlow(ws[i].replace(/[^A-Za-z']/g,""),()=>wrLit(li,i)); await new Promise(r=>setTimeout(r,250)); } wrLit(li,-1); }
-async function wrLineStart(c){ if(c.sh){ const li=c.st.li, st=c.st, live=()=>view==="wr"&&wrCur()===c&&st.li===li, wait=ms=>new Promise(r=>setTimeout(r,ms));
-    stopAll(); st.hearing=true; st.sp=0; st.ck=-1; render(); const sg=await lineSegs(c.lines[li].t); if(!live()) return;
-    if(!sg||sg.ch.length<2){ await wrSlow(c.lines[li].t,()=>{}); if(!live()) return; await wait(500); st.sp=1; render(); await wrSlow(c.lines[li].t,()=>{}); if(!live()) return; await wait(700); }
-    else { // dad 2026-12-08: cut pieces sounded like other voices → the whole line plays as recorded, only the light moves chunk by chunk
-      await playLit(c,sg); if(!live()) return; await wait(600); if(!live()) return; st.sp=1; render(); await playLit(c,sg); if(!live()) return; await wait(800); }
+// dad 2026-12-10: ① whole line once (0.85 file, no moving light) → 2 s rest → ② chunk by chunk: chunk plays (yellow) → "서현이 차례" (green, time to say it) → ③ alone with mic
+function playClip(src){ return new Promise(res=>{ if(!src){ res(0); return; } const a=new Audio(src); audioCache.slow=a; let done=false; const fin=()=>{ if(done) return; done=true; res(isFinite(a.duration)?a.duration:0); }; a.onended=fin; a.onerror=fin; a.onpause=fin; a.play().catch(fin); setTimeout(fin,20000); }); }
+async function wrLineStart(c){ if(c.sh){ const li=c.st.li, st=c.st, L0=c.lines[li], live=()=>view==="wr"&&wrCur()===c&&st.li===li, wait=ms=>new Promise(r=>setTimeout(r,ms));
+    stopAll(); ++hiTok; st.hearing=true; st.sp=0; st.ck=-1; st.yt=false; render();
+    await playClip(slowSrc(L0.t)); if(!live()) return; await wait(2000); if(!live()) return;
+    const C=L0.c&&L0.c.length?L0.c:[{t:L0.t}];
+    st.sp=1; render(); await wait(700);
+    for(let k=0;k<C.length;k++){ if(!live()) return; st.ck=k; st.yt=false; render();
+      const d=await playClip(C[k].a?"data:audio/mpeg;base64,"+C[k].a:slowSrc(L0.t)); if(!live()) return;
+      st.yt=true; render(); await wait(Math.round((d||1.5)*2000)+1000); }
     if(!live()) return; st.sp=2; st.ck=-1; st.yt=false; st.hearing=false; render(); return wrMic(c); }
   if(c.follow){ const li=c.st.li; c.st.hearing=true; render(); await wrSlow(c.lines[li].t,i=>wrLit(li,i)); c.st.hearing=false; if(view!=="wr"||wrCur()!==c||c.st.li!==li) return; render(); } return wrMic(c); } // 따라 읽기: hear the line slowly first
 async function wrLineDone(c,helped){ const st=c.st; wrCombo(!helped&&!st.round); st.okLine=true; st.helped=helped; st.heard=""; render();
@@ -1300,7 +1305,7 @@ const ul=(w,snd)=>{ const parts=snd.split("_"); if(parts.length===2){ const re=n
 const goodMsg=st=>st.helped?"잘했어요! 같이 들어 봐요 🔊":"딩동댕! 💖";
 const lnWin=(n,li)=>{ const a=Math.max(0,Math.min(li-1,n-4)); return [a,a+4]; }; // dad 2026-11-23: whole-page text → show 4 lines around the current one (no scrolling)
 function shHTML(c){ const st=c.st, [wa,wb]=lnWin(c.lines.length,st.fb?c.lines.length-1:st.li); return `<div class="rl sh ${c.lines.length>2?"many":""}">${c.lines.map((l,li)=>{ if(li<wa||li>=wb) return ""; const cur=!st.fb&&li===st.li, past=st.fb||li<st.li;
-  return `${cur&&l.ko?`<div class="slko">${h(l.ko)}</div>`:""}<div class="sl ${cur?"on":past?"ok":""}" ${!past&&!cur?'style="opacity:.25"':""}><b>${chunks(l.t).map((x,k)=>`<span class="ck ${cur&&st.ck===k?(st.yt?"you":"on"):""}">${h(x)}</span>`).join('<span class="cs"> / </span>')}</b>${past?"<i>✔</i>":""}</div>`; }).join("")}</div>`; }
+  return `${cur&&l.ko?`<div class="slko">${h(l.ko)}</div>`:""}<div class="sl ${cur?"on":past?"ok":""}" ${!past&&!cur?'style="opacity:.25"':""}><b>${(l.c&&l.c.length?l.c.map(z=>z.t):chunks(l.t)).map((x,k)=>`<span class="ck ${cur&&st.ck===k?(st.yt?"you":"on"):""}">${h(x)}</span>`).join('<span class="cs"> / </span>')}</b>${past?"<i>✔</i>":""}</div>`; }).join("")}</div>`; }
 function rlHTML(c){ if(c.sh) return shHTML(c); const st=c.st, [wa,wb]=lnWin(c.lines.length,st.fb?c.lines.length-1:st.li); return `<div class="rl ${c.lines.length>2?"many":""}">${c.lines.map((l,li)=>{ if(li<wa||li>=wb) return ""; const cur=!st.fb&&li===st.li, past=st.fb||li<st.li, G=st.green[li];
   return `${cur&&c.k==="story"&&l.ko?`<div class="slko">${h(l.ko)}</div>`:""}<div class="sl ${cur?"on":past?"ok":""}" ${!past&&!cur?'style="opacity:.25"':""}><b>${l.t.split(" ").map((w,i)=>`<span class="wd${l.hide&&!past&&!st.okLine&&!(st.rev&&st.rev[li])?" hid":""}" data-l="${li}" data-i="${i}">${h(w)}</span>`).join(" ")}</b>${past?"<i>✔</i>":""}</div>`; }).join("")}</div>`; }
 function wrBody(c){ const st=c.st, P=W.P, part=["intro","listen","say"].includes(c.k)?`<span class="tag">🔤 단어</span>`:`<span class="tag talk">📖 읽기</span>`;
@@ -1330,7 +1335,7 @@ function wrBody(c){ const st=c.st, P=W.P, part=["intro","listen","say"].includes
     const inner=`<div class="ko big rlmsg">${h(msg)}</div><div class="rl role many">${rows}</div>${st.fb?"":wrMicHTML(c,"")}<div class="btns"><button class="big ${st.fb?"next":"skip"}" data-w="${st.fb?"skip":"rnext"}">${st.fb?"끝! ✨":"다음 →"}</button></div>`;
     return `<div class="tags">${part}<span class="tag rev">🎭 역할 놀이 · 그림책 ${c.page}쪽</span></div><div class="storybox"><img src="${pg.img}" alt=""><div class="story">${inner}</div></div>`; }
   if(isRL(c)){ const li=Math.min(st.li,c.lines.length-1), story=c.k==="story", pg=story&&BOOK&&BOOK.pages&&BOOK.pages[c.pk];
-    const msg=st.fb?"다 읽었어요! 🎉":c.sh&&!st.okLine&&!st.round?["① 👂 잘 들어 봐요 (불빛 따라 쉬어요)","② 🗣️ 소리랑 같이 말해요!","③ 🤫 이제 혼자 말해 봐요!"][st.sp||0]:st.okLine?(st.helped?"괜찮아요, 같이 들어 봐요 🔊":goodMsg(st)):st.round>0?"한 번 더 듣고 따라 읽어 봐요!":c.follow?(st.hearing?"👂 잘 들어 봐요":c.lines[li].hide&&!(st.rev&&st.rev[li])?"🙈 글자 없이 따라 말해 봐요!":"🗣️ 이제 따라 읽어 봐요!"):c.alone?"🤫 이번엔 혼자 읽어 봐요!":"🤫 듣기 전에 먼저 혼자 읽어 봐요!";
+    const msg=st.fb?"다 읽었어요! 🎉":c.sh&&!st.okLine&&!st.round?(st.sp===1?(st.yt?"👉 서현이 차례! 따라 말해요":"② 🧩 조각조각 들어요"):["① 👂 통째로 잘 들어 봐요","","③ 🤫 이제 혼자 말해 봐요!"][st.sp||0]):st.okLine?(st.helped?"괜찮아요, 같이 들어 봐요 🔊":goodMsg(st)):st.round>0?"한 번 더 듣고 따라 읽어 봐요!":c.follow?(st.hearing?"👂 잘 들어 봐요":c.lines[li].hide&&!(st.rev&&st.rev[li])?"🙈 글자 없이 따라 말해 봐요!":"🗣️ 이제 따라 읽어 봐요!"):c.alone?"🤫 이번엔 혼자 읽어 봐요!":"🤫 듣기 전에 먼저 혼자 읽어 봐요!";
     const inner=`<div class="ko big rlmsg">${msg}</div>${rlHTML(c)}${story?"":`<div class="ko rlko">${h(c.lines[li].ko||"")}</div>`}${st.fb||st.okLine||st.hearing?"":wrMicHTML(c,"")}
       <div class="btns">${st.fb?"":`<button class="big soft" data-w="grey">🐢 다시 듣기</button>`}<button class="big ${st.fb?"next":"skip"}" data-w="${st.fb?"skip":"line"}">${st.fb?"끝! ✨":"다음 →"}</button></div>`;
     return `<div class="tags">${part}<span class="tag rev">${story?`📚 그림책 ${c.page}쪽${c.old?(W.P.B3?" · 🔁 예전 문장 다시":" · 🔁 예전 쪽 다시"):c.again?(W.P.B3?" · 🔁 어제 문장 다시":" · 🔁 어제 쪽 다시"):(W.P.B3?" · ✨ 오늘의 새 문장":" · ✨ 오늘의 새 쪽")} · 따라 읽기`:"🤫 아는 문장 먼저 읽기"}</span></div>${pg?`<div class="storybox"><img src="${pg.img}" alt=""><div class="story">${inner}</div></div>`:inner}`; }
@@ -1367,7 +1372,7 @@ function wrPanel(){ const r=wrRec(), P=wrPlan(), pg=BOOK_NW[P.pk][0];
   return `<div class="panel"><h3>🔤 단어 + 📖 읽기 (말하기 20분 뒤 6분 → 하루 약 26분)</h3>
   <div class="field"><label for="wron">매일 미션에 넣기</label><select id="wron"><option value="1" ${wrOn()?"selected":""}>켜기</option><option value="0" ${wrOn()?"":"selected"}>끄기</option></select></div>
   <div class="note">${r.n}일 했어요 · 배운 단어 ${Object.keys(r.words).length}개 · 다음: 새 단어 ${P.words.map(x=>x.e+" "+h(x.w)).join(", ")}${P.rev.length?` · 복습 ${P.rev.map(x=>h(x.w)).join(", ")}`:""} · 소리 ${h(P.snd.snd)} · 그림책 ${pg}쪽 (예전 쪽 + 어제 쪽 + 새 쪽, 모두 따라 읽기)</div>
-  <div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.voice==="matilda"?" 🔊 Matilda 목소리 (12/1 새 파일)":" ⚠️ 12/1에 보낸 새 그림책 파일(picture-book-matilda.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요. 위 "📦 천일문 파일"에서 picture-book.json 을 골라 주세요. 없으면 그림책 읽기만 빠져요.`}</div>
+  <div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.ck===1210?" 🔊 12/10 새 파일 (덩어리 녹음 + 0.85 속도)":" ⚠️ 12/10에 보낸 새 그림책 파일(picture-book-1210.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요. 위 "📦 천일문 파일"에서 picture-book.json 을 골라 주세요. 없으면 그림책 읽기만 빠져요.`}</div>
   <div><button class="tbtn" id="wrgo" style="font-size:18px;padding:10px 18px">다음 단어·읽기 미리 해 보기 ▶</button> <span class="note">기록에 안 남아요</span></div></div>`; }
 
 // ---------- views ----------
@@ -2334,7 +2339,7 @@ function renderParent(){
   <div class="panel"><h3>오늘 공부</h3>
     <div class="tools">${S.offset?`<button class="tbtn" id="real">오늘로 돌아오기</button>`:""}${confirmToday?`<button class="tbtn warn" id="today0">정말 오늘 공부를 지울까요?</button><button class="tbtn" id="today0no">취소</button>`:`<button class="tbtn" id="today0ask">오늘 공부 처음부터</button>`}${PREVIEW?"":`<button class="tbtn" id="pvgo">▶ 내일 미션 미리 해보기</button>`}</div>
     <div class="note">${syncState} · 앱 버전 ${APPV} · 전화영어 문장 ${PHONE.length}개 · 🎁 보너스 오늘 ${(()=>{ const k=bonusKind(today), m=S[k]&&S[k][today]; return (k==="ld"?"🪜 사다리 퀴즈 ":"🧩 낱말퀴즈 ")+(m&&m.done?"다 풀었어요 ✅":m?"하는 중":"아직"); })()}${S.offset?` · 지금 보는 날짜 ${today} (실제보다 ${S.offset}일 뒤)`:""}</div></div>
-  <div class="panel"><h3>📦 천일문 파일</h3><div class="note">지금 파일: ${MAXW}주차까지 들어 있어요. 새 파일을 받으면 여기서 골라 주세요 (공부 기록은 그대로예요). 그림책 파일(picture-book.json)도 여기서 골라요.</div><div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.voice==="matilda"?" 🔊 Matilda 목소리 (12/1 새 파일)":" ⚠️ 12/1에 보낸 새 그림책 파일(picture-book-matilda.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요.`}</div><label class="tbtn" style="cursor:pointer;display:inline-block">새 천일문 파일 고르기<input id="packin2" type="file" hidden></label><span id="packmsg" class="note"></span></div>
+  <div class="panel"><h3>📦 천일문 파일</h3><div class="note">지금 파일: ${MAXW}주차까지 들어 있어요. 새 파일을 받으면 여기서 골라 주세요 (공부 기록은 그대로예요). 그림책 파일(picture-book.json)도 여기서 골라요.</div><div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.ck===1210?" 🔊 12/10 새 파일 (덩어리 녹음 + 0.85 속도)":" ⚠️ 12/10에 보낸 새 그림책 파일(picture-book-1210.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요.`}</div><label class="tbtn" style="cursor:pointer;display:inline-block">새 천일문 파일 고르기<input id="packin2" type="file" hidden></label><span id="packmsg" class="note"></span></div>
   <div class="panel"><h3>📋 카드 순서 (대분류 › 중분류 › 소분류 › 문장)</h3><div id="ctbl">${cardTables()}</div></div>
   <div class="panel"><h3>📘 천일문 전체 문장</h3>${allBook()}</div>
   <div class="panel"><h3>자주 틀리는 문장 <span class="note">요즘 틀린 문장이 먼저, 그다음 많이 틀린 순서 (최대 8개)</span></h3><div class="list">${weak.length?weak.map(row).join(""):`<div class="note">아직 틀린 문장이 없어요.</div>`}</div></div>
