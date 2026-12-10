@@ -561,7 +561,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/10-3"; // shown on home (under the chips) and in the parent screen
+const APPV="12/11-1"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -704,6 +704,8 @@ let MATCHYN=null;
 // and a tip shows the sentence the app was teaching. ALSO = by hand; alsoOf adds "It's cold in Korea." → "Korea is cold." style ones.
 const ALSO={"It is mine.": ["This is mine.", "That is mine."], "I want some water.": ["I want to drink water."], "I want some sleep.": ["I want to sleep."], "I need some sleep.": ["I need to sleep."], "I can't hear you.": ["I can't hear."], "Can I help you?": ["Do you need help?", "May I help you?"], "Can I go to the bathroom?": ["May I go to the bathroom?", "Can I go to the restroom?"], "I'll take this one.": ["I want this one."], "I went to the playground.": ["I went to a playground."], "It was cold this morning.": ["This morning was cold."], "It was hot today.": ["Today was hot."], "It was rainy today.": ["Today was rainy."], "It was sunny today.": ["Today was sunny."], "I had cake.": ["I ate cake."], "I have a new room.": ["I got a new room."], "My mom gave me a present.": ["Mom gave me a present.", "My mom gave me a gift."], "I didn't have time to eat cake.": ["I had no time to eat cake."], "I had a party with my family.": ["I had a family party."], "It's very cold in Korea.": ["Korea is very cold.", "Korea is so cold."], "It's very cold today.": ["Today is very cold."], "It's very cold outside.": ["Outside is very cold."], "It's very hot in summer.": ["Summer is very hot."], "I take a bus.": ["I ride a bus.", "I take the bus."], "It takes a long time.": ["It takes long."], "My fridge is white.": ["Our fridge is white."], "My fridge is silver.": ["Our fridge is silver."], "My fridge is big.": ["Our fridge is big."], "My fridge is full.": ["Our fridge is full."], "I like your hairband.": ["Your hairband is pretty.", "Your hairband is so pretty."], "They want to eat the grass.": ["The goats want to eat the grass.", "The goats want to eat grass."], "Free time is very short.": ["Break time is very short.", "Recess is very short."], "My dog can't swim.": ["Our dog can't swim."], "I like story books.": ["I like storybooks."], "My favorite color is purple.": ["Purple is my favorite color.", "I like purple the most."], "There is a big mountain on Jeju Island.": ["Jeju Island has a big mountain."], "There is a big beach on Jeju Island.": ["Jeju Island has a big beach."], "There is a nice hotel on Jeju Island.": ["Jeju Island has a nice hotel."], "There is a big park in my town.": ["There is a big park in our town.", "My town has a big park."], "There is a big tree in my school.": ["There is a big tree in our school.", "My school has a big tree."], "There are no people on the island.": ["Nobody is on the island.", "No people are on the island.", "The island has no people."], "There are no houses on the island.": ["The island has no houses."], "There are no trees on the island.": ["The island has no trees."], "There are no cars on the island.": ["The island has no cars."], "I don't have my book.": ["I don't have a book.", "I have no book."], "This is a pet shop.": ["Here is a pet shop.", "It is a pet shop."], "The weather is so nice in Jeju!": ["Jeju weather is so nice.", "It's so nice in Jeju.", "The weather in Jeju is so nice."], "I ate a lot of yummy food.": ["I ate lots of yummy food."], "I'm in Jeju now!": ["Now I'm in Jeju."], "I came here by plane.": ["I came by plane.", "I took a plane here."], "I'm sorry. I didn't do my homework today.": ["Sorry. I didn't do my homework today.", "I'm sorry. I couldn't do my homework today.", "I'm sorry. I didn't do my homework."]};
 function alsoOf(t){ const out=[...(ALSO[t]||[])]; let m;
+  // dad 2026-12-10: "This is ~" / "That is ~" may be said with It is, "Is this ~?" with Is it
+  if((m=String(t).match(/^(?:This|That)(?: is|'s) (.+)$/))) out.push("It is "+m[1]); if((m=String(t).match(/^Is (?:this|that) (.+)$/))) out.push("Is it "+m[1]);
   if((m=String(t).match(/^It(?:'s| is| was) (.+) (in|on) ([A-Z][\w ]*?)([.!?])$/))) out.push(`${m[3]} ${/ was /.test(t)?"was":"is"} ${m[1]}.`);
   if((m=String(t).match(/^It(?:'s| is| was) (.+) (today|this morning|tonight|now)([.!?])$/))) out.push(`${m[2][0].toUpperCase()+m[2].slice(1)} ${/ was /.test(t)?"was":"is"} ${m[1]}.`);
   return out; }
@@ -910,7 +912,7 @@ function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv
   // reviews: sentences due again (missed ones first, then the oldest due)
   const due=PHONE.filter(i=>{ const s=S.items[i.id]; return s&&s.due<=today&&s.last!==today&&!out.nw.includes(i); })
     .sort((a,b)=>(S.items[b.id].recentWrong-S.items[a.id].recentWrong)||(S.items[a.id].due<S.items[b.id].due?-1:1)||byOld(a,b));
-  out.rv=due.slice(0,5); // dad 2026-12-07: 1.5×
+  out.rv=due.slice(0,4); // dad 2026-12-07: 1.5×; dad 2026-12-10: ×0.85 → 4
   // talk: one phone talk, not yesterday's
   const tks=PTALKS.filter(t=>{ if(t.base){ const b=byId[t.base]; if(!b||!S.items[b.id]) return false; } const s=S.talks[t.id]; return !s||s.last!==today&&s.last!==y; })
     .sort((a,b)=>{ const sa=S.talks[a.id], sb=S.talks[b.id], r=s=>!s?1:s.recentWrong>0?0:s.due<=today?1:2; return r(sa)-r(sb)||(((sa||{}).last||"")<((sb||{}).last||"")?-1:1); });
@@ -921,25 +923,25 @@ function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv
     const x=(k==="wm"?L0.filter(m=>S.items[m.id]&&S.items[m.id].due<=today):[]).concat(notRecent(L0,3))[0]; if(x) out.gm.push({type:"pick",kind:k,id:x.id,phone:true}); });
   const say=x=>({type:"say",id:x.id,fresh:!S.items[x.id],phone:true});
   const N=out.nw.map(say), R=out.rv.map(x=>({...say(x),fresh:false})), T=out.tk.map(t=>({type:"talk",id:t.id,phone:true})), G=out.gm;
-  const WC=notRecent(WW,2).map(x=>({type:"pick",kind:"ww",id:x.id,phone:true}));
+  const WC=notRecent(WW,1).map(x=>({type:"pick",kind:"ww",id:x.id,phone:true}));
   return [N[0],N[1],R[0],WC[0],T[0],N[2],R[1],G[0],R[2],R[3],WC[1],G[1],R[4]].filter(Boolean).concat(N.slice(3)); }
 const QRX=/^(Is|Are|Do|Does|Can|Was|Were|Will|Should|Did)\b/;
 function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.filter(i=>i.src==="book"&&i.week===w);
   const news=book.filter(i=>!S.items[i.id]).slice(0,NEW_BOOK);
   const met=b=>S.items[b.id]&&S.items[b.id].first<today;
   // reviews: next day / ~3 days / ~7 days, a different shape each time
-  const rv=dueBook(w).filter(i=>!news.includes(i)).sort((a,b)=>(S.items[b.id].recentWrong-S.items[a.id].recentWrong)||(S.items[a.id].due<S.items[b.id].due?-1:1)||byOld(a,b)).slice(0,6) // dad 2026-12-07: 1.5× (4 → 6)
+  const rv=dueBook(w).filter(i=>!news.includes(i)).sort((a,b)=>(S.items[b.id].recentWrong-S.items[a.id].recentWrong)||(S.items[a.id].due<S.items[b.id].due?-1:1)||byOld(a,b)).slice(0,5) // dad 2026-12-07: 1.5× (4 → 6); dad 2026-12-10: ×0.85 → 5
     .map(i=>({type:"say",id:i.id,fresh:false,due:true,fmt:revFmt(i.id)}));
   // 바꿔 말하기: one changed sentence (question / not / he-she) of a sentence met before today
   // dad 2026-12-08: 1 → 3 a day (질문+대답 / 부정 / he·she), this & last week first, then ones never shown from older weeks
   const kinds=[QRX,/n't |\bnot\b/,/^(He|She)\b/], k0=dayNo()%3;
   const dr0=ITEMS.filter(d=>d.src==="drill"&&byId[d.base]&&byId[d.base].src==="book"&&met(byId[d.base])&&!S.items[d.id]);
   const dr=dr0.filter(d=>byId[d.base].week>=Math.max(1,w-1)).concat(dr0.filter(d=>byId[d.base].week<Math.max(1,w-1)));
-  const pk=[]; [0,1,2].forEach(j=>{ const d=dr.find(x=>kinds[(k0+j)%3].test(x.text)&&!pk.includes(x)); if(d) pk.push(d); });
-  dr.forEach(d=>{ if(pk.length<3&&!pk.includes(d)) pk.push(d); });
+  const pk=[]; [0,1].forEach(j=>{ const d=dr.find(x=>kinds[(k0+j)%3].test(x.text)&&!pk.includes(x)); if(d) pk.push(d); });
+  dr.forEach(d=>{ if(pk.length<2&&!pk.includes(d)) pk.push(d); }); // dad 2026-12-10: 3 → 2
   const TF=pk.map(d=>({type:"say",id:d.id,fresh:true,fmt:"tf"}));
   // older weeks (1 ~ last week): 2 sentences she hasn't said for longest, Korean only
-  const used=new Set(rv.map(c=>c.id)); const OLD=notRecent(ITEMS.filter(i=>i.src==="book"&&i.week<w&&S.items[i.id]&&!used.has(i.id)),3).map(i=>({type:"say",id:i.id,fresh:false,old:true,fmt:"ko"}));
+  const used=new Set(rv.map(c=>c.id)); const OLD=notRecent(ITEMS.filter(i=>i.src==="book"&&i.week<w&&S.items[i.id]&&!used.has(i.id)),2).map(i=>({type:"say",id:i.id,fresh:false,old:true,fmt:"ko"})); // dad 2026-12-10: 3 → 2
   // 누구일까 (he / she): 1
   const hsP=ITEMS.filter(i=>i.week<=w&&(i.who===HE||i.who===SHE)&&/^(he|she|is he|is she|does he|does she)\b/i.test(i.text)); const hsM=hsP.filter(i=>byId[i.base]&&S.items[i.base]);
   const WHO=notRecent(hsM.length>=3?hsM:hsP,1).map(i=>({type:"pick",kind:"hs",id:i.id}));
@@ -957,8 +959,9 @@ function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.fi
   const N=news.map(i=>({type:"say",id:i.id,fresh:true}));
   // dad 2026-11-30: feeling pictures, 2 a day once week 9's interesting/amazing/exciting have been met; after 6 right first tries in the 3-choice stage, 1 a day
   // dad 2026-12-07: too many → 1 every two days; one missed yesterday comes back today (instead of the day off)
+  const FEEL_PAUSE=true; // dad 2026-12-10: interesting/amazing/exciting picture game paused (still heard in 천일문 sentences)
   const fm=["w9s2","w9s3","w9s7"].some(id=>S.items[id]), fMiss=FEEL.filter(x=>{ const s=S.items[x.id]; return s&&s.last===y&&s.recentWrong===2; }), fYest=FEEL.some(x=>lastOf(x.id)===y);
-  const FL=!fm?[]:(fMiss.length?fMiss.slice(0,1):fYest?[]:notRecent(FEEL,1)).map(x=>({type:"pick",kind:"feel",id:x.id}));
+  const FL=FEEL_PAUSE||!fm?[]:(fMiss.length?fMiss.slice(0,1):fYest?[]:notRecent(FEEL,1)).map(x=>({type:"pick",kind:"feel",id:x.id}));
   return [GM[0],N[0],rv[0],FL[0],N[1],WHO[0],rv[1],N[2],TF[0],rv[2],GM[1],N[3],rv[3],TF[1],OLD[0],rv[4],OLD[1],TF[2],rv[5],OLD[2],TK2[0],TK2[1]].filter(Boolean); }
 // dad 2026-11-22: 대분류(주차) › 중분류(구역) › 소분류(카드 종류) — one name for every card
 const GAMENM={wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",ww:"갔어? 가고 싶어? (went·want)",feel:"어떤 기분일까? (interesting·exciting·amazing)",tt:"가까울까, 멀까?"};
@@ -1104,8 +1107,9 @@ function bkUnits(){ const u=[]; BOOK.pages.forEach((pg,pk)=>{ const n=pg.lines.l
 function bkMig5(r){ if(r.u5) return; r.u5=1; const ud=r.u3||{}, ld={}; // half-page progress → 5-line pieces (a piece counts as done when all its lines were)
   bkUnitsHalf().forEach((x,i)=>{ if(ud[i]) for(let j=x.a;j<x.b;j++) ld[x.pk+":"+j]=ud[i]; });
   const nu={}; bkUnits().forEach((x,i)=>{ const ds=[]; for(let j=x.a;j<x.b;j++) ds.push(ld[x.pk+":"+j]); if(ds.every(Boolean)) nu[i]=ds.sort().pop(); }); r.u3=nu; save(); }
-const bkLine=k=>{ const [pk,i]=k.split(":").map(Number), l=BOOK.pages[pk].lines[i]; return {t:l.t,ko:l.ko||"",w:l.w,s:l.s,k,c:l.c}; };
-const bkUnitLines=u=>BOOK.pages[u.pk].lines.slice(u.a,u.b).map((l,j)=>bkLine(u.pk+":"+(u.a+j)));
+const bkLine=k=>{ const [pk,i]=k.split(":").map(x=>parseInt(x,10)), l=BOOK.pages[pk].lines[i]; return {t:l.t,ko:l.ko||"",w:l.w,s:l.s,k,c:l.c}; };
+// dad 2026-12-10: long lines (9+ words) are read as shorter parts (l.p, own recordings), each part one line on the card
+const bkUnitLines=u=>BOOK.pages[u.pk].lines.slice(u.a,u.b).flatMap((l,j)=>{ const b=bkLine(u.pk+":"+(u.a+j)); return l.p&&l.p.length>1?l.p.map((q,i)=>({...b,t:q.t,c:q.c,k:b.k+"#"+i})):[b]; });
 function bk3Plan(r,today){ bkMig5(r); const U=bkUnits(), ud=r.u3||{}; let nu=U.findIndex((x,i)=>!ud[i]||ud[i]===today); if(nu<0) nu=U.length-1;
   let yu=-1; for(const i in ud){ if(+i!==nu&&ud[i]<today&&(yu<0||ud[i]>ud[yu]||ud[i]===ud[yu]&&+i>yu)) yu=+i; }
   let ok=r.op3&&r.op3.d===today?r.op3.keys:null;
@@ -1140,6 +1144,7 @@ function wrStart(daily){ const today=todayStr(), ws=S.wsess, again=daily&&ws&&ws
   W={off,q,i:i0,t0:Date.now(),tRead:0,wordSecs:0,daily:!!daily,P,base:daily&&S.spk&&S.spk.date===todayStr()?S.spk.secs*1000:0}; view="wr"; wrEnter(); render();
 }
 const wrCur=()=>W?W.q[W.i]:null;
+function bkDone(c){ if(W&&W.P.B3&&W.daily&&c.k==="story"&&c.u!==undefined&&!c.again){ const r=wrRec(); (r.u3||(r.u3={}))[c.u]=todayStr(); save(); } }
 const isRL=c=>c.k==="cold"||c.k==="story"; // read-a-line cards: she reads first, then each word turns green or stays grey
 const wtok=w=>w.toLowerCase().replace(/[^a-z']/g,"");
 // dad 2026-12-07: one word alone sounded wrong ("sun" → 순, "tea") and the mic missed it → she says the word inside its short sentence instead
@@ -1149,7 +1154,7 @@ function wrEnter(){ const c=wrCur(); if(!c) return; c.st={tries:0,heard:"",fb:nu
   if(c.k==="say"&&c.x.s){ c.st.phase=1; c.st.p1=true; }
   if(c.k==="listen"){ c.opts=shuffle(W.P.words); }
   if(isRL(c)){ if(c.k==="cold") c.lines=[{t:c.it.text,ko:c.it.ko||""}]; c.st.green=c.lines.map(l=>l.t.split(" ").map(()=>false)); }
-  if(W.P.B3&&W.daily&&(c.k==="story"||c.k==="pic"||c.k==="role")){ const r=wrRec(), t=todayStr(); if(c.u!==undefined&&!c.again) (r.u3||(r.u3={}))[c.u]=t; if(c.old) r.op3={d:t,keys:c.lines.map(l=>l.k)}; save(); }
+  if(W.P.B3&&W.daily&&(c.k==="story"||c.k==="pic"||c.k==="role")){ const r=wrRec(), t=todayStr(); if(c.u!==undefined&&!c.again&&c.k!=="story") (r.u3||(r.u3={}))[c.u]=t; /* dad 2026-12-10: a story piece counts only when its last line is done (bkDone) */ if(c.old) r.op3={d:t,keys:c.lines.map(l=>l.k)}; save(); }
   else if(c.k==="story"&&!c.again&&!c.old&&W.daily){ wrPages(wrRec())[c.pk]=todayStr(); save(); }
   if(c.k==="role") c.ra=roleAssign(c.lines);
   if(c.k==="story"&&W.P.B3){ const ln=wrRec().ln3||{}; c.lines.forEach(l=>{ l.hide=!c.nw&&l.k&&(ln[l.k]||{}).s>=2; }); c.st.rev={}; }
@@ -1160,7 +1165,7 @@ const wrSay=(t,key)=>playSrc(key||("wr:"+t),null,t);
 // dad 2026-11-22: 천천히 듣기 was silent (tablet voice). Now a slow recording: the book's own line (picture-book.json), a 천일문 clip, or a slow single word
 function slowSrc(text){ const ws=text.split(" ");
   if(ws.length===1){ const k="~"+text.replace(/[^A-Za-z']/g,"").replace(/^'|'$/g,"").toLowerCase(); return TTSX[k]||TTSX[text.replace(/[^A-Za-z' ]/g,"")]||null; }
-  if(BOOK&&BOOK.pages) for(const pg of BOOK.pages) for(const l of (pg.lines||[])) if(l.t===text&&l.a) return "data:audio/mpeg;base64,"+l.a;
+  if(BOOK&&BOOK.pages) for(const pg of BOOK.pages) for(const l of (pg.lines||[])){ if(l.t===text&&l.a) return "data:audio/mpeg;base64,"+l.a; if(l.p) for(const q of l.p) if(q.t===text&&q.a) return "data:audio/mpeg;base64,"+q.a; }
   const it=ITEMS.find(i=>i.text===text&&i.src_audio); if(it) return it.src_audio; return TTSX[text]||null; }
 // dad 2026-11-23: the yellow word jumped around when paging with ← → → a stale clip can no longer light the new card, and the light waits for the clip's real length
 let hiTok=0;
@@ -1277,7 +1282,7 @@ async function wrLineDone(c,helped){ const st=c.st; wrCombo(!helped&&!st.round);
   const li=st.li; if(c.k==="cold"&&!helped) await playItem(c.it); else if(!c.follow||helped) await wrSlow(c.lines[li].t,i=>wrLit(li,i)); if(view!=="wr"||wrCur()!==c) return;
   await new Promise(r=>setTimeout(r,400)); st.okLine=false; st.helped=false; st.round=0; st.tries=0;
   if(st.li<c.lines.length-1){ st.li++; render(); return wrLineStart(c); }
-  st.fb="good"; render(); if(c.k==="cold"||c.follow) wrNext(c,900); }
+  st.fb="good"; bkDone(c); render(); if(c.k==="cold"||c.follow) wrNext(c,900); }
 async function wrGood(c){ const st=c.st; if(!st.echo&&!(c.k==="say"&&st.phase&&!st.p1)) wrCombo(!st.helped&&!st.tries&&!st.showAns); st.tries=0; st.heard=""; st.empty=0;
   if(st.echo){ st.echoOk=true; render(); await wrSay(wrTarget(c)); return wrNext(c,600); }
   if(c.k==="say"&&!st.phase&&c.rev){ st.fb="good"; render(); await wrSay(c.x.w); if(wrCur()!==c) return; st.phase=1; st.fb=null; st.helped=false; render(); return wrMic(c); } // review: say the sentence alone first
@@ -1358,7 +1363,7 @@ function renderWR(){ const c=wrCur(), pct=Math.round((W.off+W.i)/(W.off+W.q.leng
     if(a==="skip") return wrAdvance();
     if(a==="hear") return wrSay(c.x.w);
     if(a==="rnext") return roleNext(c);
-    if(a==="line"){ stopAll(); if(curRec) curRec.stop(); c.st.listening=false; c.st.okLine=false; c.st.round=0; if(c.st.li<c.lines.length-1){ c.st.li++; render(); return wrLineStart(c); } c.st.fb="good"; render(); if(c.k==="cold") wrNext(c,600); return; }
+    if(a==="line"){ stopAll(); if(curRec) curRec.stop(); c.st.listening=false; c.st.okLine=false; c.st.round=0; if(c.st.li<c.lines.length-1){ c.st.li++; render(); return wrLineStart(c); } c.st.fb="good"; bkDone(c); render(); if(c.k==="cold") wrNext(c,600); return; }
     if(a==="grey"){ if(curRec) curRec.stop(); c.st.listening=false; if(c.sh){ c.st.okLine=false; c.st.round=0; return wrLineStart(c); } render(); { const li=c.st.li; await wrSlow(c.lines[li].t,i=>wrLit(li,i)); } if(wrCur()===c&&!c.st.fb&&speechOK) wrMic(c); return; }
     if(a==="ans"){ stopAll(); c.st.listening=false; c.st.showAns=true; render(); await wrSay(wrTarget(c)); if(wrCur()===c&&!c.st.fb&&speechOK) wrMic(c); }
   });
@@ -1372,7 +1377,7 @@ function wrPanel(){ const r=wrRec(), P=wrPlan(), pg=BOOK_NW[P.pk][0];
   return `<div class="panel"><h3>🔤 단어 + 📖 읽기 (말하기 20분 뒤 6분 → 하루 약 26분)</h3>
   <div class="field"><label for="wron">매일 미션에 넣기</label><select id="wron"><option value="1" ${wrOn()?"selected":""}>켜기</option><option value="0" ${wrOn()?"":"selected"}>끄기</option></select></div>
   <div class="note">${r.n}일 했어요 · 배운 단어 ${Object.keys(r.words).length}개 · 다음: 새 단어 ${P.words.map(x=>x.e+" "+h(x.w)).join(", ")}${P.rev.length?` · 복습 ${P.rev.map(x=>h(x.w)).join(", ")}`:""} · 소리 ${h(P.snd.snd)} · 그림책 ${pg}쪽 (예전 쪽 + 어제 쪽 + 새 쪽, 모두 따라 읽기)</div>
-  <div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.ck===1210?" 🔊 12/10 새 파일 (덩어리 녹음 + 0.85 속도)":" ⚠️ 12/10에 보낸 새 그림책 파일(picture-book-1210.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요. 위 "📦 천일문 파일"에서 picture-book.json 을 골라 주세요. 없으면 그림책 읽기만 빠져요.`}</div>
+  <div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.ck===1211?" 🔊 12/11 새 파일 (긴 문장 나눔 + 덩어리 녹음 + 0.85)":" ⚠️ 12/11에 보낸 새 그림책 파일(picture-book-1211.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요. 위 "📦 천일문 파일"에서 picture-book.json 을 골라 주세요. 없으면 그림책 읽기만 빠져요.`}</div>
   <div><button class="tbtn" id="wrgo" style="font-size:18px;padding:10px 18px">다음 단어·읽기 미리 해 보기 ▶</button> <span class="note">기록에 안 남아요</span></div></div>`; }
 
 // ---------- views ----------
@@ -2343,7 +2348,7 @@ function renderParent(){
   <div class="panel"><h3>오늘 공부</h3>
     <div class="tools">${S.offset?`<button class="tbtn" id="real">오늘로 돌아오기</button>`:""}${confirmToday?`<button class="tbtn warn" id="today0">정말 오늘 공부를 지울까요?</button><button class="tbtn" id="today0no">취소</button>`:`<button class="tbtn" id="today0ask">오늘 공부 처음부터</button>`}${PREVIEW?"":`<button class="tbtn" id="pvgo">▶ 내일 미션 미리 해보기</button>`}</div>
     <div class="note">${syncState} · 앱 버전 ${APPV} · 전화영어 문장 ${PHONE.length}개 · 🎁 보너스 오늘 ${(()=>{ const k=bonusKind(today), m=S[k]&&S[k][today]; return (k==="ld"?"🪜 사다리 퀴즈 ":"🧩 낱말퀴즈 ")+(m&&m.done?"다 풀었어요 ✅":m?"하는 중":"아직"); })()}${S.offset?` · 지금 보는 날짜 ${today} (실제보다 ${S.offset}일 뒤)`:""}</div></div>
-  <div class="panel"><h3>📦 천일문 파일</h3><div class="note">지금 파일: ${MAXW}주차까지 들어 있어요. 새 파일을 받으면 여기서 골라 주세요 (공부 기록은 그대로예요). 그림책 파일(picture-book.json)도 여기서 골라요.</div><div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.ck===1210?" 🔊 12/10 새 파일 (덩어리 녹음 + 0.85 속도)":" ⚠️ 12/10에 보낸 새 그림책 파일(picture-book-1210.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요.`}</div><label class="tbtn" style="cursor:pointer;display:inline-block">새 천일문 파일 고르기<input id="packin2" type="file" hidden></label><span id="packmsg" class="note"></span></div>
+  <div class="panel"><h3>📦 천일문 파일</h3><div class="note">지금 파일: ${MAXW}주차까지 들어 있어요. 새 파일을 받으면 여기서 골라 주세요 (공부 기록은 그대로예요). 그림책 파일(picture-book.json)도 여기서 골라요.</div><div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.ck===1211?" 🔊 12/11 새 파일 (긴 문장 나눔 + 덩어리 녹음 + 0.85)":" ⚠️ 12/11에 보낸 새 그림책 파일(picture-book-1211.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요.`}</div><label class="tbtn" style="cursor:pointer;display:inline-block">새 천일문 파일 고르기<input id="packin2" type="file" hidden></label><span id="packmsg" class="note"></span></div>
   <div class="panel"><h3>📋 카드 순서 (대분류 › 중분류 › 소분류 › 문장)</h3><div id="ctbl">${cardTables()}</div></div>
   <div class="panel"><h3>📘 천일문 전체 문장</h3>${allBook()}</div>
   <div class="panel"><h3>자주 틀리는 문장 <span class="note">요즘 틀린 문장이 먼저, 그다음 많이 틀린 순서 (최대 8개)</span></h3><div class="list">${weak.length?weak.map(row).join(""):`<div class="note">아직 틀린 문장이 없어요.</div>`}</div></div>
@@ -2399,6 +2404,7 @@ fixOffset();
 // dad 2026-11-30: the 자주 틀리는 문장 were mostly the recognizer's fault, not hers → all but the 'worried' ones count as right, and they get easier grading from now on
 function markRight(id){ const s=S.items[id]; if(!s) return; s.wrong=0; s.recentWrong=0; s.box=Math.max(s.box,2); S.easy=S.easy||{}; S.easy[id]=1; }
 if(!S.mig1130){ S.mig1130=true; ITEMS.filter(i=>S.items[i.id]&&S.items[i.id].wrong>0).sort((a,b)=>S.items[b.id].recentWrong-S.items[a.id].recentWrong||S.items[b.id].wrong-S.items[a.id].wrong).slice(0,8).filter(i=>!/worried/i.test(i.text)).forEach(i=>markRight(i.id)); save(); }
+if(!S.mig1210r){ S.mig1210r=1; const r=S.wr; if(r&&r.u3) for(const k in r.u3) if(r.u3[k]==="2026-12-10") delete r.u3[k]; save(); } // dad 2026-12-10: she was tired and skipped 읽기 → that piece again
 if(!S.redo8){ S.redo8={from:"2026-12-09"}; save(); }
 // dad 2026-12-08: a pack with more weeks (17~30, later ~52) continues the new-sentence path after the last week instead of going back to week 1
 if(MAXW>(S.packMax||16)){ if(S.bookWeek>=(S.packMax||16)&&S.bookWeek<MAXW) S.bookWeek=MAXW; S.packMax=MAXW; save(); }
