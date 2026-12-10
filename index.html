@@ -172,6 +172,13 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .big.skip{background:var(--lake);color:#fff}
 .hintans.frame{letter-spacing:1px;color:#6B4FA0}
 .cmp{display:flex;flex-direction:column;gap:10px;width:100%;max-width:640px}
+.cnhear{display:flex;align-items:center;gap:14px;justify-content:center}.cnhear>span{font-size:56px}.cnbub{background:#FFF6D8;border:3px solid #F0CF6A;border-radius:22px;padding:8px 22px;font-size:clamp(22px,3.4vh,30px);font-weight:700;color:var(--ink)}
+.cnact{font-size:clamp(80px,16vh,130px);line-height:1;text-align:center}.cnopts{display:flex;gap:24px;justify-content:center;width:100%}.cnopts button{flex:1;max-width:340px;border-radius:26px;padding:12px;font-size:clamp(24px,4vh,32px);font-weight:800;border:4px solid}.cnopts button span{display:block;font-size:clamp(50px,9vh,72px)}
+.cnopts .y{background:#E3F5EA;border-color:#5DBB8A;color:#2E7D55}.cnopts .n{background:#FFE3EC;border-color:#E0577F;color:#C2335F}
+.cnduo{display:flex;gap:18px;width:100%}.cnbox{flex:1;border-radius:24px;padding:10px;border:4px solid transparent;text-align:center;opacity:.8;transition:all .2s}.cnbox.y{background:#E3F5EA}.cnbox.n{background:#FFE3EC}.cnbox.on{opacity:1;border-color:var(--pine);transform:scale(1.03);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.cnbox .f{font-size:clamp(44px,8vh,64px)}.cnbox .e{font-family:var(--f-en);font-size:clamp(26px,4.6vh,40px);color:var(--ink)}.cnbox .e b{color:#C2335F;font-size:1.2em}.cnbox .s{font-size:clamp(18px,3vh,24px);font-weight:700}
+.cntip{font-size:clamp(20px,3.4vh,26px);font-weight:700;text-align:center}.cntip span{color:#C2335F}
+.cnpic{font-size:clamp(70px,13vh,110px);line-height:1;display:flex;gap:12px;justify-content:center;align-items:center}.cnpic b.y{color:#2E7D55}.cnpic b{font-size:.8em}
 .cmprow{display:flex;align-items:center;gap:14px;border:3px solid transparent;border-radius:20px;padding:6px 18px;background:#fff;opacity:.75;transition:all .2s}
 .cmprow .cen{font-family:var(--f-en);font-size:clamp(26px,4.4vw,36px);color:var(--muted)}
 .cmprow.cant{opacity:1;background:#FFE3EC}.cmprow.cant .cen{font-size:clamp(34px,6vw,50px);color:var(--ink)}.cmprow.cant b{color:#D6336C;font-size:1.15em}
@@ -476,8 +483,9 @@ const VERB={take:{p:"took",ko:"take = 집어서 가져가요",k:"가져가요",p
   bring:{p:"brought",ko:"bring = 가져와요, 갖다줘요",k:"갖다줘요",pk:"갖다줬어요",box:"👨"},give:{p:"gave",ko:"give = 줘요",k:"줘요",pk:"줬어요",box:"🎁"}};
 const TK=Object.fromEntries(TAKE.map(t=>[t.id,t]));
 // dad 2026-11-19 (from 11/20, a little each day): can / can't listening and a / an choice. Both end with the whole sentence heard + said once.
-const CAN=[["cn0","🏊","swim","수영"],["cn1","🚲","ride a bike","자전거 타기"],["cn2","⛸️","skate","스케이트"],["cn3","🎤","sing","노래"],["cn4","💃","dance","춤"],["cn5","🍳","cook","요리"],["cn6","🎨","draw","그림 그리기"],["cn7","⛷️","ski","스키"],["cn8","🤸","jump rope","줄넘기"],["cn9","🎹","play the piano","피아노 치기"]]
-  .map(([id,emoji,verb,ko])=>({id,emoji,verb,ko})); const CZ=Object.fromEntries(CAN.map(x=>[x.id,x]));
+// dad 2026-12-10: kc / kn = "할 수 있어요" / "못 해요" sentences for the new 그림 보고 말하기 card
+const CAN=[["cn0","🏊","swim","수영","수영할 수 있어요","수영 못 해요"],["cn1","🚲","ride a bike","자전거 타기","자전거 탈 수 있어요","자전거 못 타요"],["cn2","⛸️","skate","스케이트","스케이트 탈 수 있어요","스케이트 못 타요"],["cn3","🎤","sing","노래","노래할 수 있어요","노래 못 해요"],["cn4","💃","dance","춤","춤출 수 있어요","춤 못 춰요"],["cn5","🍳","cook","요리","요리할 수 있어요","요리 못 해요"],["cn6","🎨","draw","그림 그리기","그림 그릴 수 있어요","그림 못 그려요"],["cn7","⛷️","ski","스키","스키 탈 수 있어요","스키 못 타요"],["cn8","🤸","jump rope","줄넘기","줄넘기할 수 있어요","줄넘기 못 해요"],["cn9","🎹","play the piano","피아노 치기","피아노 칠 수 있어요","피아노 못 쳐요"]]
+  .map(([id,emoji,verb,ko,kc,kn])=>({id,emoji,verb,ko,kc,kn})); const CZ=Object.fromEntries(CAN.map(x=>[x.id,x]));
 // dad 2026-12-07: after a right can/can't answer, a "can't 는 어떻게 들릴까요?" card: can → CAN'T twice, then she says the can't sentence. Only the first 2 a day.
 const CMPMAX=2; function cmpLeft(){ const t=todayStr(); return !S.cmpDay||S.cmpDay.d!==t||S.cmpDay.n<CMPMAX; }
 function cmpUse(){ const t=todayStr(); if(!S.cmpDay||S.cmpDay.d!==t) S.cmpDay={d:t,n:0}; S.cmpDay.n++; save(); }
@@ -553,7 +561,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/08-8"; // shown on home (under the chips) and in the parent screen
+const APPV="12/10-1"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -871,7 +879,7 @@ function newBookQueue(w,book){ // dad 2026-11-19: brand-new 천일문 sentences,
     const want=[/^Do you/,/n't /,/^(He|She) has/,/^Does/][k%4]; const d=D.find(x=>want.test(x.text))||D[0]; if(d) tf.push({type:"say",id:d.id,fresh:true,fmt:"tf"}); });
   const news=unseen.slice(0,NEW_BOOK).map(i=>({type:"say",id:i.id,fresh:true}));
   const be1=BE.length?freshPick(metOnly(BE),"be"):null, qf1=QF.length?freshPick(metOnly(QF),"qf"):null;
-  const games=[freshPick(CAN,"can"),be1,freshPick(AN,"an"),qf1,be1?freshPick(metOnly(BE),"be",[be1.id]):null,qf1?freshPick(metOnly(QF),"qf",[qf1.id]):null].filter(Boolean);
+  const games=[freshPick(CAN,"can"),be1,qf1,be1?freshPick(metOnly(BE),"be",[be1.id]):null,qf1?freshPick(metOnly(QF),"qf",[qf1.id]):null].filter(Boolean);
   // interleave: game, review, new, change, review, new, game ...
   const q=[], R=[...rev], N=[...news], T=[...tf], G=[...games];
   if(G.length) q.push(G.shift());
@@ -937,7 +945,8 @@ function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.fi
   const WHO=notRecent(hsM.length>=3?hsM:hsP,1).map(i=>({type:"pick",kind:"hs",id:i.id}));
   // game: 1, turning each day: can/can't, a/an, am·is·are, 물어보는 말로
   // dad 2026-12-07: can/can't every day (important for camp) + one of a/an, am·is·are, 물어보는 말로 turning each day
-  const gk=["an","be","qf"][dayNo()%3]; const GL=gk==="an"?AN:gk==="be"?metOnly(BE):metOnly(QF);
+  // dad 2026-12-10: a/an pick game dropped (too hard for now; "an apple" only heard inside sentences) → am·is·are and 물어보는 말 take turns
+  const gk=["be","qf"][dayNo()%2]; const GL=gk==="be"?metOnly(BE):metOnly(QF);
   const GM=[{type:"pick",kind:"can",id:notRecent(CAN,1)[0].id}].concat(GL.length?[{type:"pick",kind:gk,id:notRecentGap(GL,1,5)[0].id}]:[]);
   // 대화 2 (dad 2026-11-22): this week's book dialogue once one of its sentences has been met (or comes today), else an older dialogue due again
   const nrm=x=>x.toLowerCase().replace(/[^a-z' ]/g,"").trim(); const knows=t=>t.lines.some(l=>book.some(b=>nrm(l.text).startsWith(nrm(b.text))&&(S.items[b.id]||news.includes(b))));
@@ -1450,7 +1459,9 @@ function enterCard(){
     }
   }
   if(c.type==="pick"&&c.kind==="tense"){ const z=TZ[c.id]; c.right=z.right; c.opts=shuffle([z.right,z.wrong]); return; }
-  if(c.type==="pick"&&c.kind==="can"){ const x=CZ[c.id]; const yes=Math.random()<.5; c.right=`I ${yes?"can":"can't"} ${x.verb}.`; c.opts=[`I can ${x.verb}.`,`I can't ${x.verb}.`]; return; }
+  if(c.type==="pick"&&c.kind==="can"){ const x=CZ[c.id]; const yes=Math.random()<.5; c.yes=yes; c.right=`I ${yes?"can":"can't"} ${x.verb}.`; c.opts=[`I can ${x.verb}.`,`I can't ${x.verb}.`];
+    // dad 2026-12-10: one day 듣고 고르기 (→ 비교), the next day 그림 보고 말하기
+    c.say=dayNo()%2===1; if(c.say){ c.st.echo=true; c.st.tries=0; setTimeout(()=>{ if(view==="lesson"&&cur()===c&&speechOK) act(c,"mic"); },900); } return; }
   if(c.type==="pick"&&c.kind==="be"){ const x=BEZ[c.id]; c.right=x.full; c.opts=["am","is","are"].map(v=>`${x.subj} ${v} ${x.rest}.`); return; }
   if(c.type==="pick"&&c.kind==="qf"){ const x=QZ[c.id]; c.right=x.q; c.st.echo=true; c.st.tries=0; setTimeout(()=>{ if(view==="lesson"&&cur()===c&&speechOK) act(c,"mic"); },900); return; }
   if(c.type==="pick"&&c.kind==="ww"){ const x=WWZ[c.id]; c.went=Math.random()<.5; c.right=c.went?x.went:x.want; c.opts=[x.went,x.want];
@@ -1647,8 +1658,8 @@ function talkBody(c){
 }
 // dad 2026-11-19: every tap/pick game ends with the whole sentence, heard and said aloud once
 const ECHO=new Set(["where","tense","wm","hs","tt","can","an","be","qf","feel","ww"]);
-function echoText(c){ if(c.kind==="can"&&c.st.cmp) return `I can't ${CZ[c.id].verb}.`; if(c.kind==="where") return GZ[c.id].text; if(c.kind==="wm") return MZ[c.id].text; return c.right; }
-function echoPlay(c){ if(c.kind==="can"&&c.st.cmp) return cmpPlay(c); if(c.kind==="where"){ const g=GZ[c.id]; return playSrc(g.id,g.url,g.text); } if(c.kind==="tense"){ const z=TZ[c.id]; return playSrc(z.id,z.url,z.right); } if(c.kind==="wm"){ const m=MZ[c.id]; return playSrc(m.id,m.url,m.text); } if(c.kind==="feel"){ const it=ITEMS.find(i=>i.text===c.right); if(it) return playItem(it); } return playSrc("pick",null,c.right); }
+function echoText(c){ if(c.kind==="can"&&c.st.cmp) return `I can't ${CZ[c.id].verb}.`; if(c.kind==="can") return c.right; if(c.kind==="where") return GZ[c.id].text; if(c.kind==="wm") return MZ[c.id].text; return c.right; }
+function echoPlay(c){ if(c.kind==="can"&&c.st.cmp) return cmpPlay(c); if(c.kind==="can"&&TTSX["^"+c.right]) return playSrc("cmpn",TTSX["^"+c.right],c.right); if(c.kind==="where"){ const g=GZ[c.id]; return playSrc(g.id,g.url,g.text); } if(c.kind==="tense"){ const z=TZ[c.id]; return playSrc(z.id,z.url,z.right); } if(c.kind==="wm"){ const m=MZ[c.id]; return playSrc(m.id,m.url,m.text); } if(c.kind==="feel"){ const it=ITEMS.find(i=>i.text===c.right); if(it) return playItem(it); } return playSrc("pick",null,c.right); }
 function echoBlock(c,extra){ return `<div class="en">${h(echoText(c))}</div>${extra||""}${c.st.echoOk?"따라 말하기 성공! 💖":micBlock(c,c.kind==="wm"?"따라 말해 봐요!":"문장으로 따라 말해 봐요!")}<div class="btns"><button class="big soft" data-act="playe">🔊 다시 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
 // dad 2026-11-30: the am/is/are rule as a big picture chart; open on a wrong pick, or by the 💡 button; the card waits while it is open
 function beChart(c,x){ const rows=[["am","🙋","I"],["are","👫","you · we · they"],["is","👦👧","he · she · it · this · that"]], ch=c.opts[c.st.chosen], picked=ch?["am","is","are"][c.st.chosen]:null;
@@ -1684,16 +1695,19 @@ function pickBody(c){
     return `<div class="tags"><span class="tag phone">📞 단어 맞추기</span></div>${done?"":`<div class="pic"><span>${m.emoji||""}</span></div>`}<div class="ko big">${done?(m.emoji||"")+" ":""}${h(m.ko)}</div>${done?"":`<div class="ko">영어로 뭘까요?</div>`}
       <div class="opts">${c.opts.map((o,k)=>`<button class="opt ${done&&o===c.right?"right":""} ${done&&c.st.chosen===k&&o!==c.right?"wrong":""}" data-pick="${k}" ${done?"disabled":""}>${h(o)}</button>`).join("")}</div>
       ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"}${echoBlock(c,`<small>${h(m.ko)} = ${h(m.text)}</small>`)}</div>`:""}`; }
-  if(c.kind==="can"){ const x=CZ[c.id];
-    if(done&&c.st.cmp){ const hl=c.st.hl, row=(k,t)=>`<div class="cmprow ${k?"cant":""} ${hl===k?"on":""}"><span>${k?"❌":"⭕"}</span><span class="cen">${t}</span></div>`;
-      return `<div class="tags"><span class="tag">👂 can't 는 어떻게 들릴까요?</span></div><div class="pic" style="font-size:64px">${x.emoji}</div>
-      <div class="cmp">${row(0,`I <b>can</b> ${h(x.verb)}.`)}${row(1,`I <b>can't</b> ${h(x.verb)}.`)}</div>
-      <div class="coach" style="font-size:24px">can't 는 더 세고 길게 들려요 💪 <small style="display:block;font-size:18px">can 은 짧고 약하게 "큰", can't 는 길고 세게 "캐앤ㅌ"</small></div>
-      ${c.st.echoOk?`<div class="feedback good" style="padding:8px">따라 말하기 성공! 💖</div>`:hl>=0?`<div class="hint">잘 들어 봐요… 👂</div>`:micBlock(c,"can't 문장을 따라 말해 봐요!")}
+  if(c.kind==="can"){ const x=CZ[c.id]; // dad 2026-12-10: picture-first, no rule text, side-by-side compare, speaking day
+    if(c.say){ const yes=c.yes;
+      return `<div class="tags"><span class="tag">🗣️ 그림 보고 말해요</span></div><div class="cnpic">${yes?"🙆‍♀️":"🙅‍♀️"}<span>${x.emoji}</span><b class="${yes?"y":"n"}">${yes?"⭕":"❌"}</b></div>
+      <div class="cnbub">서현이는 ${h(yes?x.kc:x.kn)}</div>
+      ${c.st.echoOk?`<div class="feedback good" style="padding:8px">딩동댕! 💖<div class="en">${h(c.right)}</div></div>`:`<div class="hint">영어로 말해 봐요! 👉 ${c.st.tries>=2?h(c.right):`I ____ ${h(x.verb)}.`}</div>${micBlock(c,"")}`}
+      <div class="btns"><button class="big soft" data-act="playe">🔊 정답 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
+    if(done&&c.st.cmp){ const hl=c.st.hl, box=k=>`<div class="cnbox ${k?"n":"y"} ${hl===k?"on":""}"><div class="f">${k?"🙅‍♀️":"🙆‍♀️"}${x.emoji}</div><div class="e">I ${k?"<b>can't</b>":"can"} ${h(x.verb)}.</div><div class="s">${h(k?x.kn:x.kc)}</div></div>`;
+      return `<div class="tags"><span class="tag">👂 can 이랑 can't 를 귀로 비교해요</span></div>${done==="bad"?`<div class="ko" style="color:#C2335F">앗! 이번엔 <b>${/can't/.test(c.right)?"못 해":"할 수 있어"}</b> 였어요</div>`:""}
+      <div class="cnduo">${box(0)}${box(1)}</div><div class="cntip">못 할 땐 <span>"캐애앤ㅌ!"</span> 길~게 💪</div>
+      ${c.st.echoOk?`<div class="feedback good" style="padding:8px">따라 말하기 성공! 💖</div>`:hl>=0?`<div class="hint">잘 들어 봐요… 👂</div>`:`<div class="hint">이제 서현이가 말해 봐요: <b>I can't ${h(x.verb)}.</b></div>`+micBlock(c,"")}
       <div class="btns"><button class="big soft" data-act="playe">🔊 다시 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
-    return `<div class="tags"><span class="tag">👂 할 수 있대요? 못 한대요?</span></div><div class="pic"><span>${x.emoji}</span></div><div class="ko big">${h(x.ko)}</div>${done?"":`<div class="ko">잘 듣고 골라요! <b>can</b> 은 짧게, <b>can't</b> 는 길고 세게</div>`}
-      ${done?"":`<div class="opts">${c.opts.map((o,k)=>`<button class="opt" data-pick="${k}">${k?"❌ 못 해요":"⭕ 할 수 있어요"}</button>`).join("")}</div><div class="btns"><button class="big soft" data-act="playe">🔊 다시 듣기</button></div>`}
-      ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗! 다시 들어 봐요"}${echoBlock(c,`<small>${/can't/.test(c.right)?"can't = 못 해요":"can = 할 수 있어요"}</small>`)}</div>`:""}`; }
+    return `<div class="tags"><span class="tag">👂 할 수 있대요? 못 한대요?</span></div><div class="cnhear"><span>🐩</span><button class="cnbub" data-act="playe">🔊 잘 들어 봐요!</button></div><div class="cnact">${x.emoji}</div>
+      <div class="cnopts">${c.opts.map((o,k)=>`<button class="${k?"n":"y"}" data-pick="${k}"><span>${k?"🙅‍♀️":"🙆‍♀️"}</span>${k?"못 해…":"할 수 있어!"}</button>`).join("")}</div>`; }
   if(c.kind==="ww"){ const x=WWZ[c.id], tr=c.st.tried||[], lab=["🕰️ 어제 갔어요","💭 가고 싶어요"], en=["went","want"];
     if(c.say) return `<div class="pic" style="font-size:96px;line-height:1.1">${c.went?"🕰️":"💭"}${x.e}</div><div class="ko big">${h(c.went?x.kwent:x.kwant)}</div><div class="ko">${c.went?"어제 일이면 <b>went</b>":"하고 싶으면 <b>want to go</b>"}</div>
       ${c.st.echoOk?`<div class="feedback good">딩동댕! 💖<div class="en">${h(c.right)}</div></div>`:`${c.st.tries>=2?`<div class="en">${h(c.right)}</div>`:""}${micBlock(c,"영어로 말해 봐요!")}`}
@@ -1757,7 +1771,7 @@ function bindCard(c){
     if(c.kind==="where"&&!ok&&!(c.st.tried||[]).length){ (c.st.tried=[]).push(k); c.st.firstTry=false; buzz(); render(); return; } // dad 2026-11-24: one more try
     c.st.fb=ok?"good":"bad"; ok?chime():buzz(); if(c.kind==="be"&&!ok){ c.st.chart=true; c.st.echo=true; render(); setTimeout(()=>echoPlay(c),300); srs(S.items,c.id,false); return; } render();
     if(c.kind==="tense"||c.kind==="wm"||c.kind==="can"||c.kind==="an"||c.kind==="be") srs(S.items,c.id,ok);
-    if(c.kind==="can"&&ok&&cmpLeft()){ cmpUse(); c.st.cmp=true; c.st.echo=true; c.st.hl=-1; render(); new Promise(r=>setTimeout(r,900)).then(()=>cmpPlay(c)).then(()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk&&c.st.hl===-1) act(c,"mic"); },350)); return; }
+    if(c.kind==="can"){ c.st.cmp=true; c.st.echo=true; c.st.hl=-1; render(); new Promise(r=>setTimeout(r,900)).then(()=>cmpPlay(c)).then(()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk&&c.st.hl===-1) act(c,"mic"); },350)); return; }
     if(ECHO.has(c.kind)&&c.kind!=="where"){ c.st.echo=true; render(); new Promise(r=>setTimeout(r,300)).then(()=>echoPlay(c)).then(()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk) act(c,"mic"); },350)); return; }
     if(c.kind==="where"){ const g=GZ[c.id]; c.st.echo=true; new Promise(r=>setTimeout(r,300)).then(()=>playSrc(g.id,g.url,g.text)).then(()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk) act(c,"mic"); },350)); return; }
     autoNext(c,new Promise(r=>setTimeout(r,300)).then(()=>playSrc("pick",null,c.right)),ok?1500:2200); });
@@ -1771,7 +1785,7 @@ function bindCard(c){
     const wantsMic = speechOK && ((c.type==="say"&&/^(speak|r\d|tf)$/.test(c.steps[c.st.step])) || (c.type==="talk"&&c.mode!=="choose"));
     const go=()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&!c.st.fb&&!c.st.listening) act(c,"mic"); },350);
     if(c.type==="talk" && c.mode!=="sayA"){ const p=playLine(talkById[c.id],0); if(wantsMic) p.then(go); }
-    else if(c.type==="pick"&&c.kind==="can"){ setTimeout(()=>{ if(cur()===c&&!c.st.fb) playSrc("pick",null,c.right); },400); }
+    else if(c.type==="pick"&&c.kind==="can"&&!c.say){ setTimeout(()=>{ if(cur()===c&&!c.st.fb) echoPlay(c); },400); }
     else if(c.type==="pick"&&c.kind==="ww"&&!c.say){ setTimeout(()=>{ if(cur()===c&&!c.st.fb) playSrc("pick",null,c.right); },400); }
     else if(c.type==="pick"&&c.kind==="grab"){ const g=TK[c.id]; setTimeout(()=>{ if(cur()===c) playSrc(g.id+"l",null,g.line); },400); }
     else if(c.type==="say"&&(c.lv===1||/^r[123]$/.test(c.steps[c.st.step]))){ const p=ladderPlay(c); if(wantsMic) Promise.resolve(p).then(go); }
@@ -1881,8 +1895,8 @@ async function act(c,a){
   if(c.type==="pick" && a==="mic" && ECHO.has(c.kind) && c.st.echo){ if(c.st.listening||c.st.echoOk) return; const g={text:echoText(c)}; c.st.listening=true; render(); const r=await listenOnce();
     if(cur()!==c||view!=="lesson") return; c.st.listening=false; if((r.err&&!speechOK)||micBusy){ render(); return; }
     c.st.heard=(r.alts&&r.alts[0])||"(잘 안 들렸어요)"; const ok=!!(r.alts&&matches(g.text,r.alts,true));
-    if(ok){ c.st.echoOk=true; if((c.kind==="qf"||(c.kind==="ww"&&c.say))&&!c.st.tries) srs(S.items,c.id,true); chime(); render(); autoNext(c,c.kind==="qf"?echoPlay(c):null,1800); return; }
-    if(r.alts&&r.alts.length){ if(r.alts[0]) c.st.raw=r.alts[0]; c.st.tries=(c.st.tries||0)+1; if(c.kind==="ww"&&c.say){ buzz(); if(c.st.tries===1) srs(S.items,c.id,false); if(c.st.tries===2){ render(); await echoPlay(c); } } else if(c.kind==="qf"){ if(c.st.tries===1) srs(S.items,c.id,false); if(c.st.tries>=2&&!c.st.showQ){ c.st.showQ=true; render(); await echoPlay(c); } } else buzz(); }
+    if(ok){ c.st.echoOk=true; if((c.kind==="qf"||((c.kind==="ww"||c.kind==="can")&&c.say))&&!c.st.tries) srs(S.items,c.id,true); chime(); render(); autoNext(c,c.kind==="qf"?echoPlay(c):null,1800); return; }
+    if(r.alts&&r.alts.length){ if(r.alts[0]) c.st.raw=r.alts[0]; c.st.tries=(c.st.tries||0)+1; if((c.kind==="ww"||c.kind==="can")&&c.say){ buzz(); if(c.st.tries===1) srs(S.items,c.id,false); if(c.st.tries===2){ render(); await echoPlay(c); } } else if(c.kind==="qf"){ if(c.st.tries===1) srs(S.items,c.id,false); if(c.st.tries>=2&&!c.st.showQ){ c.st.showQ=true; render(); await echoPlay(c); } } else buzz(); }
     render();
     if(speechOK&&!r.aborted) setTimeout(()=>{ if(cur()===c&&!c.st.echoOk&&!c.st.listening&&!document.hidden) act(c,"mic"); },900);
     return; }
