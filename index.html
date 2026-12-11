@@ -1688,7 +1688,7 @@ function pickBody(c){
     const rw=z.right.split(" "), ww=z.wrong.split(" "), di=rw.findIndex((w,k)=>w!==ww[k]), past=z.when==="어제";
     const vr=(rw[di]||"").replace(/[.?!]/g,""), vw=(ww[di]||"").replace(/[.?!]/g,""), pair=past?[vw,vr]:[vr,vw];
     const mark=o=>o.split(" ").map((w,k)=>k===di?`<b class="vk">${h(w)}</b>`:h(w)).join(" ");
-    return `<div class="tags"><span class="tag phone tz">📞 어제 일? 매일 일?</span></div>${done?"":`<div class="when w-${past?"past":"now"}">${past?"📅 어제는":z.when==="매일"?"🔁 매일은":"⏰ 지금은"}<span class="vs">${h(pair[0])}? ${h(pair[1])}?</span></div>`}<div class="ko big">${h(z.ko)}</div>
+    return `<div class="tags"><span class="tag phone tz">📞 어제 일? 매일 일?</span></div>${done?"":`<div class="when w-${past?"past":"now"}">${past?"📅 어제는":z.when==="매일"?"🔁 매일은":z.when==="내일"?"🚀 내일은":"⏰ 지금은"}<span class="vs">${h(pair[0])}? ${h(pair[1])}?</span></div>`}<div class="ko big">${h(z.ko)}</div>
       ${done?"":`<div class="opts">${c.opts.map((o,k)=>`<button class="opt ${done&&o===c.right?"right":""} ${done&&c.st.chosen===k&&o!==c.right?"wrong":""}" data-pick="${k}" ${done?"disabled":""}>${mark(o)}</button>`).join("")}</div>`}
       ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"}${echoBlock(c,`<small>${h(z.note)}</small>`)}</div>`:""}`; }
   if(c.kind==="where"){ const g=GZ[c.id]; const tb=g.obj==="table";
