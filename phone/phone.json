@@ -2534,6 +2534,92 @@
    "text": "My brother plays with me sometimes.",
    "ko": "남동생은 가끔 나랑 놀아요.",
    "url": "phone/mc78880d2480.mp3"
+  },
+  {
+   "id": "p1211s0",
+   "lesson": "2026-12-11",
+   "text": "I'm from Korea.",
+   "ko": "나는 한국에서 왔어요.",
+   "url": "phone/m2af4e71bf26.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1211s0a0",
+   "lesson": "2026-12-11",
+   "base": "p1211s0",
+   "stage": 1,
+   "text": "I'm from Canada.",
+   "ko": "나는 캐나다에서 왔어요.",
+   "url": "phone/m0c0626ea8c6.mp3"
+  },
+  {
+   "id": "p1211s0b0",
+   "lesson": "2026-12-11",
+   "base": "p1211s0",
+   "stage": 2,
+   "text": "My teacher is from Italy.",
+   "ko": "우리 선생님은 이탈리아에서 왔어요.",
+   "url": "phone/m6b9c24df230.mp3"
+  },
+  {
+   "id": "p1211s1",
+   "lesson": "2026-12-11",
+   "text": "My favorite food is noodles.",
+   "ko": "내가 제일 좋아하는 음식은 국수예요.",
+   "url": "phone/mdf0d1a45e2a.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1211s1a0",
+   "lesson": "2026-12-11",
+   "base": "p1211s1",
+   "stage": 1,
+   "text": "My favorite food is pizza.",
+   "ko": "내가 제일 좋아하는 음식은 피자예요.",
+   "url": "phone/m1f2deb54e31.mp3"
+  },
+  {
+   "id": "p1211s1b0",
+   "lesson": "2026-12-11",
+   "base": "p1211s1",
+   "stage": 2,
+   "text": "My brother's favorite food is hot dogs.",
+   "ko": "남동생이 제일 좋아하는 음식은 핫도그예요.",
+   "url": "phone/me38f10ca647.mp3"
+  },
+  {
+   "id": "p1211s2",
+   "lesson": "2026-12-11",
+   "text": "My favorite animal is a dog.",
+   "ko": "내가 제일 좋아하는 동물은 강아지예요.",
+   "url": "phone/me155f81d8e7.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1211s2a0",
+   "lesson": "2026-12-11",
+   "base": "p1211s2",
+   "stage": 1,
+   "text": "My favorite animal is a panda.",
+   "ko": "내가 제일 좋아하는 동물은 판다예요.",
+   "url": "phone/me641c81b306.mp3"
+  },
+  {
+   "id": "p1211s3",
+   "lesson": "2026-12-11",
+   "text": "My favorite sport is skating.",
+   "ko": "내가 제일 좋아하는 운동은 스케이트예요.",
+   "url": "phone/mf643ce2d7e9.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1211s3a0",
+   "lesson": "2026-12-11",
+   "base": "p1211s3",
+   "stage": 1,
+   "text": "My favorite sport is soccer.",
+   "ko": "내가 제일 좋아하는 운동은 축구예요.",
+   "url": "phone/m13a2cc56ff5.mp3"
   }
  ],
  "talks": [
@@ -4130,6 +4216,146 @@
      "url": "phone/mbc5d042d466.mp3"
     }
    ]
+  },
+  {
+   "id": "p1211s0q",
+   "lesson": "2026-12-11",
+   "base": "p1211s0",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "Where are you from?",
+     "ko": "어디에서 왔어?",
+     "url": "phone/mf3bb02f7662.mp3"
+    },
+    {
+     "text": "I'm from Korea.",
+     "ko": "나는 한국에서 왔어요.",
+     "url": "phone/m2af4e71bf26.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1211s1q",
+   "lesson": "2026-12-11",
+   "base": "p1211s1",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What's your favorite food?",
+     "ko": "제일 좋아하는 음식이 뭐야?",
+     "url": "phone/me0ddb367530.mp3"
+    },
+    {
+     "text": "My favorite food is noodles.",
+     "ko": "내가 제일 좋아하는 음식은 국수예요.",
+     "url": "phone/mdf0d1a45e2a.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1211s2q",
+   "lesson": "2026-12-11",
+   "base": "p1211s2",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What's your favorite animal?",
+     "ko": "제일 좋아하는 동물이 뭐야?",
+     "url": "phone/mb87d78ccd57.mp3"
+    },
+    {
+     "text": "My favorite animal is a dog.",
+     "ko": "내가 제일 좋아하는 동물은 강아지예요.",
+     "url": "phone/me155f81d8e7.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1211s3q",
+   "lesson": "2026-12-11",
+   "base": "p1211s3",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What's your favorite sport?",
+     "ko": "제일 좋아하는 운동이 뭐야?",
+     "url": "phone/ma0de83b6563.mp3"
+    },
+    {
+     "text": "My favorite sport is skating.",
+     "ko": "내가 제일 좋아하는 운동은 스케이트예요.",
+     "url": "phone/mf643ce2d7e9.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1211t0",
+   "lesson": "2026-12-11",
+   "pri": true,
+   "lines": [
+    {
+     "text": "I'm not from Korea. Ask me!",
+     "ko": "나는 한국 사람이 아니야. 어디서 왔는지 물어봐!",
+     "url": "phone/m01c29b2f1b3.mp3"
+    },
+    {
+     "text": "Where are you from?",
+     "ko": "어디에서 오셨어요?",
+     "url": "phone/mf3bb02f7662.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1211t1",
+   "lesson": "2026-12-11",
+   "pri": true,
+   "lines": [
+    {
+     "text": "I love Italian food. Ask me!",
+     "ko": "나는 이탈리아 음식을 좋아해. 뭘 좋아하는지 물어봐!",
+     "url": "phone/mb49a5365b2a.mp3"
+    },
+    {
+     "text": "What's your favorite food?",
+     "ko": "제일 좋아하는 음식이 뭐예요?",
+     "url": "phone/me0ddb367530.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1211t2",
+   "lesson": "2026-12-11",
+   "pri": true,
+   "lines": [
+    {
+     "text": "Nice to meet you.",
+     "ko": "만나서 반가워.",
+     "url": "phone/mc190a1c52b9.mp3"
+    },
+    {
+     "text": "Nice to meet you, too.",
+     "ko": "저도 만나서 반가워요.",
+     "url": "phone/mccbc3ce239e.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1211t3",
+   "lesson": "2026-12-11",
+   "pri": true,
+   "lines": [
+    {
+     "text": "Please try it.",
+     "ko": "이거 먹어 봐.",
+     "url": "phone/maa3a2164a00.mp3"
+    },
+    {
+     "text": "Thank you. It's yummy.",
+     "ko": "고마워요. 맛있어요.",
+     "url": "phone/m98a16961d48.mp3"
+    }
+   ]
   }
  ],
  "tense": [
@@ -4949,6 +5175,78 @@
     "yesterday"
    ],
    "url": "phone/m4d45d926802.mp3"
+  },
+  {
+   "id": "pm58",
+   "lesson": "2026-12-11",
+   "text": "flag",
+   "ko": "국기",
+   "emoji": "🚩",
+   "near": [
+    "country",
+    "panda"
+   ],
+   "url": "phone/m7730d650d2e.mp3"
+  },
+  {
+   "id": "pm59",
+   "lesson": "2026-12-11",
+   "text": "country",
+   "ko": "나라",
+   "emoji": "🌏",
+   "near": [
+    "flag",
+    "soccer"
+   ],
+   "url": "phone/m79c57f22573.mp3"
+  },
+  {
+   "id": "pm60",
+   "lesson": "2026-12-11",
+   "text": "hot dog",
+   "ko": "핫도그",
+   "emoji": "🌭",
+   "near": [
+    "pizza",
+    "flag"
+   ],
+   "url": "phone/m8195fda97cb.mp3"
+  },
+  {
+   "id": "pm61",
+   "lesson": "2026-12-11",
+   "text": "pizza",
+   "ko": "피자",
+   "emoji": "🍕",
+   "near": [
+    "hot dog",
+    "panda"
+   ],
+   "url": "phone/m04bef8d1be1.mp3"
+  },
+  {
+   "id": "pm62",
+   "lesson": "2026-12-11",
+   "text": "panda",
+   "ko": "판다",
+   "emoji": "🐼",
+   "near": [
+    "pizza",
+    "soccer"
+   ],
+   "url": "phone/m446e017926a.mp3"
+  },
+  {
+   "id": "pm63",
+   "lesson": "2026-12-11",
+   "text": "soccer",
+   "ko": "축구",
+   "emoji": "⚽",
+   "near": [
+    "country",
+    "panda"
+   ],
+   "url": "phone/mcc55e9b0d34.mp3"
   }
  ],
  "games": {

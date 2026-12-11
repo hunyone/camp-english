@@ -568,7 +568,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/11-7"; // shown on home (under the chips) and in the parent screen
+const APPV="12/11-8"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -913,8 +913,9 @@ function revFmt(id){ const s=S.items[id]; let f=s.recentWrong>0||s.box<=1?"blank
 function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv:[],tk:[],gm:[]};
   if(today===JEJU_DAY){ const J=PBASE.filter(b=>b.lesson===JEJU_DAY); if(J.length) return J.map(b=>({type:"say",id:b.id,fresh:!S.items[b.id],phone:true})); }
   // new: the newest lesson's first unseen sentence + 2 of its first swaps; else the next drills of a sentence already met
-  const nb=[...PBASE].filter(b=>!S.items[b.id]).sort((a,b)=>(b.lesson||"").localeCompare(a.lesson||"")||PBASE.indexOf(a)-PBASE.indexOf(b))[0];
-  if(nb){ out.nw.push(nb); pDrills(nb,1).filter(d=>!S.items[d.id]).slice(0,2).forEach(d=>out.nw.push(d)); }
+  // dad 2026-12-11: sentences piled up → TWO new sentences a day, each with ONE swap (was 1 + 2 swaps)
+  const nbs=[...PBASE].filter(b=>!S.items[b.id]).sort((a,b)=>(b.lesson||"").localeCompare(a.lesson||"")||PBASE.indexOf(a)-PBASE.indexOf(b)).slice(0,2), nb=nbs[0];
+  if(nb){ nbs.forEach(b=>{ out.nw.push(b); pDrills(b,1).filter(d=>!S.items[d.id]).slice(0,1).forEach(d=>out.nw.push(d)); }); }
   else { for(const b of PBASE){ const st=openStage(b); if(st>2) continue; const d=pDrills(b,st).filter(x=>!S.items[x.id]).slice(0,2); if(d.length){ out.nw.push(...d); break; } } }
   // reviews: sentences due again (missed ones first, then the oldest due)
   const due=PHONE.filter(i=>{ const s=S.items[i.id]; return s&&s.due<=today&&s.last!==today&&!out.nw.includes(i); })
@@ -931,7 +932,7 @@ function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv
   const say=x=>({type:"say",id:x.id,fresh:!S.items[x.id],phone:true});
   const N=out.nw.map(say), R=out.rv.map(x=>({...say(x),fresh:false})), T=out.tk.map(t=>({type:"talk",id:t.id,phone:true})), G=out.gm;
   const WC=notRecent(WW,1).map(x=>({type:"pick",kind:"ww",id:x.id,phone:true}));
-  return [N[0],N[1],R[0],WC[0],T[0],N[2],R[1],G[0],R[2],R[3],WC[1],G[1],R[4]].filter(Boolean).concat(N.slice(3)); }
+  return [N[0],N[1],R[0],WC[0],T[0],N[2],N[3],R[1],G[0],R[2],R[3],WC[1],G[1],R[4]].filter(Boolean).concat(N.slice(4)); }
 const QRX=/^(Is|Are|Do|Does|Can|Was|Were|Will|Should|Did)\b/;
 function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.filter(i=>i.src==="book"&&i.week===w);
   const news=book.filter(i=>!S.items[i.id]).slice(0,NEW_BOOK);
