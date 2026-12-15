@@ -448,7 +448,8 @@ const XSTK=["🐶","🐱","🐰","🐻","🐼","🐨","🐹","🦊","🐯","🐷
 // dad 2026-12-11: rare 먼작귀 stickers come ONLY from a local file (chiikawa-stickers.json, kind "rare-stickers") picked in 📦; the repo never holds the pictures
 let RARE=null; try{ idbGet("rare").then(t=>{ try{ if(t){ RARE=JSON.parse(t); if(typeof render==="function"&&(view==="home"||view==="parent"||view==="finish")) render(); } }catch(e){} }); }catch(e){}
 const rareOf=x=>RARE&&RARE.items&&RARE.items.find(i=>"R:"+i.id===x);
-const stk=x=>{ x=String(x||""); if(x.startsWith("R:")){ const r=rareOf(x); return r?`<img class="rimg" src="${r.img}" alt="${h(r.name||"")}">`:"🌟"; } if(x.length>2&&x.endsWith("🎄")) return `<span class="xs">${h(x.slice(0,-2))}<span class="tree">🎄</span></span>`; return x.length>2&&x.endsWith("🎅")?`<span class="xs">${h(x.slice(0,-2))}${XHAT}</span>`:h(x); };
+const XFACE=new Set(["🐶","🐱","🐰","🐻","🐼","🐨","🐹","🦊","🐯","🐷","🐸","🐵","🦁","🐮","🐭","🐥","🐤","🐣","🐧","🦄","🐻‍❄️","🦉","🐿️","🦔","🫎","🐺","🐴","🐔","🐙","🦝","🐒","🐈","🐕","🐇","🐀","🐁","🦌","🐑","🐢","🦋","🐝","🐞","🦒","🐘","🦭","🐳","🐬"]); // dad 12/15: 서현 — every animal face wears the santa hat in December, old stickers too
+const stk=x=>{ x=String(x||""); if(XMAS&&XFACE.has(x)) x+="🎅"; if(x.startsWith("R:")){ const r=rareOf(x); return r?`<img class="rimg" src="${r.img}" alt="${h(r.name||"")}">`:"🌟"; } if(x.length>2&&x.endsWith("🎄")) return `<span class="xs">${h(x.slice(0,-2))}<span class="tree">🎄</span></span>`; return x.length>2&&x.endsWith("🎅")?`<span class="xs">${h(x.slice(0,-2))}${XHAT}</span>`:h(x); };
 const STICKERS = XMAS?XSTK:["🐰","🧁","🦄","💗","🐼","🍓","🌈","🌸","🐥","👑","🐱","🍰","🧚","💖","🐶","🍩","🪄","🌷","🐹","🍭","👸","💕","🐨","🍦","🎀","🌼","🦋","🍒","⭐","🎂"];
 const INTERVALS = [0,1,2,4,7,14,30];
 const LS_KEY = "cheonilmun-camp-v3";
@@ -619,7 +620,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/15-1"; // shown on home (under the chips) and in the parent screen
+const APPV="12/15-2"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -1513,7 +1514,7 @@ const qSlim=q=>q.map(c=>({type:c.type,id:c.id,kind:c.kind,fresh:c.fresh,fmt:c.fm
 function saveSession(){ S.session={qv:QV,date:todayStr(),week:curWeek(),i:L.i,elapsed:elapsed(),queue:qSlim(L.queue)}; save(); }
 function startLesson(){
   const ss=S.session, resume=ss&&ss.qv===QV&&ss.date===todayStr()&&ss.week===curWeek()&&ss.i<ss.queue.length;
-  if(!S.daySnap||S.daySnap.date!==todayStr()) S.daySnap={date:todayStr(),items:JSON.parse(JSON.stringify(S.items)),talks:JSON.parse(JSON.stringify(S.talks)),weekPass:JSON.parse(JSON.stringify(S.weekPass||{})),wr:JSON.parse(JSON.stringify(S.wr||null)),nextWeek:S.nextWeek,ex:JSON.parse(JSON.stringify({wwN:S.wwN,feelN:S.feelN,feelOK:S.feelOK,cmpDay:S.cmpDay,tips:S.tips||{}}))};
+  if(!S.daySnap||S.daySnap.date!==todayStr()) S.daySnap={date:todayStr(),items:JSON.parse(JSON.stringify(S.items)),talks:JSON.parse(JSON.stringify(S.talks)),weekPass:JSON.parse(JSON.stringify(S.weekPass||{})),wr:JSON.parse(JSON.stringify(S.wr||null)),nextWeek:S.nextWeek,ex:JSON.parse(JSON.stringify({wwN:S.wwN,feelN:S.feelN,feelOK:S.feelOK,cmpDay:S.cmpDay,tips:S.tips||{},bestCombo:S.bestCombo||0,recDay:S.recDay||null}))};
   // dad 2026-12-11: "오늘 공부 처음부터" must give the very same cards in the very same order → the day's first card list is kept (S.dayQ) and reused all day
   const dq=S.dayQ, same=dq&&dq.qv===QV&&dq.v===APPV&&dq.date===todayStr()&&dq.week===curWeek(); // dad 12/11: after an app update the new content comes the same day
   const queue=resume?ss.queue:same?JSON.parse(JSON.stringify(dq.queue)):buildQueue();
@@ -2504,7 +2505,7 @@ function renderParent(){
   if($("today0")) $("today0").onclick=()=>{ confirmToday=false; const today=todayStr(), sn=S.daySnap; // undo everything done today: answers, timer, sticker
     if(sn&&sn.date===today){ S.items=sn.items; S.talks=sn.talks; S.weekPass=sn.weekPass; S.nextWeek=sn.nextWeek; if("wr" in sn) S.wr=sn.wr; if(sn.ex) Object.assign(S,sn.ex); } S.spk=null;
     if(S.days[today]){ const k=S.stickers.lastIndexOf(S.days[today].sticker); if(k>=0) S.stickers.splice(k,1); delete S.days[today]; }
-    S.heardLog=(S.heardLog||[]).filter(x=>x.d!==today); S.session=null; S.daySnap=null; if(S.wsess&&S.wsess.date===today) S.wsess.i=0; else S.wsess=null; /* dad 12/11: 단어·읽기 cards stay the same too */ if(S.cw) delete S.cw[today]; if(S.ld) delete S.ld[today]; if(S.bpick) delete S.bpick[today]; CW=null; LD=null; save(); view="home"; render(); };
+    if(S.comboLog) delete S.comboLog[today]; /* dad 12/15: the week row's combo for today goes too */ S.heardLog=(S.heardLog||[]).filter(x=>x.d!==today); S.session=null; S.daySnap=null; if(S.wsess&&S.wsess.date===today) S.wsess.i=0; else S.wsess=null; /* dad 12/11: 단어·읽기 cards stay the same too */ if(S.cw) delete S.cw[today]; if(S.ld) delete S.ld[today]; if(S.bpick) delete S.bpick[today]; CW=null; LD=null; save(); view="home"; render(); };
   if($("real")) $("real").onclick=()=>{S.offset=0;save();render();};
   $("pinchg").onclick=()=>{ gate={mode:"new",input:"",first:null,err:""}; view="gate"; render(); };
   if($("reset")) $("reset").onclick=()=>{confirmReset=true;render();};
@@ -2531,6 +2532,7 @@ if(!S.rev1120){ S.rev1120=true; if(S.session&&S.session.date>="2026-11-20"&&!S.s
 if(S.rev1119&&!S.rev1119b&&MAXW>8){ S.rev1119b=true; if(S.bookWeek>=8&&S.bookWeek<MAXW) S.bookWeek=MAXW; save(); } // new pack with weeks 9-16: let the new-sentence path keep going past week 8
 if(!S.rev1119){ S.rev1119=true; if(S.bookWeek<8) S.bookWeek=8; if(MAXW>8){ S.bookWeek=MAXW; S.rev1119b=true; } if(!ITEMS.some(i=>i.week===8&&i.src==="book"&&S.items[i.id])){ S.nextWeek=8; } S.phoneOnly=null; if(S.session&&S.session.date===todayStr()&&S.session.i===0) S.session=null; save(); } // dad 2026-11-19: from today 천일문 = new sentences (week 8 on)
 if(!S.rev1118){ S.rev1118=true; if(todayStr()<="2026-11-18") S.phoneOnly="2026-11-18"; save(); } // dad 2026-11-17: tomorrow = 11/17 phone lesson only, no 천일문
+if(!S.fix1215c){ const t=todayStr(); S.fix1215c=true; if(t==="2026-12-15"&&S.comboLog&&!S.days[t]&&!(S.session&&S.session.date===t)) delete S.comboLog[t]; save(); } // dad 12/15: test combo left on 화요일 after clearing today
 if(!S.rev1117){ S.rev1117=true; if(S.days["2026-11-16"]&&S.nextWeek===1&&todayStr()<="2026-11-17"){ S.nextWeek=0; S.session=null; } save(); } // dad: whole review on 11/17 after week 7
 render();
 window._dbg={matches,buildQueue,finishLesson,enterCard,get S(){return S},get L(){return L},render:()=>render(),save:()=>save(),setView:v=>{view=v;render();},get view(){return view}};
