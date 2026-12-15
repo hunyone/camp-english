@@ -212,6 +212,22 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .when .vs{display:block;font-size:.8em;margin-top:6px}
 b.vk{color:#7B4FD6;font-size:1.25em;text-decoration:underline;text-underline-offset:6px}
 .opt.right b.vk{color:inherit}
+/* dad 2026-12-15: past = orange everywhere. -ed tail (play+ed) and 변신 words (go → went) */
+.edt{color:#F07818;font-weight:800}.mrp{color:#F07818;font-weight:800;text-decoration:underline wavy #F7A35C;text-underline-offset:5px}
+.ptline{display:flex;gap:8px;width:100%}.ptc{flex:1;border-radius:18px;padding:6px 4px;text-align:center;background:#F3EEFB;border:3px solid transparent;opacity:.8;transition:all .2s}
+.ptc.p{background:#FFF0E0}.ptc.on{opacity:1;border-color:#F07818;transform:scale(1.05);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.ptc .hd{font-size:clamp(16px,2.6vh,20px);font-weight:700;color:var(--muted)}.ptc .fm{font-family:var(--f-en);font-size:clamp(24px,4vh,32px);font-weight:700;color:var(--ink)}
+.ptbig{display:flex;align-items:center;justify-content:center;gap:16px}.ptbig .em{font-size:clamp(60px,11vh,90px);line-height:1}
+.ptbig .w{font-family:var(--f-en);font-size:clamp(56px,10vh,84px);font-weight:800;color:var(--ink);line-height:1.1}.ptbig .w .old{font-size:.5em;color:var(--muted);text-decoration:line-through;margin-right:10px;vertical-align:middle}
+.ptbig .mrp{text-decoration-thickness:3px;text-underline-offset:8px}.ptbig .w{line-height:1.25}
+.ptko{font-size:clamp(24px,4vh,32px);font-weight:700;text-align:center}.ptko b{color:#F07818}
+.ptgo{font-family:var(--f-disp);font-size:clamp(28px,4.6vh,36px);border:0;border-radius:999px;padding:14px 34px;background:#F07818;color:#fff;box-shadow:0 6px 0 #C45A08;animation:ptpulse 1.2s ease-in-out infinite}
+@keyframes ptpulse{50%{transform:scale(1.06)}}
+.edt.grow{display:inline-block;animation:pttail .9s cubic-bezier(.3,1.6,.5,1) both}@keyframes pttail{0%{transform:translateX(80px) rotate(30deg);opacity:0}60%{transform:translateX(-6px) rotate(-12deg);opacity:1}80%{transform:rotate(8deg)}100%{transform:none}}
+.mrp.grow{display:inline-block;animation:ptmorph .9s ease-out both}@keyframes ptmorph{0%{transform:scale(.2) rotate(-200deg);opacity:0;filter:blur(4px)}70%{transform:scale(1.2) rotate(8deg);opacity:1;filter:none}100%{transform:none}}
+.pttip{font-size:clamp(19px,3.2vh,24px);font-weight:700;text-align:center;background:#FFF6EC;border-radius:16px;padding:8px 14px}.pttip b{color:#F07818}
+.tzsnd{display:flex;gap:12px;justify-content:center}.tzsnd button{font-family:var(--f-en);font-size:24px;font-weight:700;border:3px solid var(--line);background:var(--card);border-radius:999px;padding:6px 20px}
+.when.w-fut{background:#E6ECFF;color:#3F5BC2}
 .gamebox{position:relative;width:300px;height:230px;margin:6px auto 0}
 .g-an{position:absolute;left:50%;transform:translateX(-50%);font-size:64px;line-height:1;z-index:1}
 .g-top{position:absolute;left:30px;right:30px;bottom:130px;height:16px;background:#B07A4F;border-radius:6px}
@@ -523,6 +539,41 @@ const FEEL=[["fe0","interesting","📚🦕","공룡 책을 읽어요. 다음 쪽
 // dad 2026-11-30: went (어제 갔어요) vs want (가고 싶어요) — she mixes them up. Listen and pick first; after 6 right first tries, half the cards ask her to say it from Korean
 const WW=[["ww0","the park","공원","🌳"],["ww1","the playground","놀이터","🛝"],["ww2","the pool","수영장","🏊"],["ww3","the library","도서관","📚"],["ww4","the beach","바닷가","🏖️"],["ww5","a hot spring","온천","♨️"],["ww6","Japan","일본","🗾"]]
   .map(([id,pl,ko,e])=>({id,pl,ko,e,went:`I went to ${pl}.`,want:`I want to go to ${pl}.`,kwent:`나는 어제 ${ko}에 갔어요.`,kwant:`나는 ${ko}에 가고 싶어요.`})); const WWZ=Object.fromEntries(WW.map(x=>[x.id,x]));
+// dad 2026-12-15: 서현 thinks play = played ("똑같은 거 아냐?"). Past = a tail (-ed) or a 변신 word, the same way 놀아요 → 놀았어요 changes.
+// [id, now, past, 한국말 now, 한국말 past ([]= the part that changes), emoji, past sentence, 한국말 sentence, 변신?]
+const PAST=[["pt0","play","played","놀아요","놀[았]어요","🤸","I played with my best friend.","어제 제일 친한 친구랑 놀[았]어요.",0],
+ ["pt1","walk","walked","걸어요","걸[었]어요","🚶","We walked up the hill.","어제 우리는 언덕을 걸어 올라[갔]어요.",0],
+ ["pt2","jump","jumped","뛰어요","뛰[었]어요","🦘","I jumped rope.","어제 줄넘기를 뛰[었]어요.",0],
+ ["pt3","cook","cooked","요리해요","요리[했]어요","🍳","My mom cooked dinner.","어제 엄마가 저녁을 요리[했]어요.",0],
+ ["pt4","watch","watched","봐요","[봤]어요","📺","I watched TV.","어제 TV를 [봤]어요.",0],
+ ["pt5","like","liked","좋아해요","좋아[했]어요","📖","I liked the story.","나는 그 이야기를 좋아[했]어요.",0],
+ ["pt6","clean","cleaned","청소해요","청소[했]어요","🧹","I cleaned my room.","어제 내 방을 청소[했]어요.",0],
+ ["pt7","help","helped","도와요","도[왔]어요","🤝","I helped my mom.","어제 엄마를 도[왔]어요.",0],
+ ["pt8","go","went","가요","[갔]어요","🛝","I went to the playground.","어제 놀이터에 [갔]어요.",1],
+ ["pt9","eat","ate","먹어요","먹[었]어요","🍰","I ate cake.","어제 케이크를 먹[었]어요.",1],
+ ["pt10","have","had","있어요","있[었]어요","🤖","I had an AI class today.","오늘 AI 수업이 있[었]어요.",1],
+ ["pt11","see","saw","봐요","[봤]어요","👀","I saw my friend.","어제 친구를 [봤]어요.",1],
+ ["pt12","take","took","타요","[탔]어요","🚌","I took a bus.","어제 버스를 [탔]어요.",1],
+ ["pt13","give","gave","줘요","[줬]어요","🎁","My mom gave me a present.","어제 엄마가 나한테 선물을 [줬]어요.",1],
+ ["pt14","is","was","추워요","추[웠]어요","🥶","It was cold.","어제는 추[웠]어요.",1]]
+  .map(([id,now,past,kn,kp,e,s,sko,irr])=>({id,now,past,kn,kp,e,s,sko,irr:!!irr})); const PTZ=Object.fromEntries(PAST.map(x=>[x.id,x]));
+const kHi=t=>h(t).replace(/\[([^\]]+)\]/g,"<b>$1</b>"), kPlain=t=>t.replace(/[\[\]]/g,"");
+const ptFut=x=>x.now==="is"?"will be":"will "+x.now;
+const ptSrc=t=>{ const it=PHONE.find(i=>i.text===t&&i.url); return it?it.url:null; };
+function ptPick(irr){ const L0=PAST.filter(x=>x.irr===!!irr); if(!irr&&!S.items.pt0) return {type:"pick",kind:"pt",id:"pt0",phone:true}; if(irr&&!S.items.pt8) return {type:"pick",kind:"pt",id:"pt8",phone:true}; return {...freshPick(L0,"pt"),phone:true}; }
+// every English past verb on a card gets the orange mark: the tail of a regular verb, the whole 변신 word
+const PT_IRR=new Set("went ate had saw took gave was were did didn't wasn't weren't made got came brought bought said ran sat slept swam wrote drank found felt flew rode sang told thought knew lost won woke wore met fell caught taught built heard kept sent spent stood drew threw grew began broke chose forgot hid held paid sold spoke understood became fed fought".split(" "));
+const PT_REG=new Set("played walked jumped cooked watched liked cleaned helped called finished learned listened loved wanted needed started stayed tried studied visited opened closed looked talked danced washed missed picked painted worked lived used asked answered happened enjoyed rained snowed smiled laughed cried dropped stopped changed showed passed kicked pulled pushed climbed carried hugged waited moved planted baked fixed mixed rolled kissed hated arrived returned practiced joined shouted dreamed rested touched turned".split(" "));
+function paintPast(root){ if(!root) return; const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.nodeName)||p.closest(".edt,.mrp,.ptbig,.ptline,svg")) return NodeFilter.FILTER_REJECT; return /[a-z]/i.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const ns=[]; while(tw.nextNode()) ns.push(tw.currentNode);
+  ns.forEach(n=>{ const t=n.nodeValue, re=/[A-Za-z']+/g; let m, out="", last=0, hit=false;
+    while((m=re.exec(t))){ const w=m[0], lw=w.toLowerCase(); let rep=null;
+      if(PT_IRR.has(lw)) rep=`<span class="mrp">${h(w)}</span>`; else if(PT_REG.has(lw)) rep=`${h(w.slice(0,-2))}<span class="edt">${h(w.slice(-2))}</span>`;
+      if(rep){ out+=h(t.slice(last,m.index))+rep; last=m.index+w.length; hit=true; } }
+    if(!hit) return; out+=h(t.slice(last)); const sp=document.createElement("span"); sp.innerHTML=out; n.parentNode.replaceChild(sp,n); }); }
+async function ptPlay(c){ const x=PTZ[c.id], tok=(c.st.ptTok=(c.st.ptTok||0)+1), live=()=>cur()===c&&view==="lesson"&&c.st.ptTok===tok;
+  for(let r=0;r<2;r++) for(const k of [1,0]){ if(!live()) return; c.st.hl=k; render(); await playSrc("ptw"+k,null,k?x.now:x.past); if(!live()) return; await new Promise(z=>setTimeout(z,450)); }
+  if(live()){ c.st.hl=-1; render(); } }
 const metOnly=L0=>{ const m=L0.filter(x=>S.items[x.base]); return m.length>=3?m:L0.filter(x=>byId[x.base]&&byId[x.base].week<=Math.max(1,S.bookWeek)); };
 const isPhoneDay=()=>S.phoneOnly===todayStr(); // "전화영어만" day: no book cards (dad 2026-11-17)
 // Phone sentences repeat as patterns (dad 2026-11-13): base sentence, then stage 1 (swap the last word), stage 2 (swap who), stage 3 (question & answer).
@@ -568,7 +619,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/11-9"; // shown on home (under the chips) and in the parent screen
+const APPV="12/15-1"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -675,7 +726,7 @@ const SAME=[["restroom","toilet","washroom","bathroom"],["mom","mommy","mother",
  ["grandma","grandmother","granma","granny","grandmom","nana","grandmama","gramma","grandmas"],["grandpa","grandfather","granpa","grandad","granddad","grampa","grandpas"],
  ["rainy","raining","rain","rainey","reiny","rains"],["sunny","sonny","sunnie","sun"],["windy","wendy","wind","windie"],["cloudy","cloud","clouds"],["snowy","snowing","snow"],["four","for","fore","4"],["tuesday","tuesdays","choose day"],["bee","b","be"],["okay","ok"],["cookie","cookies"],["candy","candies"],["pen","pan","pin","penn","ben","pain"],
  // sound-alikes for the phone-English words (dad 2026-11-17: "다른 것도 미리 잘 인식하게")
- ["fridge","bridge","fridges","fritch","fridj"],["white","wait","wide","whyte"],["bus","boss","buzz","bath","buses"],["taxi","taxis","texi","texas"],
+ ["fridge","bridge","fridges","fritch","fridj"],["white","wait","wide","whyte"],["bus","boss","buzz","bath","buses"],["taxi","taxis","texi","texas"],["subway","subways","sub way","subwey"],
  ["picture","pitcher","pictures"],["dog","dock","doug","dogs","dawg"],["bed","bad","bet","bid"],["box","bucks","boxes","fox","box's"],["under","onder","ender","and her"],
  ["cat","cats","kat","kit"],["cute","cue","cuz","cut"],["silver","sylvia","silva"],["full","fool"],["yummy","yami","yummie","yum"],["noodles","noodle","needles"],
  ["troll","trolls","trawl","trol","trail"],["monster","monsters","monstar","munster"],["table","tables","tabel"],["chair","share","cher","chairs"],["hug","hog","huck","hugs"],["late","laid","lade","lady"],
@@ -709,7 +760,7 @@ function easyMatch(target,alts){ const T=toks(target), core=dropMy(T).filter(w=>
 let MATCHYN=null;
 // dad 2026-12-08 ("Korea is very cold" was marked wrong for "It's very cold in Korea."): other right ways to say a sentence pass too,
 // and a tip shows the sentence the app was teaching. ALSO = by hand; alsoOf adds "It's cold in Korea." → "Korea is cold." style ones.
-const ALSO={"It is mine.": ["This is mine.", "That is mine."], "I want some water.": ["I want to drink water."], "I want some sleep.": ["I want to sleep."], "I need some sleep.": ["I need to sleep."], "I can't hear you.": ["I can't hear."], "Can I help you?": ["Do you need help?", "May I help you?"], "Can I go to the bathroom?": ["May I go to the bathroom?", "Can I go to the restroom?"], "I'll take this one.": ["I want this one."], "I went to the playground.": ["I went to a playground."], "It was cold this morning.": ["This morning was cold."], "It was hot today.": ["Today was hot."], "It was rainy today.": ["Today was rainy."], "It was sunny today.": ["Today was sunny."], "I had cake.": ["I ate cake."], "I have a new room.": ["I got a new room."], "My mom gave me a present.": ["Mom gave me a present.", "My mom gave me a gift."], "I didn't have time to eat cake.": ["I had no time to eat cake."], "I had a party with my family.": ["I had a family party."], "It's very cold in Korea.": ["Korea is very cold.", "Korea is so cold."], "It's very cold today.": ["Today is very cold."], "It's very cold outside.": ["Outside is very cold."], "It's very hot in summer.": ["Summer is very hot."], "I take a bus.": ["I ride a bus.", "I take the bus."], "It takes a long time.": ["It takes long."], "My fridge is white.": ["Our fridge is white."], "My fridge is silver.": ["Our fridge is silver."], "My fridge is big.": ["Our fridge is big."], "My fridge is full.": ["Our fridge is full."], "I like your hairband.": ["Your hairband is pretty.", "Your hairband is so pretty."], "They want to eat the grass.": ["The goats want to eat the grass.", "The goats want to eat grass."], "Free time is very short.": ["Break time is very short.", "Recess is very short."], "My dog can't swim.": ["Our dog can't swim."], "I like story books.": ["I like storybooks."], "My favorite color is purple.": ["Purple is my favorite color.", "I like purple the most."], "There is a big mountain on Jeju Island.": ["Jeju Island has a big mountain."], "There is a big beach on Jeju Island.": ["Jeju Island has a big beach."], "There is a nice hotel on Jeju Island.": ["Jeju Island has a nice hotel."], "There is a big park in my town.": ["There is a big park in our town.", "My town has a big park."], "There is a big tree in my school.": ["There is a big tree in our school.", "My school has a big tree."], "There are no people on the island.": ["Nobody is on the island.", "No people are on the island.", "The island has no people."], "There are no houses on the island.": ["The island has no houses."], "There are no trees on the island.": ["The island has no trees."], "There are no cars on the island.": ["The island has no cars."], "I don't have my book.": ["I don't have a book.", "I have no book."], "This is a pet shop.": ["Here is a pet shop.", "It is a pet shop."], "The weather is so nice in Jeju!": ["Jeju weather is so nice.", "It's so nice in Jeju.", "The weather in Jeju is so nice."], "I ate a lot of yummy food.": ["I ate lots of yummy food."], "I'm in Jeju now!": ["Now I'm in Jeju."], "I came here by plane.": ["I came by plane.", "I took a plane here."], "I'm sorry. I didn't do my homework today.": ["Sorry. I didn't do my homework today.", "I'm sorry. I couldn't do my homework today.", "I'm sorry. I didn't do my homework."]};
+const ALSO={"I want to take the subway.": ["I want to ride the subway.", "I want to take a subway.", "I want to ride a subway."], "It is mine.": ["This is mine.", "That is mine."], "I want some water.": ["I want to drink water."], "I want some sleep.": ["I want to sleep."], "I need some sleep.": ["I need to sleep."], "I can't hear you.": ["I can't hear."], "Can I help you?": ["Do you need help?", "May I help you?"], "Can I go to the bathroom?": ["May I go to the bathroom?", "Can I go to the restroom?"], "I'll take this one.": ["I want this one."], "I went to the playground.": ["I went to a playground."], "It was cold this morning.": ["This morning was cold."], "It was hot today.": ["Today was hot."], "It was rainy today.": ["Today was rainy."], "It was sunny today.": ["Today was sunny."], "I had cake.": ["I ate cake."], "I have a new room.": ["I got a new room."], "My mom gave me a present.": ["Mom gave me a present.", "My mom gave me a gift."], "I didn't have time to eat cake.": ["I had no time to eat cake."], "I had a party with my family.": ["I had a family party."], "It's very cold in Korea.": ["Korea is very cold.", "Korea is so cold."], "It's very cold today.": ["Today is very cold."], "It's very cold outside.": ["Outside is very cold."], "It's very hot in summer.": ["Summer is very hot."], "I take a bus.": ["I ride a bus.", "I take the bus."], "It takes a long time.": ["It takes long."], "My fridge is white.": ["Our fridge is white."], "My fridge is silver.": ["Our fridge is silver."], "My fridge is big.": ["Our fridge is big."], "My fridge is full.": ["Our fridge is full."], "I like your hairband.": ["Your hairband is pretty.", "Your hairband is so pretty."], "They want to eat the grass.": ["The goats want to eat the grass.", "The goats want to eat grass."], "Free time is very short.": ["Break time is very short.", "Recess is very short."], "My dog can't swim.": ["Our dog can't swim."], "I like story books.": ["I like storybooks."], "My favorite color is purple.": ["Purple is my favorite color.", "I like purple the most."], "There is a big mountain on Jeju Island.": ["Jeju Island has a big mountain."], "There is a big beach on Jeju Island.": ["Jeju Island has a big beach."], "There is a nice hotel on Jeju Island.": ["Jeju Island has a nice hotel."], "There is a big park in my town.": ["There is a big park in our town.", "My town has a big park."], "There is a big tree in my school.": ["There is a big tree in our school.", "My school has a big tree."], "There are no people on the island.": ["Nobody is on the island.", "No people are on the island.", "The island has no people."], "There are no houses on the island.": ["The island has no houses."], "There are no trees on the island.": ["The island has no trees."], "There are no cars on the island.": ["The island has no cars."], "I don't have my book.": ["I don't have a book.", "I have no book."], "This is a pet shop.": ["Here is a pet shop.", "It is a pet shop."], "The weather is so nice in Jeju!": ["Jeju weather is so nice.", "It's so nice in Jeju.", "The weather in Jeju is so nice."], "I ate a lot of yummy food.": ["I ate lots of yummy food."], "I'm in Jeju now!": ["Now I'm in Jeju."], "I came here by plane.": ["I came by plane.", "I took a plane here."], "I'm sorry. I didn't do my homework today.": ["Sorry. I didn't do my homework today.", "I'm sorry. I couldn't do my homework today.", "I'm sorry. I didn't do my homework."]};
 function alsoOf(t){ const out=[...(ALSO[t]||[])]; let m;
   // dad 2026-12-10: "This is ~" / "That is ~" may be said with It is, "Is this ~?" with Is it
   if((m=String(t).match(/^(?:This|That)(?: is|'s) (.+)$/))) out.push("It is "+m[1]); if((m=String(t).match(/^Is (?:this|that) (.+)$/))) out.push("Is it "+m[1]);
@@ -933,7 +984,9 @@ function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv
     const x=(k==="wm"?L0.filter(m=>S.items[m.id]&&S.items[m.id].due<=today):[]).concat(notRecent(L0,3))[0]; if(x) out.gm.push({type:"pick",kind:k,id:x.id,phone:true}); });
   const say=x=>({type:"say",id:x.id,fresh:!S.items[x.id],phone:true});
   const N=out.nw.map(say), R=out.rv.map(x=>({...say(x),fresh:false})), T=out.tk.map(t=>({type:"talk",id:t.id,phone:true})), G=out.gm;
-  const WC=notRecent(WW,1).map(x=>({type:"pick",kind:"ww",id:x.id,phone:true}));
+  // dad 2026-12-15: 어제는 바뀌어요 — day 1 shows both cards (꼬리 + 변신); then turning: 꼬리 / 변신 / went·want
+  const ptNew=!PAST.some(x=>S.items[x.id]), d3=dayNo()%3;
+  const WC=ptNew?[ptPick(0),ptPick(1)]:d3===0?[ptPick(0)]:d3===1?[ptPick(1)]:notRecent(WW,1).map(x=>({type:"pick",kind:"ww",id:x.id,phone:true}));
   return [N[0],N[1],R[0],WC[0],T[0],N[2],N[3],R[1],G[0],R[2],R[3],WC[1],G[1],R[4]].filter(Boolean).concat(N.slice(4)); }
 const QRX=/^(Is|Are|Do|Does|Can|Was|Were|Will|Should|Did)\b/;
 function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.filter(i=>i.src==="book"&&i.week===w);
@@ -974,7 +1027,7 @@ function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.fi
   const FL=FEEL_PAUSE||!fm?[]:(fMiss.length?fMiss.slice(0,1):fYest?[]:notRecent(FEEL,1)).map(x=>({type:"pick",kind:"feel",id:x.id}));
   return [GM[0],N[0],rv[0],FL[0],N[1],WHO[0],rv[1],N[2],TF[0],rv[2],GM[1],N[3],rv[3],TF[1],OLD[0],rv[4],OLD[1],TF[2],rv[5],OLD[2],TK2[0],TK2[1]].filter(Boolean); }
 // dad 2026-11-22: 대분류(주차) › 중분류(구역) › 소분류(카드 종류) — one name for every card
-const GAMENM={wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",ww:"갔어? 가고 싶어? (went·want)",feel:"어떤 기분일까? (interesting·exciting·amazing)",tt:"가까울까, 멀까?"};
+const GAMENM={pt:"어제는 바뀌어요 (꼬리·변신)",wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",ww:"갔어? 가고 싶어? (went·want)",feel:"어떤 기분일까? (interesting·exciting·amazing)",tt:"가까울까, 멀까?"};
 function catOf(c){ const it=byId[c.id], ph=c.phone||(it&&it.src==="phone")||(c.type==="talk"&&talkById[c.id]&&talkById[c.id].src==="phone");
   const mid=ph?"📞 전화영어":"📘 천일문"; let sub;
   if(c.type==="talk") sub=ph?"선생님 질문 대화":"책 대화";
@@ -1003,7 +1056,7 @@ const LIFE=[["cup","🥤","컵","I need a cup.","컵이 필요해요"],["juice",
  ["bike","🚲","자전거","I can ride a bike.","나는 자전거를 탈 수 있어요"],["swim","🏊","수영하다","I can swim.","나는 수영할 수 있어요"],["sunscreen","🧴","선크림","I need sunscreen.","선크림이 필요해요"],["umbrella","☂️","우산","I have an umbrella.","나는 우산이 있어요"],
  ["rain","🌧️","비","It is raining.","비가 와요"],["cold","🥶","추운","I am cold.","나는 추워요"],["hot","🥵","더운","It is hot.","더워요"],["hungry","🤤","배고픈","I am hungry.","나는 배고파요"],
  ["thirsty","💦","목마른","I am thirsty.","나는 목말라요"],["bed","🛏️","침대","This is my bed.","이건 내 침대예요"],["flashlight","🔦","손전등","I need a flashlight.","손전등이 필요해요"],["fire","🔥","모닥불","Let's sit by the fire.","모닥불 옆에 앉자"],
- ["canoe","🛶","카누","I want to ride a canoe.","카누 타고 싶어요"],["bug","🐛","벌레","There is a bug!","벌레가 있어요!"],["bee","🐝","벌","There is a bee!","벌이 있어요!"],["ice cream","🍦","아이스크림","I want ice cream.","아이스크림 먹고 싶어요"],
+ ["subway","🚇","지하철","I want to take the subway.","지하철 타고 싶어요"],["bug","🐛","벌레","There is a bug!","벌레가 있어요!"],["bee","🐝","벌","There is a bee!","벌이 있어요!"],["ice cream","🍦","아이스크림","I want ice cream.","아이스크림 먹고 싶어요"],
  ["hot dog","🌭","핫도그","I like hot dogs.","나는 핫도그를 좋아해요"],["towel","🛁","수건","I need a towel.","수건이 필요해요"],["boat","⛵","배","We are on a boat.","우리는 배 위에 있어요"],["forest","🌲","숲","Let's walk in the forest.","숲속을 걸어요"]]
  .map(([w,e,ko,s,sko])=>({w,e,ko,s,sko,src:"life"}));
 // picture words from the book, by page (the sentence frame "I can see ~" is the book's own pattern)
@@ -1409,6 +1462,7 @@ let view="home", L=null, gate=null, confirmReset=false, confirmToday=false;
 const app=document.getElementById("app");
 function render(){ if(view==="home") applyRedo8();
   ({home:renderHome,lesson:renderLesson,finish:renderFinish,gate:renderGate,parent:renderParent,cw:renderCW,ld:renderLD,wr:renderWR,wrdone:renderWRDone})[view]();
+  if(view==="lesson"||view==="wr") try{ paintPast(app.querySelector(".card")||app); }catch(e){} // dad 2026-12-15: past verbs in orange on every card
   if(render.last!==view){ window.scrollTo(0,0); render.last=view; }
   { let b=document.getElementById("pvbar"); if(PREVIEW){ if(!b){ b=document.createElement("div"); b.id="pvbar"; document.body.appendChild(b); } b.innerHTML=`👀 내일(${todayStr().slice(5).replace("-","/")}) 미션 미리 해보는 중 · 기록은 안 남아요 <button id="pvend">끝내기</button>`; b.querySelector("#pvend").onclick=endPreview; } else if(b) b.remove(); }
   // dad 2026-11-17: the answer box must be on screen without scrolling by hand
@@ -1497,6 +1551,7 @@ function enterCard(){
     }
   }
   if(c.type==="pick"&&c.kind==="tense"){ const z=TZ[c.id]; c.right=z.right; c.opts=shuffle([z.right,z.wrong]); return; }
+  if(c.type==="pick"&&c.kind==="pt"){ const x=PTZ[c.id]; c.right=x.s; c.st.ph=0; c.st.hl=-1; return; }
   if(c.type==="pick"&&c.kind==="can"){ const x=CZ[c.id]; const yes=Math.random()<.5; c.yes=yes; c.right=`I ${yes?"can":"can't"} ${x.verb}.`; c.opts=[`I can ${x.verb}.`,`I can't ${x.verb}.`];
     // dad 2026-12-10: one day 듣고 고르기 (→ 비교), the next day 그림 보고 말하기
     c.say=true; c.cmpDay=dayNo()%3===0; if(c.say){ // dad 2026-12-10: even dad misses the listening pick → speaking every day, compare screen after it every 3rd day
@@ -1696,9 +1751,9 @@ function talkBody(c){
      ${micBlock(c,"마이크를 터치하고 영어로 말해 봐요!")}${helpRow(c,meSay.text,"hintTalk")}`;
 }
 // dad 2026-11-19: every tap/pick game ends with the whole sentence, heard and said aloud once
-const ECHO=new Set(["where","tense","wm","hs","tt","can","an","be","qf","feel","ww"]);
+const ECHO=new Set(["pt","where","tense","wm","hs","tt","can","an","be","qf","feel","ww"]);
 function echoText(c){ if(c.kind==="can"&&c.st.cmp) return `I can't ${CZ[c.id].verb}.`; if(c.kind==="can") return c.right; if(c.kind==="where") return GZ[c.id].text; if(c.kind==="wm") return MZ[c.id].text; return c.right; }
-function echoPlay(c){ if(c.kind==="can"&&c.st.cmp) return cmpPlay(c); if(c.kind==="can"&&TTSX["^"+c.right]) return playSrc("cmpn",TTSX["^"+c.right],c.right); if(c.kind==="where"){ const g=GZ[c.id]; return playSrc(g.id,g.url,g.text); } if(c.kind==="tense"){ const z=TZ[c.id]; return playSrc(z.id,z.url,z.right); } if(c.kind==="wm"){ const m=MZ[c.id]; return playSrc(m.id,m.url,m.text); } if(c.kind==="feel"){ const it=ITEMS.find(i=>i.text===c.right); if(it) return playItem(it); } return playSrc("pick",null,c.right); }
+function echoPlay(c){ if(c.kind==="pt") return playSrc("pts",ptSrc(c.right),c.right); if(c.kind==="can"&&c.st.cmp) return cmpPlay(c); if(c.kind==="can"&&TTSX["^"+c.right]) return playSrc("cmpn",TTSX["^"+c.right],c.right); if(c.kind==="where"){ const g=GZ[c.id]; return playSrc(g.id,g.url,g.text); } if(c.kind==="tense"){ const z=TZ[c.id]; return playSrc(z.id,z.url,z.right); } if(c.kind==="wm"){ const m=MZ[c.id]; return playSrc(m.id,m.url,m.text); } if(c.kind==="feel"){ const it=ITEMS.find(i=>i.text===c.right); if(it) return playItem(it); } return playSrc("pick",null,c.right); }
 function echoBlock(c,extra){ return `<div class="en">${h(echoText(c))}</div>${extra||""}${c.st.echoOk?"따라 말하기 성공! 💖":micBlock(c,c.kind==="wm"?"따라 말해 봐요!":"문장으로 따라 말해 봐요!")}<div class="btns"><button class="big soft" data-act="playe">🔊 다시 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
 // dad 2026-11-30: the am/is/are rule as a big picture chart; open on a wrong pick, or by the 💡 button; the card waits while it is open
 function beChart(c,x){ const rows=[["am","🙋","I"],["are","👫","you · we · they"],["is","👦👧","he · she · it · this · that"]], ch=c.opts[c.st.chosen], picked=ch?["am","is","are"][c.st.chosen]:null;
@@ -1707,12 +1762,29 @@ function beChart(c,x){ const rows=[["am","🙋","I"],["are","👫","you · we ·
     <div class="en" style="margin-top:6px">${h(x.full)}</div><button class="big next" data-act="bechartok">알겠어요! →</button></div>`; }
 function pickBody(c){
   const done=c.st.fb;
+  if(c.kind==="pt"){ const x=PTZ[c.id], ph=c.st.ph||0, hl=c.st.hl;
+    // dad 2026-12-15: 🅰 꼬리 붙이기 (play → play+ed) / 🅲 변신 (go → went), then she says the past sentence
+    const pastHTML=(grow)=>x.irr?`<span class="mrp ${grow?"grow":""}">${h(x.past)}</span>`:`${h(x.past.slice(0,-2))}<span class="edt ${grow?"grow":""}">${h(x.past.slice(-2))}</span>`;
+    const cell=(k,hd,fm,cls)=>`<div class="ptc ${cls||""} ${hl===k?"on":""}"><div class="hd">${hd}</div><div class="fm">${fm}</div></div>`;
+    const line=`<div class="ptline">${cell(0,"📅 어제·지난 일",ph?pastHTML(false):"❓","p")}${cell(1,"🔁 매일·지금",h(x.now))}${cell(2,"🚀 내일",h(ptFut(x)))}</div>`;
+    if(ph===0) return `${line}<div class="ptbig"><span class="em">${x.e}</span><span class="w">${h(x.now)}</span></div><div class="ptko">${h(x.kn)}</div>
+      <div class="pttip">어제 일이 되면? ${h(x.kn)} → ${kHi(x.kp)} 처럼 영어도 바뀌어요!</div>
+      <button class="ptgo" data-act="ptgo">${x.irr?"🪄 변신!":"🐾 꼬리 붙이기!"}</button>
+      <div class="btns"><button class="big soft" data-act="ptw">🔊 ${h(x.now)}</button><button class="big skip" data-act="skip">다음 →</button></div>`;
+    if(ph===1) return `${line}<div class="ptbig"><span class="em">${x.e}</span><span class="w">${x.irr?`<span class="old">${h(x.now)} →</span>`:""}${pastHTML(true)}</span></div><div class="ptko">${h(x.kn)} → ${kHi(x.kp)}</div>
+      <div class="pttip">${x.irr?`어제가 되면 <b>${h(x.now)}</b> 는 <b>${h(x.past)}</b> 로 변신! 꼬리 대신 모양이 바뀌어요 🪄`:`어제 일엔 꼬리 <b>-ed</b>! 끝에 <b>'드'</b> 소리가 살짝 나요 👂`}</div>
+      <div class="hint">${hl>=0?"잘 들어 봐요… 👂":""}</div>
+      <div class="btns"><button class="big soft" data-act="ptcmp">🔊 ${h(x.now)} · ${h(x.past)}</button><button class="big next" data-act="ptsay">말해 볼래요 →</button></div>`;
+    const words=x.s.split(" "), bi=words.findIndex(w=>w.replace(/[.,!?]/g,"").toLowerCase()===x.past), gap=words.map((w,k)=>k===bi?"____":w).join(" ");
+    return `${line}<div class="ptko" style="font-size:clamp(26px,4.4vh,36px)">${x.e} ${kHi(x.sko)}</div>
+      ${c.st.echoOk?`<div class="feedback good" style="padding:8px">딩동댕! 💖<div class="en">${h(c.right)}</div>${c.st.ptNote?`<small>${h(c.st.ptNote)}</small>`:""}</div>`:`<div class="hint">영어로 말해 봐요! 👉 ${c.st.tries>=2?h(c.right):h(gap)}</div>${c.st.ptNote?`<div class="coach">🐩 ${h(c.st.ptNote)}</div>`:""}${micBlock(c,"")}`}
+      <div class="btns"><button class="big soft" data-act="playe">🔊 정답 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
   if(c.kind==="tense"){ const z=TZ[c.id];
     // dad 2026-11-17: show the two verbs to compare ("어제는 is? was?") and mark them in the choices
     const rw=z.right.split(" "), ww=z.wrong.split(" "), di=rw.findIndex((w,k)=>w!==ww[k]), past=z.when==="어제";
-    const vr=(rw[di]||"").replace(/[.?!]/g,""), vw=(ww[di]||"").replace(/[.?!]/g,""), pair=past?[vw,vr]:[vr,vw];
+    const vr=(rw[di]||"").replace(/[.?!]/g,""), vw=(ww[di]||"").replace(/[.?!]/g,""), pair=past?[vw,vr]:[vr,vw]; c.pair=pair;
     const mark=o=>o.split(" ").map((w,k)=>k===di?`<b class="vk">${h(w)}</b>`:h(w)).join(" ");
-    return `<div class="tags"><span class="tag phone tz">📞 어제 일? 매일 일?</span></div>${done?"":`<div class="when w-${past?"past":"now"}">${past?"📅 어제는":z.when==="매일"?"🔁 매일은":z.when==="내일"?"🚀 내일은":"⏰ 지금은"}<span class="vs">${h(pair[0])}? ${h(pair[1])}?</span></div>`}<div class="ko big">${h(z.ko)}</div>
+    return `<div class="tags"><span class="tag phone tz">📞 어제 일? 매일 일?</span></div>${done?"":`<div class="when w-${past?"past":z.when==="내일"?"fut":"now"}">${past?"📅 어제는":z.when==="매일"?"🔁 매일은":z.when==="내일"?"🚀 내일은":"⏰ 지금은"}<span class="vs">${h(pair[0])}? ${h(pair[1])}?</span></div><div class="tzsnd"><button data-act="tzw0">🔊 ${h(pair[0])}</button><button data-act="tzw1">🔊 ${h(pair[1])}</button></div>`}<div class="ko big">${h(z.ko)}</div>
       ${done?"":`<div class="opts">${c.opts.map((o,k)=>`<button class="opt ${done&&o===c.right?"right":""} ${done&&c.st.chosen===k&&o!==c.right?"wrong":""}" data-pick="${k}" ${done?"disabled":""}>${mark(o)}</button>`).join("")}</div>`}
       ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"}${echoBlock(c,`<small>${h(z.note)}</small>`)}</div>`:""}`; }
   if(c.kind==="where"){ const g=GZ[c.id]; const tb=g.obj==="table";
@@ -1824,6 +1896,7 @@ function bindCard(c){
     const wantsMic = speechOK && ((c.type==="say"&&/^(speak|r\d|tf)$/.test(c.steps[c.st.step])) || (c.type==="talk"&&c.mode!=="choose"));
     const go=()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&!c.st.fb&&!c.st.listening) act(c,"mic"); },350);
     if(c.type==="talk" && c.mode!=="sayA"){ const p=playLine(talkById[c.id],0); if(wantsMic) p.then(go); }
+    else if(c.type==="pick"&&c.kind==="pt"&&!c.st.ph){ setTimeout(()=>{ if(cur()===c&&!c.st.ph) playSrc("ptw1",null,PTZ[c.id].now); },400); }
     else if(c.type==="pick"&&c.kind==="can"&&!c.say){ setTimeout(()=>{ if(cur()===c&&!c.st.fb) echoPlay(c); },400); }
     else if(c.type==="pick"&&c.kind==="ww"&&!c.say){ setTimeout(()=>{ if(cur()===c&&!c.st.fb) playSrc("pick",null,c.right); },400); }
     else if(c.type==="pick"&&c.kind==="grab"){ const g=TK[c.id]; setTimeout(()=>{ if(cur()===c) playSrc(g.id+"l",null,g.line); },400); }
@@ -1929,14 +2002,24 @@ async function act(c,a){
     render(); if(speechOK&&!r.aborted) setTimeout(()=>{ if(cur()===c&&!c.st.fb&&!c.st.listening&&!document.hidden) act(c,"mic"); },c.st.tries===3?2600:900);
     return; }
   if(c.type==="pick" && a==="playe") return echoPlay(c);
+  if(c.type==="pick" && (a==="tzw0"||a==="tzw1")&&c.pair) return playSrc("tzw",null,c.pair[+a.slice(-1)].toLowerCase());
+  if(c.type==="pick" && c.kind==="pt"){ const x=PTZ[c.id];
+    if(a==="ptw") return playSrc("ptw1",null,x.now);
+    if(a==="ptcmp") return ptPlay(c);
+    if(a==="ptgo"){ if(c.st.ph) return; c.st.ph=1; chime(); render(); await new Promise(z=>setTimeout(z,700)); await ptPlay(c); await new Promise(z=>setTimeout(z,600)); if(cur()===c&&view==="lesson"&&c.st.ph===1&&c.st.hl===-1) act(c,"ptsay"); return; }
+    if(a==="ptsay"){ c.st.ptTok=(c.st.ptTok||0)+1; stopAll(); c.st.ph=2; c.st.hl=-1; c.st.echo=true; c.st.tries=0; c.st.heard=""; render(); await echoPlay(c); setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk) act(c,"mic"); },350); return; } }
   if(c.type==="pick" && a==="bechart"){ c.st.chart=true; return render(); }
   if(c.type==="pick" && a==="bechartok"){ c.st.chart=false; if(c.st.waitNext) return act(c,"next"); render(); if(c.st.echo&&!c.st.echoOk&&speechOK&&!c.st.listening) setTimeout(()=>{ if(cur()===c&&!c.st.chart) act(c,"mic"); },400); return; }
   if(c.type==="pick" && a==="mic" && ECHO.has(c.kind) && c.st.echo){ if(c.st.listening||c.st.echoOk) return; const g={text:echoText(c)}; c.st.listening=true; render(); const r=await listenOnce();
     if(cur()!==c||view!=="lesson") return; c.st.listening=false; if((r.err&&!speechOK)||micBusy){ render(); return; }
-    c.st.heard=(r.alts&&r.alts[0])||"(잘 안 들렸어요)"; const ok=!!(r.alts&&matches(g.text,r.alts,true));
+    c.st.heard=(r.alts&&r.alts[0])||"(잘 안 들렸어요)"; let ok=!!(r.alts&&matches(g.text,r.alts,true));
+    if(c.kind==="pt"&&r.alts&&r.alts.length){ const x=PTZ[c.id], hw=toks(r.alts[0]), hasNow=hw.includes(x.now), hasPast=hw.includes(x.past); c.st.ptNote="";
+      // a 변신 word said in the "now" shape is not the past yet; a missing -ed tail passes (the tablet often drops the soft 'd') with a tip
+      if(x.irr&&hasNow&&!hasPast){ ok=false; c.st.ptNote=`어제 일이니까 ${x.now} 말고 ${x.past}!`; }
+      else if(!x.irr&&hasNow&&!hasPast&&(ok||matches(g.text.replace(new RegExp("\\b"+x.past+"\\b"),x.now),r.alts,true))){ ok=true; c.st.ptNote=`꼬리 '드'까지 말하면 더 멋져요: ${x.past}`; } }
     if(ok&&c.kind==="can"&&c.say&&c.cmpDay&&!c.st.cmp){ if(!c.st.tries) srs(S.items,c.id,true); chime(); c.st.cmp=true; c.st.fb="good"; c.st.tries=0; c.st.heard=""; c.st.hl=-1; render(); new Promise(r=>setTimeout(r,900)).then(()=>cmpPlay(c)).then(()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&speechOK&&!c.st.listening&&!c.st.echoOk&&c.st.hl===-1) act(c,"mic"); },350)); return; }
-    if(ok){ c.st.echoOk=true; if((c.kind==="qf"||((c.kind==="ww"||c.kind==="can")&&c.say))&&!c.st.tries) srs(S.items,c.id,true); chime(); render(); autoNext(c,c.kind==="qf"?echoPlay(c):null,1800); return; }
-    if(r.alts&&r.alts.length){ if(r.alts[0]) c.st.raw=r.alts[0]; c.st.tries=(c.st.tries||0)+1; if((c.kind==="ww"||c.kind==="can")&&c.say){ buzz(); if(c.st.tries===1) srs(S.items,c.id,false); if(c.st.tries===2){ render(); await echoPlay(c); } } else if(c.kind==="qf"){ if(c.st.tries===1) srs(S.items,c.id,false); if(c.st.tries>=2&&!c.st.showQ){ c.st.showQ=true; render(); await echoPlay(c); } } else buzz(); }
+    if(ok){ c.st.echoOk=true; if((c.kind==="qf"||c.kind==="pt"||((c.kind==="ww"||c.kind==="can")&&c.say))&&!c.st.tries) srs(S.items,c.id,true); chime(); render(); autoNext(c,c.kind==="qf"?echoPlay(c):null,1800); return; }
+    if(r.alts&&r.alts.length){ if(r.alts[0]) c.st.raw=r.alts[0]; c.st.tries=(c.st.tries||0)+1; if(((c.kind==="ww"||c.kind==="can")&&c.say)||c.kind==="pt"){ buzz(); if(c.st.tries===1) srs(S.items,c.id,false); if(c.st.tries===2){ render(); await echoPlay(c); } } else if(c.kind==="qf"){ if(c.st.tries===1) srs(S.items,c.id,false); if(c.st.tries>=2&&!c.st.showQ){ c.st.showQ=true; render(); await echoPlay(c); } } else buzz(); }
     render();
     if(speechOK&&!r.aborted) setTimeout(()=>{ if(cur()===c&&!c.st.echoOk&&!c.st.listening&&!document.hidden) act(c,"mic"); },900);
     return; }
@@ -2044,7 +2127,7 @@ hot:["🥵☀️","여름에 땀이 뻘뻘 나요","It is ___.","더워요."],
 hungry:["🤤🍔","밥 먹을 시간! 배에서 꼬르륵 소리가 나요","I am ___.","나는 배고파요."],
 bed:["🛏️🌙","밤에 누워서 쿨쿨 자는 곳","I go to ___.","나는 자러 가요."],
 fire:["🔥🏕️","캠핑에서 나무를 태워 따뜻하게 하는 것, 마시멜로를 구워요","Let's sit by the ___.","모닥불 옆에 앉자."],
-canoe:["🛶🏞️","노를 저어 호수를 건너는 길쭉한 작은 배","I paddle a ___.","나는 카누 노를 저어요."],
+subway:["🚇🚉","땅속 굴로 달리는 긴 열차, 역에서 타요","I take the ___.","나는 지하철을 타요."],
 bug:["🐛🐜","풀숲에 사는 작은 꿈틀이, 다리가 많아요","There is a ___!","벌레가 있어요!"],
 bee:["🐝🌼","노랗고 까만 줄무늬, 윙윙 날아서 꿀을 모아요","There is a ___!","벌이 있어요!"],
 towel:["🛁🧺","씻고 나서 몸의 물기를 닦는 천","I need a ___.","수건이 필요해요."],
@@ -2333,8 +2416,8 @@ function todayTable(raw){ // dad 2026-11-22: today's cards in the order she sees
   const txt=c=>{ const it=byId[c.id];
     if(c.type==="say") return it.text+(it.ko?` <span class="note">${h(it.ko)}</span>`:"");
     if(c.type==="talk") return talkById[c.id].lines.map(l=>h(l.text)).join(" / ");
-    const o=(({grab:TK,be:BEZ,qf:QZ,can:CZ,an:AZ,wm:MZ,tense:TZ,where:GZ})[c.kind]||{})[c.id]||{};
-    return h(c.kind==="hs"?it.text:c.kind==="grab"?o.line+" → "+o.say:c.kind==="tense"?o.right+" / "+o.wrong:c.kind==="wm"?o.text+" ("+(o.ko||"")+")":c.kind==="be"?o.full:c.kind==="qf"?o.stmt+" → "+o.q:c.kind==="can"?"I can / can't "+o.verb:c.kind==="an"?"a / an "+o.word:c.kind==="where"?o.text:c.id); };
+    const o=(({grab:TK,be:BEZ,qf:QZ,can:CZ,an:AZ,wm:MZ,tense:TZ,where:GZ,pt:PTZ})[c.kind]||{})[c.id]||{};
+    return h(c.kind==="pt"?o.now+" → "+o.past+" · "+o.s:c.kind==="hs"?it.text:c.kind==="grab"?o.line+" → "+o.say:c.kind==="tense"?o.right+" / "+o.wrong:c.kind==="wm"?o.text+" ("+(o.ko||"")+")":c.kind==="be"?o.full:c.kind==="qf"?o.stmt+" → "+o.q:c.kind==="can"?"I can / can't "+o.verb:c.kind==="an"?"a / an "+o.word:c.kind==="where"?o.text:c.id); };
   const rows=q.map(c=>[...catOf(c),txt(c)]);
   if(wrOn()&&wrRec().last!==todayStr()){ const P=wrPlan(); wrQueue(P).forEach(c=>{ const [m,sb]=wrCatOf(c);
     rows.push([m,sb,h(c.x?c.x.w+(c.k==="say"?" → "+c.x.s:""):c.k==="intro"?P.words.map(w=>w.w).join(", "):c.k==="sound"?P.snd.snd+" : "+P.snd.words.map(w=>w.w).join(", "):c.k==="cold"?c.it.text:c.k==="story"?c.page+"쪽 "+(c.old?"(예전 쪽 다시)":c.again?"(어제 쪽 다시)":"(오늘의 새 쪽)"):"")]); }); }
