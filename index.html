@@ -656,7 +656,8 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/20-2"; // shown on home (under the chips) and in the parent screen
+const APPV="12/20-3";
+const HS_OFF=true; // dad 2026-12-20: 누구일까 (he·she) removed — she knows he/she, but the tablet often mishears it and the card felt like a repeat failure // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -952,7 +953,7 @@ function buildQueue(wArg){
     pick.forEach(d=>q.push({type:"say",id:d.id,fresh:true}));
   });
   const hsPool=ITEMS.filter(i=>i.week===w&&(i.who===HE||i.who===SHE)&&/^(he|she|is he|is she|does he|does she)\b/i.test(i.text));
-  shuffle(hsPool).slice(0,S.whoCount??3).forEach(x=>q.push({type:"pick",kind:"hs",id:x.id}));
+  if(!HS_OFF) shuffle(hsPool).slice(0,S.whoCount??3).forEach(x=>q.push({type:"pick",kind:"hs",id:x.id}));
   if(w===5){ const tt=ITEMS.filter(i=>i.week===5&&!i.q&&/^(This|That) is/.test(i.text)); if(tt.length) q.push({type:"pick",kind:"tt",id:pickOne(tt).id}); }
   const weak=wArg?[]:ITEMS.filter(i=>i.week!==w&&S.items[i.id]&&S.items[i.id].recentWrong>0).slice(0,ph.length?Math.max(2,S.reviewCap-2):S.reviewCap);
   weak.forEach(it=>q.push({type:"say",id:it.id,fresh:false}));
@@ -1045,7 +1046,7 @@ function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.fi
   const used=new Set(rv.map(c=>c.id)); const OLD=notRecent(ITEMS.filter(i=>i.src==="book"&&i.week<w&&S.items[i.id]&&!used.has(i.id)),2).map(i=>({type:"say",id:i.id,fresh:false,old:true,fmt:"ko"})); // dad 2026-12-10: 3 → 2
   // 누구일까 (he / she): 1
   const hsP=ITEMS.filter(i=>i.week<=w&&(i.who===HE||i.who===SHE)&&/^(he|she|is he|is she|does he|does she)\b/i.test(i.text)); const hsM=hsP.filter(i=>byId[i.base]&&S.items[i.base]);
-  const WHO=notRecent(hsM.length>=3?hsM:hsP,1).map(i=>({type:"pick",kind:"hs",id:i.id}));
+  const WHO=HS_OFF?[]:notRecent(hsM.length>=3?hsM:hsP,1).map(i=>({type:"pick",kind:"hs",id:i.id}));
   // game: 1, turning each day: can/can't, a/an, am·is·are, 물어보는 말로
   // dad 2026-12-07: can/can't every day (important for camp) + one of a/an, am·is·are, 물어보는 말로 turning each day
   // dad 2026-12-10: a/an pick game dropped (too hard for now; "an apple" only heard inside sentences) → am·is·are and 물어보는 말 take turns
