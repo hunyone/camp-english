@@ -187,7 +187,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .cmprow.on{border-color:var(--pine);opacity:1;transform:scale(1.03);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .askother{position:fixed;inset:0;background:rgba(60,40,90,.35);display:flex;align-items:center;justify-content:center;z-index:9999}
 .askother .box{background:#fff;border-radius:28px;padding:28px 34px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
-.rimg{height:1.05em;width:auto;vertical-align:middle;display:inline-block}.rare-t{font-family:var(--f-disp);font-weight:900;font-size:26px;color:#E0559A;animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+.ssvg{height:1.2em;width:1.2em;vertical-align:middle;display:inline-block}.ssvg.bill{width:1.6em;height:.96em}.rimg{height:1.05em;width:auto;vertical-align:middle;display:inline-block}.rare-t{font-family:var(--f-disp);font-weight:900;font-size:26px;color:#E0559A;animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
 .xs{position:relative;display:inline-block;line-height:1}.xs .tree{position:absolute;font-size:.45em;right:-.25em;bottom:-.1em}.slot:has(.xs){overflow:visible}.xs .hat{position:absolute;width:.62em;height:.52em;top:-.3em;left:.36em;transform:rotate(14deg)}
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.snow i{position:absolute;top:-30px;color:#fff;text-shadow:0 0 4px #B9A6E8;font-style:normal;opacity:.9;animation:snowf linear infinite}
 @keyframes snowf{to{transform:translate(30px,105vh) rotate(200deg)}}
@@ -449,8 +449,18 @@ const XSTK=["🐶","🐱","🐰","🐻","🐼","🐨","🐹","🦊","🐯","🐷
 let RARE=null; try{ idbGet("rare").then(t=>{ try{ if(t){ RARE=JSON.parse(t); if(typeof render==="function"&&(view==="home"||view==="parent"||view==="finish")) render(); } }catch(e){} }); }catch(e){}
 const rareOf=x=>RARE&&RARE.items&&RARE.items.find(i=>"R:"+i.id===x);
 const XFACE=new Set(["🐶","🐱","🐰","🐻","🐼","🐨","🐹","🦊","🐯","🐷","🐸","🐵","🦁","🐮","🐭","🐥","🐤","🐣","🐧","🦄","🐻‍❄️","🦉","🐿️","🦔","🫎","🐺","🐴","🐔","🐙","🦝","🐒","🐈","🐕","🐇","🐀","🐁","🦌","🐑","🐢","🦋","🐝","🐞","🦒","🐘","🦭","🐳","🐬"]); // dad 12/15: 서현 — every animal face wears the santa hat in December, old stickers too
-const stk=x=>{ x=String(x||""); if(XMAS&&XFACE.has(x)) x+="🎅"; if(x.startsWith("R:")){ const r=rareOf(x); return r?`<img class="rimg" src="${r.img}" alt="${h(r.name||"")}">`:"🌟"; } if(x.length>2&&x.endsWith("🎄")) return `<span class="xs">${h(x.slice(0,-2))}<span class="tree">🎄</span></span>`; return x.length>2&&x.endsWith("🎅")?`<span class="xs">${h(x.slice(0,-2))}${XHAT}</span>`:h(x); };
+const stk=x=>{ x=String(x||""); if(x.startsWith("M:")&&LDSQ[x.slice(2)]) return `<svg class="ssvg" viewBox="0 0 100 100" role="img" aria-label="${LDSQN[x.slice(2)]} 말랑이">${LDSQ[x.slice(2)]}</svg>`; if(x.startsWith("B:")&&BILL[x.slice(2)]) return billSvg(x.slice(2));
+  if(XMAS&&XFACE.has(x)&&!(S.stickers||[]).includes(x+"🎅")) x+="🎅"; /* dad 12/20: no hat on the old plain one when its santa-hat twin is in the collection */ if(x.startsWith("R:")){ const r=rareOf(x); return r?`<img class="rimg" src="${r.img}" alt="${h(r.name||"")}">`:"🌟"; } if(x.length>2&&x.endsWith("🎄")) return `<span class="xs">${h(x.slice(0,-2))}<span class="tree">🎄</span></span>`; return x.length>2&&x.endsWith("🎅")?`<span class="xs">${h(x.slice(0,-2))}${XHAT}</span>`:h(x); };
+// dad 2026-12-20: 서현 knows her collection by heart — every sticker in it must look different; new: cute won bills + 말랑이 + more emoji
+const BILL={"1000":["#5B9BE6","#DCEBFF"],"5000":["#F08A3C","#FFE6D2"],"10000":["#3FAE6A","#DDF4E4"]};
+const billSvg=v=>{ const [c,bg]=BILL[v], t=Number(v).toLocaleString("ko-KR")+"원"; return `<svg class="ssvg bill" viewBox="0 0 150 90" role="img" aria-label="${t}"><rect x="3" y="3" width="144" height="84" rx="12" fill="${bg}" stroke="${c}" stroke-width="5"/><rect x="12" y="12" width="126" height="66" rx="7" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="5 4"/><circle cx="122" cy="45" r="16" fill="#fff" stroke="${c}" stroke-width="3"/><circle cx="116" cy="42" r="2.4" fill="#3B2A2A"/><circle cx="128" cy="42" r="2.4" fill="#3B2A2A"/><path d="M116 49 Q122 54 128 49" stroke="#3B2A2A" stroke-width="2" fill="none" stroke-linecap="round"/><text x="56" y="${v.length>4?52:55}" text-anchor="middle" font-size="${v.length>4?32:40}" font-weight="900" fill="${c}" font-family="sans-serif" textLength="${v.length>4?86:80}" lengthAdjust="spacingAndGlyphs">${v}</text><text x="56" y="75" text-anchor="middle" font-size="16" font-weight="900" fill="${c}" font-family="sans-serif">원</text></svg>`; };
+const STK_SPECIAL=Object.keys(BILL).map(v=>"B:"+v).concat(["mandu","toast","peach","strawberry","bear","bunny","chick","mochi"].map(k=>"M:"+k));
+const STK_EXTRA=["🍉","🍑","🍋","🍇","🥝","🍪","🍫","🧸","🎈","🎠","🎡","🪅","🌙","☀️","🌻","🌺","🍀","🍄","🌵","🐳","🐬","🐠","🐞","🐝","🐢","🦒","🐘","🦭","🐙","🦩","🦚","🐣","🐤","🦕","🦖","🐲","🎨","🎹","🎸","🩰","⚽","🏀","🛼","🚲","🚀","🛸","🌍","🏰","🎪","🍿","🥨","🧇","🥞","🍔","🍟","🍕","🌮","🍙","🍡","🍬","🧃","🍧","🍨","🥐","🧀","💎","🔮","🪐","☁️","❄️"];
 const STICKERS = XMAS?XSTK:["🐰","🧁","🦄","💗","🐼","🍓","🌈","🌸","🐥","👑","🐱","🍰","🧚","💖","🐶","🍩","🪄","🌷","🐹","🍭","👸","💕","🐨","🍦","🎀","🌼","🦋","🍒","⭐","🎂"];
+const STK_ALL=[...new Set([...STICKERS,"🐰","🧁","🦄","💗","🐼","🍓","🌈","🌸","🐥","👑","🐱","🍰","🧚","💖","🐶","🍩","🪄","🌷","🐹","🍭","👸","💕","🐨","🍦","🎀","🌼","🦋","🍒","⭐","🎂",...STK_EXTRA])];
+// 3 options she doesn't own yet: season stickers first, one slot for a bill/말랑이 while any are left; never an owned one
+function stkOpts(owned){ const nw=a=>shuffle(a.filter(x=>!owned.has(x))), sp=nw(STK_SPECIAL), se=nw(STICKERS), ot=nw(STK_ALL.filter(x=>!STICKERS.includes(x)));
+  const o=[]; if(sp.length) o.push(sp[0]); for(const x of [...se,...ot,...sp.slice(1)]){ if(o.length>=3) break; if(!o.includes(x)) o.push(x); } return o.length?o:["⭐"]; }
 const INTERVALS = [0,1,2,4,7,14,30];
 const LS_KEY = "cheonilmun-camp-v3";
 const SKIP = new Set(["He doesn't have a bike.", "He doesn't have a dream.", "He doesn't have a plan.", "He doesn't have a sister.", "He's not angry.", "He's not busy.", "He's not hurt.", "He's not kind.", "He's not late.", "He's not nervous.", "He's not popular.", "He's not sleepy.", "He's not sure.", "He's not tired.", "He's not worried.", "Is he brave?", "Is he busy?", "Is he in the bathroom?", "Is he in the classroom?", "Is he in the kitchen?", "Is he kind?", "Is he late?", "Is he popular?", "Is he sleepy?", "Is he sure?", "Is she cute?", "Is she funny?", "Is she hungry?", "Is she in the playground?", "Is she in the room?", "Is she okay?", "Is she ready?", "Is she smart?", "Is she tall?", "Is she thirsty?", "She doesn't have a brother.", "She doesn't have a pet.", "She doesn't have a question.", "She doesn't have a test.", "She doesn't have homework.", "She's not angry.", "She's not funny.", "She's not hungry.", "She's not hurt.", "She's not nervous.", "She's not okay.", "She's not ready.", "She's not smart.", "She's not tall.", "She's not thirsty.", "She's not tired.", "She's not worried."]); // drills dad asked to drop (2026-11-03): one he + one she per sentence
@@ -620,7 +630,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/15-2"; // shown on home (under the chips) and in the parent screen
+const APPV="12/20-1"; // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
 const POODLE=XMAS?POODLE0.replace(/<\/svg>$/,'<g transform="rotate(-14 60 20)"><path d="M30 30 C38 4 66 -6 92 6 C84 12 80 20 82 30 Z" fill="#E0464E"/><circle cx="92" cy="6" r="8" fill="#fff"/><rect x="26" y="24" width="62" height="14" rx="7" fill="#fff"/></g></svg>'):POODLE0;
@@ -2060,11 +2070,11 @@ function finishLesson(){ logCards();
   if(wrOn()&&!S.days[today]){ S.spk={date:today,n:L.total,wrong:L.wrong.size,week:wk,secs}; save(); return wrStart(true); } // dad 2026-11-20: 단어 + 읽기 6 min after speaking
   finalizeDay(L.total,L.wrong.size,wk,secs);
 }
-function finalizeDay(n,wrong,wk,secs){ const today=todayStr(), owned=new Set(S.stickers), choices=STICKERS.filter(s=>!owned.has(s));
-  const opts=shuffle(choices.length>=3?choices:STICKERS).slice(0,3); if(!L) L={}; W=null;
+function finalizeDay(n,wrong,wk,secs){ const today=todayStr(), owned=new Set(S.stickers);
+  const opts=shuffle(stkOpts(owned)); if(!L) L={}; W=null;
   // dad 2026-12-11: ✨희귀✨ 먼작귀 sticker on a combo-record day or a day with ≥85% right on the first try
   const good=S.recDay===today||(n>=5&&(n-wrong)/n>=.85), rr=RARE&&RARE.items&&RARE.items.length?RARE.items.map(i=>"R:"+i.id):[];
-  if(good&&rr.length){ const nw=rr.filter(x=>!owned.has(x)); opts[0]=pickOne(nw.length?nw:rr); }
+  if(good&&rr.length){ const nw=rr.filter(x=>!owned.has(x)); if(nw.length) opts[0]=pickOne(nw); }
   const pick=opts[0]; L.stkOpts=opts;
   // dad 2026-11-30: the sticker comes after the 🎁 보너스 낱말퀴즈 (if a board can't be made, right away as before)
   if(!S.days[today]){ if(bonusRec()){ S.days[today]={sticker:"🎁",pend:opts,n,wrong,week:wk,secs}; L.stkOpts=null; } else { S.days[today]={sticker:pick,n,wrong,week:wk,secs}; S.stickers.push(pick); } }
@@ -2498,7 +2508,7 @@ function renderParent(){
   $("rc").onchange=e=>{S.reviewCap=+e.target.value;save();};
   $("dep").onchange=e=>{ if(e.target.value){S.depart=e.target.value;save();render();} };
   $("skip").onclick=()=>{S.offset++;save();render();};
-  if($("markdone")) $("markdone").onclick=()=>{ const today=todayStr(), wk=curWeek(), owned=new Set(S.stickers), ch=STICKERS.filter(x=>!owned.has(x)), pk=pickOne(ch.length?ch:STICKERS);
+  if($("markdone")) $("markdone").onclick=()=>{ const today=todayStr(), wk=curWeek(), owned=new Set(S.stickers), pk=stkOpts(owned)[0];
     S.days[today]={sticker:pk,n:0,wrong:0,week:wk,secs:0}; S.stickers.push(pk); if(wk!==-1){ S.weekPass=S.weekPass||{}; S.weekPass[wk]=(S.weekPass[wk]||0)+1; S.nextWeek=nextAfter(wk); } S.session=null; save(); render(); };
   if($("today0ask")) $("today0ask").onclick=()=>{ confirmToday=true; render(); };
   if($("today0no")) $("today0no").onclick=()=>{ confirmToday=false; render(); };
@@ -2526,6 +2536,10 @@ function markRight(id){ const s=S.items[id]; if(!s) return; s.wrong=0; s.recentW
 if(!S.mig1130){ S.mig1130=true; ITEMS.filter(i=>S.items[i.id]&&S.items[i.id].wrong>0).sort((a,b)=>S.items[b.id].recentWrong-S.items[a.id].recentWrong||S.items[b.id].wrong-S.items[a.id].wrong).slice(0,8).filter(i=>!/worried/i.test(i.text)).forEach(i=>markRight(i.id)); save(); }
 if(!S.mig1210r){ S.mig1210r=1; const r=S.wr; if(r&&r.u3) for(const k in r.u3) if(r.u3[k]==="2026-12-10") delete r.u3[k]; save(); } // dad 2026-12-10: she was tired and skipped 읽기 → that piece again
 if(!S.redo8){ S.redo8={from:"2026-12-09"}; save(); }
+// dad 2026-12-20: the same sticker twice in the collection → the later copy becomes a new sticker she doesn't have (that day's sticker too)
+if(!S.mig1220s){ S.mig1220s=1; const seen=new Set(), owned=new Set(S.stickers), days=Object.keys(S.days||{}).sort();
+  const cnt={}, dl={}; S.stickers=S.stickers.map(x=>{ cnt[x]=(cnt[x]||0)+1; if(!seen.has(x)){ seen.add(x); return x; } const nx=stkOpts(owned)[0]; owned.add(nx); seen.add(nx);
+    const d=dl[x]||(dl[x]=days.filter(k=>S.days[k].sticker===x)); if(d[cnt[x]-1]) S.days[d[cnt[x]-1]].sticker=nx; return nx; }); save(); }
 // dad 2026-12-08: a pack with more weeks (17~30, later ~52) continues the new-sentence path after the last week instead of going back to week 1
 if(MAXW>(S.packMax||16)){ if(S.bookWeek>=(S.packMax||16)&&S.bookWeek<MAXW) S.bookWeek=MAXW; S.packMax=MAXW; save(); }
 if(!S.rev1120){ S.rev1120=true; if(S.session&&S.session.date>="2026-11-20"&&!S.session.queue.some(c=>c.fmt)) S.session=null; save(); } // a 11/20 mission previewed before the new mixing must be rebuilt
