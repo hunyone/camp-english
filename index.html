@@ -559,7 +559,7 @@ function idWhy(x,kp){ const sj=x.subj, ct=/'s/.test(x.text)?` <small>(${sj}'s = 
 // dad 2026-12-20: she always answers "It was good." and stops → the poodle asks "And what else?" and she says one more thing she did (things she really does; no TV)
 const AND=[["and0","📚","책 읽기","책을 읽었어요.","I read a book.",[["read","red","reading"],["book","books"]]],
  ["and1","🎵","음악 듣기","음악을 들었어요.","I listened to music.",[["listened","listen","listening"],["music"]]],
- ["and2","🪢","줄넘기","줄넘기를 했어요.","I jumped rope.",[["jumped","jump","jumping"],["rope","ropes"]]],
+ ["and2","🤸","줄넘기","줄넘기를 했어요.","I jumped rope.",[["jumped","jump","jumping"],["rope","ropes"]]],
  ["and3","🏓","탁구","탁구를 쳤어요.","I played ping-pong.",[["played","play","playing"],["ping","pong","pingpong"]]],
  ["and4","💬","친구랑 이야기","친구들이랑 이야기했어요.","I talked with my friends.",[["talked","talk","talking"],["friend","friends"]]],
  ["and5","🍪","두근두근 간식","두근두근(방과후)에서 간식을 먹었어요.","I ate snacks after school.",[["ate","eat","eight"],["snack","snacks"]]],
@@ -656,7 +656,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/20-3";
+const APPV="12/20-4";
 const HS_OFF=true; // dad 2026-12-20: 누구일까 (he·she) removed — she knows he/she, but the tablet often mishears it and the card felt like a repeat failure // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
@@ -1101,18 +1101,18 @@ const LIFE=[["cup","🥤","컵","I need a cup.","컵이 필요해요"],["juice",
  ["hot dog","🌭","핫도그","I like hot dogs.","나는 핫도그를 좋아해요"],["towel","🛁","수건","I need a towel.","수건이 필요해요"],["boat","⛵","배","We are on a boat.","우리는 배 위에 있어요"],["forest","🌲","숲","Let's walk in the forest.","숲속을 걸어요"]]
  .map(([w,e,ko,s,sko])=>({w,e,ko,s,sko,src:"life"}));
 // picture words from the book, by page (the sentence frame "I can see ~" is the book's own pattern)
-const BOOKW=[[4,"walk","🚶","걷다","We walk up the hill.","우리는 언덕을 걸어 올라가요"],[4,"jump","🦘","뛰다","The dog jumps up and down.","강아지가 펄쩍펄쩍 뛰어요"],[4,"hill","⛰️","언덕","I can see a hill.","언덕이 보여요"],[6,"look","👀","보다","Look at the bus.","버스를 봐요"],[6,"read","📖","읽다","I can read it.","나는 그거 읽을 수 있어요"],[10,"big","🐘","큰","The pig is big.","그 돼지는 커요"],[10,"little","🐭","작은","Jane likes the little pigs.","제인은 작은 돼지들이 좋아요"],[14,"eat","🍽️","먹다","We want to eat.","우리는 먹고 싶어요"],[18,"sit","🧘","앉다","We sit by the tree.","우리는 나무 옆에 앉아요"],[22,"run","🏃","달리다","Pat runs after the rabbits.","팻이 토끼들을 쫓아 달려요"],[24,"pull","🪢","당기다","Peter pulls the dog.","피터가 강아지를 당겨요"],[46,"draw","✏️","그리다","I like to draw.","나는 그림 그리는 게 좋아요"],[4,"dog","🐕","강아지","I can see a dog.","강아지가 보여요"],[4,"milk","🥛","우유","I want some milk.","우유 마시고 싶어요"],[4,"cat","🐈","고양이","I can see a cat.","고양이가 보여요"],
+const BOOKW=[[4,"walk","🚶","걷다","We walk up the hill.","우리는 언덕을 걸어 올라가요"],[4,"jump","🦘","뛰다","The dog jumps up and down.","강아지가 펄쩍펄쩍 뛰어요"],[4,"hill","⛰️","언덕","I can see a hill.","언덕이 보여요"],[6,"look","👀","보다","Look at the bus.","버스를 봐요"],[6,"read","📖","읽다","I can read it.","나는 그거 읽을 수 있어요"],[10,"big","🐘","큰","The pig is big.","그 돼지는 커요"],[10,"little","🐭","작은","Jane likes the little pigs.","제인은 작은 돼지들이 좋아요"],[14,"eat","🍽️","먹다","We want to eat.","우리는 먹고 싶어요"],[18,"sit","🧘","앉다","We sit by the tree.","우리는 나무 옆에 앉아요"],[22,"run","🏃","달리다","Pat runs after the rabbits.","팻이 토끼들을 쫓아 달려요"],[24,"pull","💪","당기다","Peter pulls the dog.","피터가 강아지를 당겨요"],[46,"draw","✏️","그리다","I like to draw.","나는 그림 그리는 게 좋아요"],[4,"dog","🐕","강아지","I can see a dog.","강아지가 보여요"],[4,"milk","🥛","우유","I want some milk.","우유 마시고 싶어요"],[4,"cat","🐈","고양이","I can see a cat.","고양이가 보여요"],
  [6,"car","🚗","자동차","I can see a car.","자동차가 보여요"],[6,"house","🏠","집","I can see a house.","집이 보여요"],[6,"flower","🌸","꽃","I like flowers.","나는 꽃을 좋아해요"],[6,"bus","🚌","버스","I can see a bus.","버스가 보여요"],
  [8,"fish","🐟","물고기","I can see a fish.","물고기가 보여요"],[8,"tree","🌳","나무","I can see a tree.","나무가 보여요"],[10,"pig","🐷","돼지","I can see a pig.","돼지가 보여요"],[10,"apple","🍎","사과","I like apples.","나는 사과를 좋아해요"],
  [10,"cake","🍰","케이크","I want some cake.","케이크 먹고 싶어요"],[10,"cow","🐄","소","I can see a cow.","소가 보여요"],[12,"farm","🚜","농장","This is a farm.","여기는 농장이에요"],[12,"sea","🌊","바다","I can see the sea.","바다가 보여요"],
  [14,"train","🚂","기차","I can see a train.","기차가 보여요"],[14,"toy","🧸","장난감","I have a toy.","나는 장난감이 있어요"],[16,"sun","☀️","해","I can see the sun.","해가 보여요"],[18,"tea","🍵","차","I want some tea.","차 마시고 싶어요"],
- [20,"ball","⚽","공","Let's play with the ball.","공 가지고 놀자"],[22,"rabbit","🐇","토끼","I can see a rabbit.","토끼가 보여요"],[26,"shop","🏪","가게","Let's go to the shop.","가게에 가자"],[28,"chair","🪑","의자","I sit on a chair.","나는 의자에 앉아요"],
+ [20,"ball","⚽","공","Let's play with the ball.","공 가지고 놀자"],[22,"rabbit","🐇","토끼","I can see a rabbit.","토끼가 보여요"],[26,"shop","🏪","가게","Let's go to the shop.","가게에 가자"],[28,"chair","💺","의자","I sit on a chair.","나는 의자에 앉아요"],
  [30,"boy","👦","남자아이","I can see a boy.","남자아이가 보여요"],[30,"girl","👧","여자아이","I can see a girl.","여자아이가 보여요"],[30,"school","🏫","학교","I go to school.","나는 학교에 가요"],[32,"street","🛣️","길","Look at the street.","길을 봐요"],
  [32,"station","🚉","역","We go to the station.","우리는 역에 가요"],[36,"window","🪟","창문","Look out of the window.","창밖을 봐요"],[40,"bag","👜","가방","This is my bag.","이건 내 가방이에요"],[44,"fireman","🧑‍🚒","소방관","He is a fireman.","그분은 소방관이에요"],
  [46,"policeman","👮","경찰관","He is a policeman.","그분은 경찰관이에요"],[48,"newspaper","📰","신문","I can read the newspaper.","나는 신문을 읽을 수 있어요"],[50,"horse","🐴","말","I can see a horse.","말이 보여요"],[50,"bed","🛏️","침대","I go to bed.","나는 자러 가요"]]
  .map(([p,w,e,ko,s,sko])=>({p,w,e,ko,s,sko,src:"book"}));
 const SOUNDS=[["sh","'쉬~'","s 와 h 가 만나면 '쉬~' 소리 🤫",[["ship","🚢","배"],["fish","🐟","물고기"],["shoe","👟","신발"]]],
- ["ch","'취'","c 와 h 가 만나면 '취' 소리 🚂",[["chick","🐥","병아리"],["cheese","🧀","치즈"],["chair","🪑","의자"]]],
+ ["ch","'취'","c 와 h 가 만나면 '취' 소리 🚂",[["chick","🐥","병아리"],["cheese","🧀","치즈"],["chair","💺","의자"]]],
  ["ee","'이~'","e 두 개는 길게 '이~'",[["bee","🐝","벌"],["tree","🌳","나무"],["feet","🦶","발"]]],
  ["ck","'크'","단어 끝 ck 는 짧게 '크'",[["duck","🦆","오리"],["sock","🧦","양말"],["clock","⏰","시계"]]],
  ["oo","'우~'","o 두 개는 '우~'",[["moon","🌙","달"],["spoon","🥄","숟가락"],["boot","👢","장화"]]],
@@ -1364,7 +1364,7 @@ async function wrMic(c){ if(c.sh&&c.st.sp===1&&c.st.hearing) return; if(c.st.lis
     if(pass){ chime(); return wrLineDone(c,false); }
     c.st.round++; if(c.sh&&c.st.round<3) buzz(); if(c.lines[c.st.li].hide) c.st.rev[c.st.li]=true; if(c.st.round>=3) return wrLineDone(c,true); // dad 2026-11-30: 2 misses → hear it slowly once more, then a 3rd try with time to speak; after that praise + move on
     render(); { const li=c.st.li; await wrSlow(c.lines[li].t,i=>wrLit(li,i)); } if(wrCur()===c&&!c.st.listening) wrMic(c); return; }
-  const one=!/\s/.test(tg.trim()), ok=!!(alts.length&&(((c.k==="say"||c.k==="listen")&&tg===c.x.s&&wsOK(c.x,alts))||one?(wrHit(wtok(tg),alts)||(SWOK[wtok(tg)]||[]).some(v=>alts.some(a=>toks(a).includes(v)))):matches(tg,alts,true)));
+  const one=!/\s/.test(tg.trim()), ok=!!(alts.length&&((c.k==="say"||c.k==="listen")&&c.x&&tg===c.x.s?(wsOK(c.x,alts)||matches(tg,alts,true)):one?(wrHit(wtok(tg),alts)||(SWOK[wtok(tg)]||[]).some(v=>alts.some(a=>toks(a).includes(v)))):matches(tg,alts,true))); // dad 2026-12-20: a right sentence was marked wrong (the ?: took the whole || as its condition → the sentence was checked as one word)
   if(W.daily&&alts.length) logHeard(tg,alts,ok);
   if(ok){ chime(); return wrGood(c); }
   if(alts.length){ c.st.tries++; c.st.empty=0;
@@ -2209,9 +2209,9 @@ read:["📖👧","책에 있는 글자를 눈으로 따라가며 읽어요","I _
 big:["🐘🏔️","코끼리처럼 아주 커요 (작은 것의 반대)","The elephant is ___.","코끼리는 커요."],
 little:["🐭🐣","생쥐처럼 아주 작아요 (큰 것의 반대)","The mouse is ___.","생쥐는 작아요."],
 eat:["🍽️😋","입에 넣고 냠냠 씹어요","I ___ an apple.","나는 사과를 먹어요."],
-sit:["🪑🧘","의자에 엉덩이를 대고 앉아요","Please ___ down.","앉아 주세요."],
+sit:["💺🧘","의자에 엉덩이를 대고 앉아요","Please ___ down.","앉아 주세요."],
 run:["🏃💨","아주 빨리 달려가요, 걷기보다 빨라요","I can ___ fast.","나는 빨리 달릴 수 있어요."],
-pull:["🪢💪","줄다리기처럼 내 쪽으로 힘껏 끌어당겨요","___ the rope!","줄을 당겨요!"],
+pull:["💪🐕","줄다리기처럼 내 쪽으로 힘껏 끌어당겨요","___ the rope!","줄을 당겨요!"],
 draw:["✏️🖼️","연필로 종이에 그림을 그려요","I ___ a cat.","나는 고양이를 그려요."],
 dog:["🐕🦴","멍멍! 꼬리를 흔드는 동물","The ___ says woof.","강아지는 멍멍 해요."],
 milk:["🥛🐄","소한테서 나오는 하얀 음료","I drink ___.","나는 우유를 마셔요."],
@@ -2235,7 +2235,7 @@ tea:["🍵🫖","뜨거운 물에 잎을 우려서 마시는 것","Mom drinks __
 ball:["⚽🏀","동그래서 차고 던지고 굴려요","Kick the ___!","공을 차요!"],
 rabbit:["🐇🥕","귀가 길고 깡충깡충, 당근을 좋아해요","The ___ likes carrots.","토끼는 당근을 좋아해요."],
 shop:["🏪🛒","돈을 내고 물건을 사는 곳","Let's go to the ___.","가게에 가자."],
-chair:["🪑🧍","앉을 때 쓰는 다리 네 개짜리 가구","I sit on a ___.","나는 의자에 앉아요."],
+chair:["💺🧍","앉을 때 쓰는 다리 네 개짜리 가구","I sit on a ___.","나는 의자에 앉아요."],
 boy:["👦⚽","남자아이 (도현이처럼)","He is a ___.","그는 남자아이예요."],
 girl:["👧🎀","여자아이 (서현이처럼)","I am a ___.","나는 여자아이예요."],
 school:["🏫🎒","가방 메고 친구들이랑 공부하러 가는 곳","I go to ___.","나는 학교에 가요."],
