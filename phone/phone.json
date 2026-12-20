@@ -2620,6 +2620,32 @@
    "text": "My favorite sport is soccer.",
    "ko": "내가 제일 좋아하는 운동은 축구예요.",
    "url": "phone/m13a2cc56ff5.mp3"
+  },
+  {
+   "id": "p1220s0",
+   "lesson": "2026-12-20",
+   "text": "I messed up.",
+   "ko": "나 망했어요.",
+   "url": "phone/ma81ca339152.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1220s0a0",
+   "lesson": "2026-12-20",
+   "base": "p1220s0",
+   "stage": 1,
+   "text": "I messed up again.",
+   "ko": "나 또 망했어요.",
+   "url": "phone/m857d8ad0d11.mp3"
+  },
+  {
+   "id": "p1220s0b0",
+   "lesson": "2026-12-20",
+   "base": "p1220s0",
+   "stage": 2,
+   "text": "My brother messed up.",
+   "ko": "남동생이 망했어요.",
+   "url": "phone/m1310ee4df34.mp3"
   }
  ],
  "talks": [
@@ -4354,6 +4380,24 @@
      "text": "Thank you. It's yummy.",
      "ko": "고마워요. 맛있어요.",
      "url": "phone/m98a16961d48.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1220s0q",
+   "lesson": "2026-12-20",
+   "base": "p1220s0",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What happened?",
+     "ko": "무슨 일이야?",
+     "url": "phone/mdbee771c521.mp3"
+    },
+    {
+     "text": "I messed up.",
+     "ko": "나 망했어요.",
+     "url": "phone/ma81ca339152.mp3"
     }
    ]
   }
