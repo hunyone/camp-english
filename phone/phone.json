@@ -2646,6 +2646,74 @@
    "text": "My brother messed up.",
    "ko": "남동생이 망했어요.",
    "url": "phone/m1310ee4df34.mp3"
+  },
+  {
+   "id": "p1223s0",
+   "lesson": "2026-12-23",
+   "text": "My dad gave me a library book yesterday.",
+   "ko": "어제 아빠가 도서관 책을 줬어요.",
+   "url": "phone/m163337a68f7.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1223s0a0",
+   "lesson": "2026-12-23",
+   "base": "p1223s0",
+   "stage": 1,
+   "text": "My mom gave me a library book yesterday.",
+   "ko": "어제 엄마가 도서관 책을 줬어요.",
+   "url": "phone/m01ab772357d.mp3"
+  },
+  {
+   "id": "p1223s1",
+   "lesson": "2026-12-23",
+   "text": "It's rainy. I need an umbrella.",
+   "ko": "비가 와요. 우산이 필요해요.",
+   "url": "phone/macecf00588a.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1223s1a0",
+   "lesson": "2026-12-23",
+   "base": "p1223s1",
+   "stage": 1,
+   "text": "It's rainy. I need rain boots.",
+   "ko": "비가 와요. 장화가 필요해요.",
+   "url": "phone/ma9e5b229aeb.mp3"
+  },
+  {
+   "id": "p1223s2",
+   "lesson": "2026-12-23",
+   "text": "It's snowy. I need mittens.",
+   "ko": "눈이 와요. 벙어리장갑이 필요해요.",
+   "url": "phone/m4baf51d7cda.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1223s2a0",
+   "lesson": "2026-12-23",
+   "base": "p1223s2",
+   "stage": 1,
+   "text": "It's snowy. I need boots.",
+   "ko": "눈이 와요. 부츠가 필요해요.",
+   "url": "phone/md463d9481a1.mp3"
+  },
+  {
+   "id": "p1223s3",
+   "lesson": "2026-12-23",
+   "text": "Today is Wednesday.",
+   "ko": "오늘은 수요일이에요.",
+   "url": "phone/mcbe83241a72.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1223s3a0",
+   "lesson": "2026-12-23",
+   "base": "p1223s3",
+   "stage": 1,
+   "text": "Today is Friday.",
+   "ko": "오늘은 금요일이에요.",
+   "url": "phone/m9c20faad118.mp3"
   }
  ],
  "talks": [
@@ -4400,6 +4468,112 @@
      "url": "phone/ma81ca339152.mp3"
     }
    ]
+  },
+  {
+   "id": "p1223s0q",
+   "lesson": "2026-12-23",
+   "base": "p1223s0",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What did your dad give you yesterday?",
+     "ko": "어제 아빠가 뭘 줬어?",
+     "url": "phone/ma3c48445664.mp3"
+    },
+    {
+     "text": "My dad gave me a library book.",
+     "ko": "아빠가 도서관 책을 줬어요.",
+     "url": "phone/mc18fb43707f.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1223s1q",
+   "lesson": "2026-12-23",
+   "base": "p1223s1",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "It's rainy today. What do you need?",
+     "ko": "오늘 비가 와. 뭐가 필요해?",
+     "url": "phone/me6babc8e8f6.mp3"
+    },
+    {
+     "text": "I need an umbrella.",
+     "ko": "우산이 필요해요.",
+     "url": "phone/mb59010f1221.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1223s2q",
+   "lesson": "2026-12-23",
+   "base": "p1223s2",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What do you need for a snowy day?",
+     "ko": "눈 오는 날엔 뭐가 필요해?",
+     "url": "phone/m1a81604b598.mp3"
+    },
+    {
+     "text": "I need a jacket and boots.",
+     "ko": "잠바랑 부츠가 필요해요.",
+     "url": "phone/m268d30d2d1a.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1223s3q",
+   "lesson": "2026-12-23",
+   "base": "p1223s3",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What day is it today?",
+     "ko": "오늘 무슨 요일이야?",
+     "url": "phone/m077b07ebb49.mp3"
+    },
+    {
+     "text": "It's Wednesday.",
+     "ko": "수요일이에요.",
+     "url": "phone/m6f511245bbd.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1223t0",
+   "lesson": "2026-12-23",
+   "pri": true,
+   "lines": [
+    {
+     "text": "How's the weather today?",
+     "ko": "오늘 날씨 어때?",
+     "url": "phone/m2b1442a5baa.mp3"
+    },
+    {
+     "text": "It's sunny. I need sunglasses.",
+     "ko": "해가 쨍쨍해요. 선글라스가 필요해요.",
+     "url": "phone/me096f088d5e.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1223t1",
+   "lesson": "2026-12-23",
+   "pri": true,
+   "lines": [
+    {
+     "text": "Do you like Christmas movies?",
+     "ko": "크리스마스 영화 좋아해?",
+     "url": "phone/m0957c8cb891.mp3"
+    },
+    {
+     "text": "Yes, I like Home Alone.",
+     "ko": "네, 나 홀로 집에를 좋아해요.",
+     "url": "phone/m0812df0082a.mp3"
+    }
+   ]
   }
  ],
  "tense": [
@@ -5291,6 +5465,78 @@
     "panda"
    ],
    "url": "phone/mcc55e9b0d34.mp3"
+  },
+  {
+   "id": "pm64",
+   "lesson": "2026-12-23",
+   "text": "mittens",
+   "ko": "벙어리장갑",
+   "emoji": "🧤",
+   "near": [
+    "boots",
+    "jacket"
+   ],
+   "url": "phone/m64191b3d8bf.mp3"
+  },
+  {
+   "id": "pm65",
+   "lesson": "2026-12-23",
+   "text": "boots",
+   "ko": "부츠",
+   "emoji": "🥾",
+   "near": [
+    "sandals",
+    "mittens"
+   ],
+   "url": "phone/m91cd02099e7.mp3"
+  },
+  {
+   "id": "pm66",
+   "lesson": "2026-12-23",
+   "text": "sunglasses",
+   "ko": "선글라스",
+   "emoji": "🕶️",
+   "near": [
+    "mittens",
+    "skirt"
+   ],
+   "url": "phone/ma77a7e068b3.mp3"
+  },
+  {
+   "id": "pm67",
+   "lesson": "2026-12-23",
+   "text": "sandals",
+   "ko": "샌들",
+   "emoji": "🩴",
+   "near": [
+    "boots",
+    "sunglasses"
+   ],
+   "url": "phone/m01d1adf87fb.mp3"
+  },
+  {
+   "id": "pm68",
+   "lesson": "2026-12-23",
+   "text": "jacket",
+   "ko": "잠바",
+   "emoji": "🧥",
+   "near": [
+    "skirt",
+    "mittens"
+   ],
+   "url": "phone/m902923982e7.mp3"
+  },
+  {
+   "id": "pm69",
+   "lesson": "2026-12-23",
+   "text": "skirt",
+   "ko": "치마",
+   "emoji": "👗",
+   "near": [
+    "jacket",
+    "sandals"
+   ],
+   "url": "phone/mbf04fb5ecb2.mp3"
   }
  ],
  "games": {

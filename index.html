@@ -594,6 +594,14 @@ const PAST=[["pt0","play","played","놀아요","놀[았]어요","🤸","I played
  ["pt13","give","gave","줘요","[줬]어요","🎁","My mom gave me a present.","어제 엄마가 나한테 선물을 [줬]어요.",1],
  ["pt14","is","was","추워요","추[웠]어요","🥶","It was cold.","어제는 추[웠]어요.",1]]
   .map(([id,now,past,kn,kp,e,s,sko,irr])=>({id,now,past,kn,kp,e,s,sko,irr:!!irr})); const PTZ=Object.fromEntries(PAST.map(x=>[x.id,x]));
+// dad 2026-12-23: 언제 일이게? — hear one sentence, pick 어제·지난 / 매일·지금 / 내일 from the VERB alone (no time word in the sentence), then say it
+const TWD=[["pt0","I played with my best friend.","I play with my best friend.","I will play with my best friend."],["pt1","We walked up the hill.","We walk up the hill.","We will walk up the hill."],
+ ["pt2","I jumped rope.","I jump rope.","I will jump rope."],["pt3","My mom cooked dinner.","My mom cooks dinner.","My mom will cook dinner."],["pt4","I watched TV.","I watch TV.","I will watch TV."],
+ ["pt6","I cleaned my room.","I clean my room.","I will clean my room."],["pt7","I helped my mom.","I help my mom.","I will help my mom."],["pt8","I went to the playground.","I go to the playground.","I will go to the playground."],
+ ["pt9","I ate cake.","I eat cake.","I will eat cake."],["pt10","I had an AI class.","I have an AI class.","I will have an AI class."],["pt11","I saw my friend.","I see my friend.","I will see my friend."],
+ ["pt12","I took a bus.","I take a bus.","I will take a bus."],["pt13","My mom gave me a present.","My mom gives me a present.","My mom will give me a present."],["pt14","It was cold.","It is cold.","It will be cold."]];
+const TWW={p:["📅","어제·지난 일"],n:["🔁","매일·지금"],f:["🚀","내일"]};
+const TWL=TWD.flatMap(([pid,p,n,f])=>[["p",p],["n",n],["f",f]].map(([w,t])=>({id:"tw"+pid.slice(2)+w,pt:pid,when:w,s:t}))); const TWZ=Object.fromEntries(TWL.map(x=>[x.id,x]));
 const kHi=t=>h(t).replace(/\[([^\]]+)\]/g,"<b>$1</b>"), kPlain=t=>t.replace(/[\[\]]/g,"");
 const ptFut=x=>x.now==="is"?"will be":"will "+x.now;
 const ptSrc=t=>{ const it=PHONE.find(i=>i.text===t&&i.url); return it?it.url:null; };
@@ -656,7 +664,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/20-5";
+const APPV="12/23-1";
 const HS_OFF=true; // dad 2026-12-20: 누구일까 (he·she) removed — she knows he/she, but the tablet often mishears it and the card felt like a repeat failure // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
@@ -1011,7 +1019,7 @@ function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv
   // reviews: sentences due again (missed ones first, then the oldest due)
   const due=PHONE.filter(i=>{ const s=S.items[i.id]; return s&&s.due<=today&&s.last!==today&&!out.nw.includes(i); })
     .sort((a,b)=>(S.items[b.id].recentWrong-S.items[a.id].recentWrong)||(S.items[a.id].due<S.items[b.id].due?-1:1)||byOld(a,b));
-  out.rv=due.slice(0,4); // dad 2026-12-07: 1.5×; dad 2026-12-10: ×0.85 → 4
+  out.rv=due.slice(0,6); // dad 2026-12-07: 1.5×; dad 2026-12-10: ×0.85 → 4; dad 2026-12-23: mission 18 → 23 min → 6
   // talk: one phone talk, not yesterday's
   const tks=PTALKS.filter(t=>{ if(t.base){ const b=byId[t.base]; if(!b||!S.items[b.id]) return false; } const s=S.talks[t.id]; return !s||s.last!==today&&s.last!==y; })
     .sort((a,b)=>{ const sa=S.talks[a.id], sb=S.talks[b.id], r=s=>!s?1:s.recentWrong>0?0:s.due<=today?1:2; return r(sa)-r(sb)||(((sa||{}).last||"")<((sb||{}).last||"")?-1:1); });
@@ -1025,14 +1033,16 @@ function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv
   // dad 2026-12-15: 어제는 바뀌어요 — day 1 shows both cards (꼬리 + 변신); then turning: 꼬리 / 변신 / went·want
   const ptNew=!PAST.some(x=>S.items[x.id]), d3=dayNo()%3;
   const WC=ptNew?[ptPick(0),ptPick(1)]:d3===0?[ptPick(0)]:d3===1?[ptPick(1)]:notRecent(WW,1).map(x=>({type:"pick",kind:"ww",id:x.id,phone:true}));
+  const tw0=notRecent(TWL,TWL.length), TW=[]; for(const x of tw0){ if(TW.length<2&&!TW.some(t=>TWZ[t].when===x.when||TWZ[t].pt===x.pt)) TW.push(x.id); }
+  const TWC=TW.map(id=>({type:"pick",kind:"tw",id,phone:true})); // dad 2026-12-23: 언제 일이게? 2 a day
   const AC=[{type:"pick",kind:"and",id:"and",phone:true}]; // dad 2026-12-20: 한 문장 더 (And?) every day
-  return [N[0],N[1],R[0],WC[0],T[0],N[2],N[3],R[1],G[0],AC[0],R[2],R[3],WC[1],G[1],R[4]].filter(Boolean).concat(N.slice(4)); }
+  return [N[0],N[1],R[0],WC[0],T[0],TWC[0],N[2],N[3],R[1],G[0],AC[0],R[2],R[3],TWC[1],WC[1],G[1],R[4],R[5]].filter(Boolean).concat(N.slice(4)); }
 const QRX=/^(Is|Are|Do|Does|Can|Was|Were|Will|Should|Did)\b/;
 function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.filter(i=>i.src==="book"&&i.week===w);
   const news=book.filter(i=>!S.items[i.id]).slice(0,NEW_BOOK);
   const met=b=>S.items[b.id]&&S.items[b.id].first<today;
   // reviews: next day / ~3 days / ~7 days, a different shape each time
-  const rv=dueBook(w).filter(i=>!news.includes(i)).sort((a,b)=>(S.items[b.id].recentWrong-S.items[a.id].recentWrong)||(S.items[a.id].due<S.items[b.id].due?-1:1)||byOld(a,b)).slice(0,6) // dad 2026-12-07: 1.5× (4 → 6); dad 2026-12-10: ×0.85 → 5; dad 2026-12-20: 천일문 1.2× → 6
+  const rv=dueBook(w).filter(i=>!news.includes(i)).sort((a,b)=>(S.items[b.id].recentWrong-S.items[a.id].recentWrong)||(S.items[a.id].due<S.items[b.id].due?-1:1)||byOld(a,b)).slice(0,7) // dad 2026-12-07: 1.5× (4 → 6); dad 2026-12-10: ×0.85 → 5; dad 2026-12-20: 천일문 1.2× → 6; dad 2026-12-23: 23 min → 7
     .map(i=>({type:"say",id:i.id,fresh:false,due:true,fmt:revFmt(i.id)}));
   // 바꿔 말하기: one changed sentence (question / not / he-she) of a sentence met before today
   // dad 2026-12-08: 1 → 3 a day (질문+대답 / 부정 / he·she), this & last week first, then ones never shown from older weeks
@@ -1068,7 +1078,7 @@ function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.fi
   const FL=FEEL_PAUSE||!fm?[]:(fMiss.length?fMiss.slice(0,1):fYest?[]:notRecent(FEEL,1)).map(x=>({type:"pick",kind:"feel",id:x.id}));
   return [GM[0],N[0],rv[0],FL[0],N[1],WHO[0],rv[1],N[2],TF[0],rv[2],GM[1],N[3],ID[0],rv[3],N[4],TF[1],OLD[0],rv[4],OLD[1],TF[2],rv[5],OLD[2],TK2[0],TK2[1]].filter(Boolean); }
 // dad 2026-11-22: 대분류(주차) › 중분류(구역) › 소분류(카드 종류) — one name for every card
-const GAMENM={id:"is 일까? 아닐까? (is·doesn't)",and:"한 문장 더! (And?)",pt:"어제는 바뀌어요 (꼬리·변신)",wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",ww:"갔어? 가고 싶어? (went·want)",feel:"어떤 기분일까? (interesting·exciting·amazing)",tt:"가까울까, 멀까?"};
+const GAMENM={tw:"언제 일이게? (어제·매일·내일)",id:"is 일까? 아닐까? (is·doesn't)",and:"한 문장 더! (And?)",pt:"어제는 바뀌어요 (꼬리·변신)",wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",ww:"갔어? 가고 싶어? (went·want)",feel:"어떤 기분일까? (interesting·exciting·amazing)",tt:"가까울까, 멀까?"};
 function catOf(c){ const it=byId[c.id], ph=c.phone||(it&&it.src==="phone")||(c.type==="talk"&&talkById[c.id]&&talkById[c.id].src==="phone");
   const mid=ph?"📞 전화영어":"📘 천일문"; let sub;
   if(c.type==="talk") sub=ph?"선생님 질문 대화":"책 대화";
@@ -1592,6 +1602,7 @@ function enterCard(){
       c.opts=shuffle([t.lines[1].text,...[...new Set(others)].slice(0,2)]);
     }
   }
+  if(c.type==="pick"&&c.kind==="tw"){ c.right=TWZ[c.id].when; c.opts=["p","n","f"]; return; }
   if(c.type==="pick"&&c.kind==="tense"){ const z=TZ[c.id]; c.right=z.right; c.opts=shuffle([z.right,z.wrong]); return; }
   if(c.type==="pick"&&c.kind==="pt"){ const x=PTZ[c.id]; c.right=x.s; c.st.ph=0; c.st.hl=-1; return; }
   if(c.type==="pick"&&c.kind==="can"){ const x=CZ[c.id]; const yes=Math.random()<.5; c.yes=yes; c.right=`I ${yes?"can":"can't"} ${x.verb}.`; c.opts=[`I can ${x.verb}.`,`I can't ${x.verb}.`];
@@ -1795,9 +1806,9 @@ function talkBody(c){
      ${micBlock(c,"마이크를 터치하고 영어로 말해 봐요!")}${helpRow(c,meSay.text,"hintTalk")}`;
 }
 // dad 2026-11-19: every tap/pick game ends with the whole sentence, heard and said aloud once
-const ECHO=new Set(["id","pt","where","tense","wm","hs","tt","can","an","be","qf","feel","ww"]);
-function echoText(c){ if(c.kind==="id") return IDZ[c.id].text; if(c.kind==="and") return c.st.ph===2?ANDZ[c.pk].s:c.st.ph===1?AND_Q1:AND_Q0; if(c.kind==="can"&&c.st.cmp) return `I can't ${CZ[c.id].verb}.`; if(c.kind==="can") return c.right; if(c.kind==="where") return GZ[c.id].text; if(c.kind==="wm") return MZ[c.id].text; return c.right; }
-function echoPlay(c){ if(c.kind==="id"){ const x=IDZ[c.id], it=byId[x.src]; return it&&it.src_audio?playItem(it):playSrc("pick",null,x.text); } if(c.kind==="and") return c.st.ph===2?playSrc(c.pk,null,ANDZ[c.pk].s):playSrc("andq",null,c.st.ph===1?AND_Q1:AND_Q0); if(c.kind==="pt") return playSrc("pts",ptSrc(c.right),c.right); if(c.kind==="can"&&c.st.cmp) return cmpPlay(c); if(c.kind==="can"&&TTSX["^"+c.right]) return playSrc("cmpn",TTSX["^"+c.right],c.right); if(c.kind==="where"){ const g=GZ[c.id]; return playSrc(g.id,g.url,g.text); } if(c.kind==="tense"){ const z=TZ[c.id]; return playSrc(z.id,z.url,z.right); } if(c.kind==="wm"){ const m=MZ[c.id]; return playSrc(m.id,m.url,m.text); } if(c.kind==="feel"){ const it=ITEMS.find(i=>i.text===c.right); if(it) return playItem(it); } return playSrc("pick",null,c.right); }
+const ECHO=new Set(["tw","id","pt","where","tense","wm","hs","tt","can","an","be","qf","feel","ww"]);
+function echoText(c){ if(c.kind==="tw") return TWZ[c.id].s; if(c.kind==="id") return IDZ[c.id].text; if(c.kind==="and") return c.st.ph===2?ANDZ[c.pk].s:c.st.ph===1?AND_Q1:AND_Q0; if(c.kind==="can"&&c.st.cmp) return `I can't ${CZ[c.id].verb}.`; if(c.kind==="can") return c.right; if(c.kind==="where") return GZ[c.id].text; if(c.kind==="wm") return MZ[c.id].text; return c.right; }
+function echoPlay(c){ if(c.kind==="tw") return playSrc("tw",null,TWZ[c.id].s); if(c.kind==="id"){ const x=IDZ[c.id], it=byId[x.src]; return it&&it.src_audio?playItem(it):playSrc("pick",null,x.text); } if(c.kind==="and") return c.st.ph===2?playSrc(c.pk,null,ANDZ[c.pk].s):playSrc("andq",null,c.st.ph===1?AND_Q1:AND_Q0); if(c.kind==="pt") return playSrc("pts",ptSrc(c.right),c.right); if(c.kind==="can"&&c.st.cmp) return cmpPlay(c); if(c.kind==="can"&&TTSX["^"+c.right]) return playSrc("cmpn",TTSX["^"+c.right],c.right); if(c.kind==="where"){ const g=GZ[c.id]; return playSrc(g.id,g.url,g.text); } if(c.kind==="tense"){ const z=TZ[c.id]; return playSrc(z.id,z.url,z.right); } if(c.kind==="wm"){ const m=MZ[c.id]; return playSrc(m.id,m.url,m.text); } if(c.kind==="feel"){ const it=ITEMS.find(i=>i.text===c.right); if(it) return playItem(it); } return playSrc("pick",null,c.right); }
 function echoBlock(c,extra){ return `<div class="en">${h(echoText(c))}</div>${extra||""}${c.st.echoOk?"따라 말하기 성공! 💖":micBlock(c,c.kind==="wm"?"따라 말해 봐요!":"문장으로 따라 말해 봐요!")}<div class="btns"><button class="big soft" data-act="playe">🔊 다시 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
 // dad 2026-11-30: the am/is/are rule as a big picture chart; open on a wrong pick, or by the 💡 button; the card waits while it is open
 function beChart(c,x){ const rows=[["am","🙋","I"],["are","👫","you · we · they"],["is","👦👧","he · she · it · this · that"]], ch=c.opts[c.st.chosen], picked=ch?["am","is","are"][c.st.chosen]:null;
@@ -1823,6 +1834,13 @@ function pickBody(c){
     return `${line}<div class="ptko" style="font-size:clamp(26px,4.4vh,36px)">${x.e} ${kHi(x.sko)}</div>
       ${c.st.echoOk?`<div class="feedback good" style="padding:8px">딩동댕! 💖<div class="en">${h(c.right)}</div>${c.st.ptNote?`<small>${h(c.st.ptNote)}</small>`:""}</div>`:`<div class="hint">영어로 말해 봐요! 👉 ${c.st.tries>=2?h(c.right):h(gap)}</div>${c.st.ptNote?`<div class="coach">🐩 ${h(c.st.ptNote)}</div>`:""}${micBlock(c,"")}`}
       <div class="btns"><button class="big soft" data-act="playe">🔊 정답 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
+  if(c.kind==="tw"){ const x=TWZ[c.id], tr=c.st.tried||[];
+    const row=TWD.find(r=>r[0]===x.pt), all=row.slice(1).map(t=>t.toLowerCase().split(" ")), verb=w=>!all.every(ws=>ws.includes(w.toLowerCase())); // the word(s) that change between the 3 forms
+    const en=x.s.split(" ").map(w=>done&&verb(w)?`<b class="vk">${h(w)}</b>`:h(w)).join(" ");
+    return `<div class="tags"><span class="tag phone tz">📞 언제 일이게?</span></div><div class="ko big" style="margin-bottom:4px">${done?"":"잘 듣고, 언제 일인지 골라 봐요! 👂"}</div>
+      ${done?"":`<div class="en" style="font-size:1.5em">${en}</div><div class="btns"><button class="big soft" data-act="twp">🔊 다시 듣기</button></div>`}
+      ${done?"":`<div class="opts">${c.opts.map((o,k)=>`<button class="opt ${tr.includes(k)?"wrong":""}" data-pick="${k}" ${tr.includes(k)?"disabled":""}>${TWW[o][0]} ${TWW[o][1]}</button>`).join("")}</div><div class="hint">${tr.length?"앗, 다시 골라 봐요! 🤔 동사를 잘 들어 봐요":"💡 동사 모양을 들어 봐요: 꼬리(-ed)·변신 = 어제, will = 내일"}</div>`}
+      ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"} <b>${TWW[c.right][0]} ${TWW[c.right][1]}</b> 이에요${echoBlock(c,"")}</div>`:""}`; }
   if(c.kind==="tense"){ const z=TZ[c.id];
     // dad 2026-11-17: show the two verbs to compare ("어제는 is? was?") and mark them in the choices
     const rw=z.right.split(" "), ww=z.wrong.split(" "), di=rw.findIndex((w,k)=>w!==ww[k]), past=z.when==="어제";
@@ -1931,6 +1949,8 @@ function bindCard(c){
   app.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ const k=+b.dataset.pick; c.st.chosen=k; const ok=c.opts[k]===c.right;
     if(c.kind==="ww"&&!ok&&!(c.st.tried||[]).length){ (c.st.tried=[]).push(k); c.st.firstTry=false; buzz(); render(); setTimeout(()=>playSrc("pick",null,c.right),500); return; }
     if(c.kind==="ww"){ const first=ok&&!(c.st.tried||[]).length; if(first) S.wwN=(S.wwN||0)+1; srs(S.items,c.id,first); }
+    if(c.kind==="tw"&&!ok&&!(c.st.tried||[]).length){ (c.st.tried=[]).push(k); c.st.firstTry=false; buzz(); render(); setTimeout(()=>playSrc("tw",null,TWZ[c.id].s),500); return; }
+    if(c.kind==="tw") srs(S.items,c.id,ok&&!(c.st.tried||[]).length);
     if(c.kind==="feel"&&!ok&&!(c.st.tried||[]).length){ (c.st.tried=[]).push(k); c.st.firstTry=false; buzz(); render(); return; }
     if(c.kind==="feel"){ const first=ok&&!(c.st.tried||[]).length; if(first){ S.feelN=(S.feelN||0)+1; if(c.opts.length===3) S.feelOK=(S.feelOK||0)+1; } srs(S.items,c.id,first); }
     if(c.kind==="where"&&!ok&&!(c.st.tried||[]).length){ (c.st.tried=[]).push(k); c.st.firstTry=false; buzz(); render(); return; } // dad 2026-11-24: one more try
@@ -1952,6 +1972,7 @@ function bindCard(c){
     const wantsMic = speechOK && ((c.type==="say"&&/^(speak|r\d|tf)$/.test(c.steps[c.st.step])) || (c.type==="talk"&&c.mode!=="choose"));
     const go=()=>setTimeout(()=>{ if(cur()===c&&view==="lesson"&&!c.st.fb&&!c.st.listening) act(c,"mic"); },350);
     if(c.type==="talk" && c.mode!=="sayA"){ const p=playLine(talkById[c.id],0); if(wantsMic) p.then(go); }
+    else if(c.type==="pick"&&c.kind==="tw"&&!c.st.fb){ setTimeout(()=>{ if(cur()===c&&!c.st.fb) playSrc("tw",null,TWZ[c.id].s); },400); }
     else if(c.type==="pick"&&c.kind==="pt"&&!c.st.ph){ setTimeout(()=>{ if(cur()===c&&!c.st.ph) playSrc("ptw1",null,PTZ[c.id].now); },400); }
     else if(c.type==="pick"&&c.kind==="can"&&!c.say){ setTimeout(()=>{ if(cur()===c&&!c.st.fb) echoPlay(c); },400); }
     else if(c.type==="pick"&&c.kind==="ww"&&!c.say){ setTimeout(()=>{ if(cur()===c&&!c.st.fb) playSrc("pick",null,c.right); },400); }
@@ -2060,6 +2081,7 @@ async function act(c,a){
     return; }
   if(c.type==="pick" && a==="playe") return echoPlay(c);
   if(c.type==="pick" && (a==="tzw0"||a==="tzw1")&&c.pair) return playSrc("tzw",null,c.pair[+a.slice(-1)].toLowerCase());
+  if(c.type==="pick" && c.kind==="tw" && a==="twp") return playSrc("tw",null,TWZ[c.id].s);
   if(c.type==="pick" && c.kind==="pt"){ const x=PTZ[c.id];
     if(a==="ptw") return playSrc("ptw1",null,x.now);
     if(a==="ptcmp") return ptPlay(c);
@@ -2484,7 +2506,7 @@ function todayTable(raw){ // dad 2026-11-22: today's cards in the order she sees
     if(c.type==="say") return it.text+(it.ko?` <span class="note">${h(it.ko)}</span>`:"");
     if(c.type==="talk") return talkById[c.id].lines.map(l=>h(l.text)).join(" / ");
     const o=(({id:IDZ,grab:TK,be:BEZ,qf:QZ,can:CZ,an:AZ,wm:MZ,tense:TZ,where:GZ,pt:PTZ})[c.kind]||{})[c.id]||{};
-    return h(c.kind==="and"?"How was today? → And what else?":c.kind==="id"?o.text:c.kind==="pt"?o.now+" → "+o.past+" · "+o.s:c.kind==="hs"?it.text:c.kind==="grab"?o.line+" → "+o.say:c.kind==="tense"?o.right+" / "+o.wrong:c.kind==="wm"?o.text+" ("+(o.ko||"")+")":c.kind==="be"?o.full:c.kind==="qf"?o.stmt+" → "+o.q:c.kind==="can"?"I can / can't "+o.verb:c.kind==="an"?"a / an "+o.word:c.kind==="where"?o.text:c.id); };
+    return h(c.kind==="tw"?TWZ[c.id].s+" ("+TWW[TWZ[c.id].when][1]+")":c.kind==="and"?"How was today? → And what else?":c.kind==="id"?o.text:c.kind==="pt"?o.now+" → "+o.past+" · "+o.s:c.kind==="hs"?it.text:c.kind==="grab"?o.line+" → "+o.say:c.kind==="tense"?o.right+" / "+o.wrong:c.kind==="wm"?o.text+" ("+(o.ko||"")+")":c.kind==="be"?o.full:c.kind==="qf"?o.stmt+" → "+o.q:c.kind==="can"?"I can / can't "+o.verb:c.kind==="an"?"a / an "+o.word:c.kind==="where"?o.text:c.id); };
   const rows=q.map(c=>[...catOf(c),txt(c)]);
   if(wrOn()&&wrRec().last!==todayStr()){ const P=wrPlan(); wrQueue(P).forEach(c=>{ const [m,sb]=wrCatOf(c);
     rows.push([m,sb,h(c.x?c.x.w+(c.k==="say"?" → "+c.x.s:""):c.k==="intro"?P.words.map(w=>w.w).join(", "):c.k==="sound"?P.snd.snd+" : "+P.snd.words.map(w=>w.w).join(", "):c.k==="cold"?c.it.text:c.k==="story"?c.page+"쪽 "+(c.old?"(예전 쪽 다시)":c.again?"(어제 쪽 다시)":"(오늘의 새 쪽)"):"")]); }); }
