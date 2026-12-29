@@ -2714,6 +2714,124 @@
    "text": "Today is Friday.",
    "ko": "오늘은 금요일이에요.",
    "url": "phone/m9c20faad118.mp3"
+  },
+  {
+   "id": "p1229s0",
+   "lesson": "2026-12-29",
+   "text": "Tomorrow is the last day of school.",
+   "ko": "내일은 학교 마지막 날이에요.",
+   "url": "phone/mec4f16cb1a0.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1229s0a0",
+   "lesson": "2026-12-29",
+   "base": "p1229s0",
+   "stage": 1,
+   "text": "Today is the last day of school.",
+   "ko": "오늘은 학교 마지막 날이에요.",
+   "url": "phone/mfc13be886e2.mp3"
+  },
+  {
+   "id": "p1229s1",
+   "lesson": "2026-12-29",
+   "text": "Winter vacation is coming!",
+   "ko": "겨울방학이 다가와요!",
+   "url": "phone/m0f51b99af99.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1229s1a0",
+   "lesson": "2026-12-29",
+   "base": "p1229s1",
+   "stage": 1,
+   "text": "Christmas is coming!",
+   "ko": "크리스마스가 다가와요!",
+   "url": "phone/m9391ba8d0ef.mp3"
+  },
+  {
+   "id": "p1229s2",
+   "lesson": "2026-12-29",
+   "text": "What day is it today?",
+   "ko": "(선생님께 물어봐요) 오늘 무슨 요일이에요?",
+   "url": "phone/m077b07ebb49.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1229s3",
+   "lesson": "2026-12-29",
+   "text": "How's the weather today?",
+   "ko": "(선생님께 물어봐요) 오늘 날씨 어때요?",
+   "url": "phone/m2b1442a5baa.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1229s4",
+   "lesson": "2026-12-29",
+   "text": "What do we need for a sunny and cold day?",
+   "ko": "(선생님께 물어봐요) 해가 쨍쨍하고 추운 날엔 뭐가 필요해요?",
+   "url": "phone/ma73bd5189e1.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1229s4a0",
+   "lesson": "2026-12-29",
+   "base": "p1229s4",
+   "stage": 1,
+   "text": "What do we need for a rainy day?",
+   "ko": "(선생님께 물어봐요) 비 오는 날엔 뭐가 필요해요?",
+   "url": "phone/m8bd49c81236.mp3"
+  },
+  {
+   "id": "p1229s5",
+   "lesson": "2026-12-29",
+   "text": "I will say goodbye to my teacher.",
+   "ko": "선생님께 인사할 거예요.",
+   "url": "phone/m3fcea7072d8.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1229s5a0",
+   "lesson": "2026-12-29",
+   "base": "p1229s5",
+   "stage": 1,
+   "text": "I will say goodbye to my friends.",
+   "ko": "친구들한테 인사할 거예요.",
+   "url": "phone/m9b97aaeb679.mp3"
+  },
+  {
+   "id": "p1229s6",
+   "lesson": "2026-12-29",
+   "text": "I want to make a snowman.",
+   "ko": "눈사람 만들고 싶어요.",
+   "url": "phone/madd95b074a4.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1229s6a0",
+   "lesson": "2026-12-29",
+   "base": "p1229s6",
+   "stage": 1,
+   "text": "I want to make a cake.",
+   "ko": "케이크 만들고 싶어요.",
+   "url": "phone/m78a3b6470b4.mp3"
+  },
+  {
+   "id": "p1229s7",
+   "lesson": "2026-12-29",
+   "text": "My favorite weather is snowy.",
+   "ko": "내가 제일 좋아하는 날씨는 눈 오는 날이에요.",
+   "url": "phone/m0a219506f5d.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1229s7a0",
+   "lesson": "2026-12-29",
+   "base": "p1229s7",
+   "stage": 1,
+   "text": "My favorite weather is sunny.",
+   "ko": "내가 제일 좋아하는 날씨는 맑은 날이에요.",
+   "url": "phone/m1d0ba60b536.mp3"
   }
  ],
  "talks": [
@@ -4574,6 +4692,165 @@
      "url": "phone/m0812df0082a.mp3"
     }
    ]
+  },
+  {
+   "id": "p1229s0q",
+   "lesson": "2026-12-29",
+   "base": "p1229s0",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "When is the last day of school?",
+     "ko": "학교 마지막 날이 언제야?",
+     "url": "phone/m4c4c9d804e8.mp3"
+    },
+    {
+     "text": "Tomorrow is the last day of school.",
+     "ko": "내일이 학교 마지막 날이에요.",
+     "url": "phone/mec4f16cb1a0.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1229s2q",
+   "lesson": "2026-12-29",
+   "base": "p1229s2",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "Ask me the day!",
+     "ko": "요일을 물어봐!",
+     "url": "phone/me72eae3ab65.mp3"
+    },
+    {
+     "text": "What day is it today?",
+     "ko": "오늘 무슨 요일이에요?",
+     "url": "phone/m077b07ebb49.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1229s3q",
+   "lesson": "2026-12-29",
+   "base": "p1229s3",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "Ask me about the weather!",
+     "ko": "날씨를 물어봐!",
+     "url": "phone/mdfb614c1d1b.mp3"
+    },
+    {
+     "text": "How's the weather today?",
+     "ko": "오늘 날씨 어때요?",
+     "url": "phone/m2b1442a5baa.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1229s4q",
+   "lesson": "2026-12-29",
+   "base": "p1229s4",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What do we need for a sunny and cold day?",
+     "ko": "해가 쨍쨍하고 추운 날엔 뭐가 필요해?",
+     "url": "phone/ma73bd5189e1.mp3"
+    },
+    {
+     "text": "We need a jacket and sunglasses.",
+     "ko": "잠바랑 선글라스가 필요해요.",
+     "url": "phone/m83593be6072.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1229s6q",
+   "lesson": "2026-12-29",
+   "base": "p1229s6",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What do you want to do on a snowy day?",
+     "ko": "눈 오는 날엔 뭐 하고 싶어?",
+     "url": "phone/m5051ff66c01.mp3"
+    },
+    {
+     "text": "I want to make a snowman.",
+     "ko": "눈사람 만들고 싶어요.",
+     "url": "phone/madd95b074a4.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1229s7q",
+   "lesson": "2026-12-29",
+   "base": "p1229s7",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What's your favorite weather?",
+     "ko": "제일 좋아하는 날씨가 뭐야?",
+     "url": "phone/m559f0433838.mp3"
+    },
+    {
+     "text": "My favorite weather is snowy.",
+     "ko": "내가 제일 좋아하는 날씨는 눈 오는 날이에요.",
+     "url": "phone/m0a219506f5d.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1229t0",
+   "lesson": "2026-12-29",
+   "pri": true,
+   "lines": [
+    {
+     "text": "What do you need for a cold and windy day?",
+     "ko": "춥고 바람 부는 날엔 뭐가 필요해?",
+     "url": "phone/m57d9520dc40.mp3"
+    },
+    {
+     "text": "We need a jacket and a scarf.",
+     "ko": "잠바랑 목도리가 필요해요.",
+     "url": "phone/m09dcf90e71c.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1229t1",
+   "lesson": "2026-12-29",
+   "pri": true,
+   "lines": [
+    {
+     "text": "What day is it today?",
+     "ko": "오늘 무슨 요일이야?",
+     "url": "phone/m077b07ebb49.mp3"
+    },
+    {
+     "text": "It's Tuesday.",
+     "ko": "화요일이에요.",
+     "url": "phone/mfb900d2ecfb.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1229t2",
+   "lesson": "2026-12-29",
+   "pri": true,
+   "lines": [
+    {
+     "text": "It's an animal. It's cute. It's pink and white. What is it?",
+     "ko": "동물이에요. 귀여워요. 분홍색이랑 하얀색이에요. 뭘까?",
+     "url": "phone/mfb6fc9462ab.mp3"
+    },
+    {
+     "text": "It's a rabbit!",
+     "ko": "토끼예요!",
+     "url": "phone/m0bd3ade6f3d.mp3"
+    }
+   ]
   }
  ],
  "tense": [
@@ -5537,6 +5814,78 @@
     "sandals"
    ],
    "url": "phone/mbf04fb5ecb2.mp3"
+  },
+  {
+   "id": "pm70",
+   "lesson": "2026-12-29",
+   "text": "earmuffs",
+   "ko": "귀마개",
+   "emoji": "🎧",
+   "near": [
+    "mask",
+    "cap"
+   ],
+   "url": "phone/mfcad84a22be.mp3"
+  },
+  {
+   "id": "pm71",
+   "lesson": "2026-12-29",
+   "text": "mask",
+   "ko": "마스크",
+   "emoji": "😷",
+   "near": [
+    "earmuffs",
+    "raincoat"
+   ],
+   "url": "phone/m0e47638d582.mp3"
+  },
+  {
+   "id": "pm72",
+   "lesson": "2026-12-29",
+   "text": "raincoat",
+   "ko": "비옷",
+   "emoji": "🥼",
+   "near": [
+    "mask",
+    "cap"
+   ],
+   "url": "phone/m4edb15cbb21.mp3"
+  },
+  {
+   "id": "pm73",
+   "lesson": "2026-12-29",
+   "text": "cap",
+   "ko": "모자",
+   "emoji": "🧢",
+   "near": [
+    "raincoat",
+    "snowman"
+   ],
+   "url": "phone/m42df5edc0da.mp3"
+  },
+  {
+   "id": "pm74",
+   "lesson": "2026-12-29",
+   "text": "snowman",
+   "ko": "눈사람",
+   "emoji": "⛄",
+   "near": [
+    "calendar",
+    "cap"
+   ],
+   "url": "phone/mef65bdb0ae7.mp3"
+  },
+  {
+   "id": "pm75",
+   "lesson": "2026-12-29",
+   "text": "calendar",
+   "ko": "달력",
+   "emoji": "📅",
+   "near": [
+    "snowman",
+    "earmuffs"
+   ],
+   "url": "phone/mb4766e77eb8.mp3"
   }
  ],
  "games": {
