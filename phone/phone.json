@@ -2684,9 +2684,9 @@
   {
    "id": "p1223s2",
    "lesson": "2026-12-23",
-   "text": "It's snowy. I need mittens.",
-   "ko": "눈이 와요. 벙어리장갑이 필요해요.",
-   "url": "phone/m4baf51d7cda.mp3",
+   "text": "It's snowy. I need gloves.",
+   "ko": "눈이 와요. 장갑이 필요해요.",
+   "url": "phone/m40aba57d759.mp3",
    "pri": true
   },
   {
@@ -5469,14 +5469,14 @@
   {
    "id": "pm64",
    "lesson": "2026-12-23",
-   "text": "mittens",
-   "ko": "벙어리장갑",
+   "text": "gloves",
+   "ko": "장갑",
    "emoji": "🧤",
    "near": [
     "boots",
     "jacket"
    ],
-   "url": "phone/m64191b3d8bf.mp3"
+   "url": "phone/m0a7f7485fdc.mp3"
   },
   {
    "id": "pm65",
@@ -5486,7 +5486,7 @@
    "emoji": "🥾",
    "near": [
     "sandals",
-    "mittens"
+    "gloves"
    ],
    "url": "phone/m91cd02099e7.mp3"
   },
@@ -5497,7 +5497,7 @@
    "ko": "선글라스",
    "emoji": "🕶️",
    "near": [
-    "mittens",
+    "gloves",
     "skirt"
    ],
    "url": "phone/ma77a7e068b3.mp3"
@@ -5522,7 +5522,7 @@
    "emoji": "🧥",
    "near": [
     "skirt",
-    "mittens"
+    "gloves"
    ],
    "url": "phone/m902923982e7.mp3"
   },
