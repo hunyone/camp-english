@@ -2836,9 +2836,9 @@
   {
    "id": "p1230s0",
    "lesson": "2026-12-30",
-   "text": "I'm going to Sapporo with my family next week.",
-   "ko": "다음 주에 가족이랑 삿포로에 가요.",
-   "url": "phone/m5dc50315f14.mp3",
+   "text": "I will go to Sapporo with my family next week.",
+   "ko": "다음 주에 가족이랑 삿포로에 갈 거예요.",
+   "url": "phone/m0e97da0e196.mp3",
    "pri": true
   },
   {
@@ -2846,9 +2846,9 @@
    "lesson": "2026-12-30",
    "base": "p1230s0",
    "stage": 1,
-   "text": "I'm going to Japan with my family next week.",
-   "ko": "다음 주에 가족이랑 일본에 가요.",
-   "url": "phone/m1262c71aad1.mp3"
+   "text": "I will go to Japan with my family next week.",
+   "ko": "다음 주에 가족이랑 일본에 갈 거예요.",
+   "url": "phone/m8ab47c6c75b.mp3"
   },
   {
    "id": "p1230s1",
@@ -4932,9 +4932,9 @@
      "url": "phone/mc27d4ede592.mp3"
     },
     {
-     "text": "I'm going to Sapporo with my family.",
-     "ko": "가족이랑 삿포로에 가요.",
-     "url": "phone/m6736f06c2e1.mp3"
+     "text": "I will go to Sapporo with my family.",
+     "ko": "가족이랑 삿포로에 갈 거예요.",
+     "url": "phone/m4d2a6b320ba.mp3"
     }
    ]
   },
