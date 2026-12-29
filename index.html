@@ -239,7 +239,12 @@ b.vk{color:#7B4FD6;font-size:1.25em;text-decoration:underline;text-underline-off
 .ptbig .w{font-family:var(--f-en);font-size:clamp(56px,10vh,84px);font-weight:800;color:var(--ink);line-height:1.1}.ptbig .w .old{font-size:.5em;color:var(--muted);text-decoration:line-through;margin-right:10px;vertical-align:middle}
 .ptbig .mrp{text-decoration-thickness:3px;text-underline-offset:8px}.ptbig .w{line-height:1.25}
 .ptko{font-size:clamp(24px,4vh,32px);font-weight:700;text-align:center}.ptko b{color:#F07818}
-.ptgo{font-family:var(--f-disp);font-size:clamp(28px,4.6vh,36px);border:0;border-radius:999px;padding:14px 34px;background:#F07818;color:#fff;box-shadow:0 6px 0 #C45A08;animation:ptpulse 1.2s ease-in-out infinite}
+.ptrows{display:flex;flex-direction:column;gap:12px;align-self:stretch;margin:8px 0 14px}
+.ptr{display:grid;grid-template-columns:70px 1fr 40px 1fr;align-items:center;gap:8px;padding:12px 18px;border-radius:20px;background:#F3EEFF;border:3px solid transparent;transition:transform .2s}
+.ptr.p{background:#FFF0E0}.ptr.on{border-color:#F07818;transform:scale(1.03)}
+.ptr .lb{font-family:var(--f-disp);font-size:24px;color:var(--muted)}.ptr .kk{font-size:clamp(26px,4.4vh,34px);font-weight:700;text-align:right}.ptr .kk b{color:#F07818}
+.ptr .ar{font-size:28px;color:var(--muted);text-align:center}.ptr .ee{font-family:var(--f-en);font-size:clamp(36px,6vh,50px);font-weight:800}.ptr .qm{color:#F07818}
+.ptgo{font-family:var(--f-disp);font-size:clamp(20px,3vh,24px);border:0;border-radius:999px;padding:10px 26px;background:#F07818;color:#fff;box-shadow:0 6px 0 #C45A08;animation:ptpulse 1.2s ease-in-out infinite}
 @keyframes ptpulse{50%{transform:scale(1.06)}}
 .edt.grow{display:inline-block;animation:pttail .9s cubic-bezier(.3,1.6,.5,1) both}@keyframes pttail{0%{transform:translateX(80px) rotate(30deg);opacity:0}60%{transform:translateX(-6px) rotate(-12deg);opacity:1}80%{transform:rotate(8deg)}100%{transform:none}}
 .mrp.grow{display:inline-block;animation:ptmorph .9s ease-out both}@keyframes ptmorph{0%{transform:scale(.2) rotate(-200deg);opacity:0;filter:blur(4px)}70%{transform:scale(1.2) rotate(8deg);opacity:1;filter:none}100%{transform:none}}
@@ -688,7 +693,9 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/29-3";
+const APPV="12/29-4";
+// dad 2026-12-29: an update that only changes how cards LOOK keeps today's card list; set DAYQ_V to the new APPV only when an update changes WHICH cards come
+const DAYQ_V="12/29-3";
 const HS_OFF=true; // dad 2026-12-20: 누구일까 (he·she) removed — she knows he/she, but the tablet often mishears it and the card felt like a repeat failure // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
@@ -1106,7 +1113,7 @@ function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.fi
   const FL=FEEL_PAUSE||!fm?[]:(fMiss.length?fMiss.slice(0,1):fYest?[]:notRecent(FEEL,1)).map(x=>({type:"pick",kind:"feel",id:x.id}));
   return [GM[0],N[0],rv[0],FL[0],N[1],WHO[0],rv[1],N[2],TF[0],rv[2],GM[1],N[3],ID[0],rv[3],N[4],TF[1],OLD[0],rv[4],OLD[1],TF[2],rv[5],OLD[2],TK2[0],TK2[1]].filter(Boolean); }
 // dad 2026-11-22: 대분류(주차) › 중분류(구역) › 소분류(카드 종류) — one name for every card
-const GAMENM={tw:"언제 일이게? (어제·매일·내일)",id:"is 일까? 아닐까? (is·doesn't)",and:"한 문장 더! (And?)",pt:"어제는 바뀌어요 (꼬리·변신)",wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",ww:"갔어? 가고 싶어? (went·want)",feel:"어떤 기분일까? (interesting·exciting·amazing)",tt:"가까울까, 멀까?"};
+const GAMENM={tw:"언제 일이게? (어제·매일·내일)",id:"is 일까? 아닐까? (is·doesn't)",and:"한 문장 더! (And?)",pt:"어제는 바뀌어요",wm:"단어 맞추기",tense:"어제 일? 매일 일?",grab:"챙겨 가기",where:"어디 있을까? (in·on·under)",can:"할 수 있대요? (can·can't)",an:"a 일까? an 일까?",be:"am·is·are 넣기",qf:"물어보는 말로 바꾸기",ww:"갔어? 가고 싶어? (went·want)",feel:"어떤 기분일까? (interesting·exciting·amazing)",tt:"가까울까, 멀까?"};
 function catOf(c){ if(c.type==="break") return ["🎈 쉼터","놀이 시간"]; const it=byId[c.id], ph=c.phone||(it&&it.src==="phone")||(c.type==="talk"&&talkById[c.id]&&talkById[c.id].src==="phone");
   const mid=ph?"📞 전화영어":"📘 천일문"; let sub;
   if(c.type==="talk") sub=ph?"선생님 질문 대화":"책 대화";
@@ -1595,9 +1602,9 @@ function startLesson(){
   const ss=S.session, resume=ss&&ss.qv===QV&&ss.date===todayStr()&&ss.week===curWeek()&&ss.i<ss.queue.length;
   if(!S.daySnap||S.daySnap.date!==todayStr()) S.daySnap={date:todayStr(),items:JSON.parse(JSON.stringify(S.items)),talks:JSON.parse(JSON.stringify(S.talks)),weekPass:JSON.parse(JSON.stringify(S.weekPass||{})),wr:JSON.parse(JSON.stringify(S.wr||null)),nextWeek:S.nextWeek,ex:JSON.parse(JSON.stringify({wwN:S.wwN,feelN:S.feelN,feelOK:S.feelOK,cmpDay:S.cmpDay,tips:S.tips||{},bestCombo:S.bestCombo||0,recDay:S.recDay||null}))};
   // dad 2026-12-11: "오늘 공부 처음부터" must give the very same cards in the very same order → the day's first card list is kept (S.dayQ) and reused all day
-  const dq=S.dayQ, same=dq&&dq.qv===QV&&dq.v===APPV&&dq.date===todayStr()&&dq.week===curWeek(); // dad 12/11: after an app update the new content comes the same day
+  const dq=S.dayQ, same=dq&&dq.qv===QV&&dq.v===DAYQ_V&&dq.date===todayStr()&&dq.week===curWeek(); // dad 12/11: after an app update the new content comes the same day
   const queue=resume?ss.queue:same?JSON.parse(JSON.stringify(dq.queue)):buildQueue();
-  if(!resume&&!same) S.dayQ={qv:QV,v:APPV,date:todayStr(),week:curWeek(),queue:qSlim(queue)};
+  if(!resume&&!same) S.dayQ={qv:QV,v:DAYQ_V,date:todayStr(),week:curWeek(),queue:qSlim(queue)};
   // dad 11/24: 이어서 하기 keeps the saved cards exactly (no re-picking)
   // dad 2026-12-29: a card list saved before the 쉼터 existed (이어서 하기 / 오늘 처음부터 / a week picked on the parent screen) gets the 쉼터 between the 📞 part and the 📘 part
   if(!queue.some(c=>c.type==="break")){ const k=queue.findIndex(c=>!catOf(c)[0].includes("📞")); if(k>0&&k<queue.length&&queue.slice(0,k).every(c=>catOf(c)[0].includes("📞"))&&k>=(resume?ss.i:0)) queue.splice(k,0,{type:"break",id:"break"}); }
@@ -1851,20 +1858,16 @@ function beChart(c,x){ const rows=[["am","🙋","I"],["are","👫","you · we ·
 function pickBody(c){
   const done=c.st.fb;
   if(c.kind==="pt"){ const x=PTZ[c.id], ph=c.st.ph||0, hl=c.st.hl;
-    // dad 2026-12-15: 🅰 꼬리 붙이기 (play → play+ed) / 🅲 변신 (go → went), then she says the past sentence
+    // dad 2026-12-29: was too busy (help 3×, 3 boxes, a tip line, a huge button) → two rows only: 매일 도와요 → help / 어제 도왔어요 → help ( ? ); small "ed 붙이기" / "바꿔 보기" button
     const pastHTML=(grow)=>x.irr?`<span class="mrp ${grow?"grow":""}">${h(x.past)}</span>`:`${h(x.past.slice(0,-2))}<span class="edt ${grow?"grow":""}">${h(x.past.slice(-2))}</span>`;
-    const cell=(k,hd,fm,cls)=>`<div class="ptc ${cls||""} ${hl===k?"on":""}"><div class="hd">${hd}</div><div class="fm">${fm}</div></div>`;
-    const line=`<div class="ptline">${cell(0,"어제",ph?pastHTML(false):"❓","p")}${cell(1,"매일",h(x.now))}${cell(2,"내일",h(ptFut(x)))}</div>`;
-    if(ph===0) return `${line}<div class="ptbig"><span class="w">${h(x.now)}</span></div><div class="ptko">${h(x.kn)}</div>
-      <div class="pttip">어제 일이 되면? ${h(x.kn)} → ${kHi(x.kp)} 처럼 영어도 바뀌어요!</div>
-      <button class="ptgo" data-act="ptgo">${x.irr?"🪄 변신!":"🐾 꼬리 붙이기!"}</button>
+    const row=(k,lab,ko,en)=>`<div class="ptr ${hl===k?"on":""} ${k?"":"p"}"><span class="lb">${lab}</span><span class="kk">${ko}</span><span class="ar">→</span><span class="ee">${en}</span></div>`;
+    const rows=`<div class="ptrows">${row(1,"매일",h(x.kn),h(x.now))}${row(0,"어제",kHi(x.kp),ph?pastHTML(true):x.irr?`<span class="qm">( ? )</span>`:`${h(x.now)} <span class="qm">( ? )</span>`)}</div>`;
+    if(ph===0) return `${rows}<button class="ptgo" data-act="ptgo">${x.irr?"바꿔 보기":"ed 붙이기"}</button>
       <div class="btns"><button class="big soft" data-act="ptw">🔊 ${h(x.now)}</button><button class="big skip" data-act="skip">다음 →</button></div>`;
-    if(ph===1) return `${line}<div class="ptbig"><span class="w">${x.irr?`<span class="old">${h(x.now)} →</span>`:""}${pastHTML(true)}</span></div><div class="ptko">${h(x.kn)} → ${kHi(x.kp)}</div>
-      <div class="pttip">${x.irr?`어제가 되면 <b>${h(x.now)}</b> 는 <b>${h(x.past)}</b> 로 변신! 꼬리 대신 모양이 바뀌어요 🪄`:`어제 일엔 꼬리 <b>-ed</b>! 끝에 <b>'드'</b> 소리가 살짝 나요 👂`}</div>
-      <div class="hint">${hl>=0?"잘 들어 봐요… 👂":""}</div>
+    if(ph===1) return `${rows}<div class="hint">${hl>=0?"잘 들어 봐요… 👂":""}</div>
       <div class="btns"><button class="big soft" data-act="ptcmp">🔊 ${h(x.now)} · ${h(x.past)}</button><button class="big next" data-act="ptsay">말해 볼래요 →</button></div>`;
     const words=x.s.split(" "), bi=words.findIndex(w=>w.replace(/[.,!?]/g,"").toLowerCase()===x.past), gap=words.map((w,k)=>k===bi?"____":w).join(" ");
-    return `${line}<div class="ptko" style="font-size:clamp(26px,4.4vh,36px)">${kHi(x.sko)}</div>
+    return `<div class="ptko" style="font-size:clamp(26px,4.4vh,36px)">${kHi(x.sko)}</div>
       ${c.st.echoOk?`<div class="feedback good" style="padding:8px">딩동댕! 💖<div class="en">${h(c.right)}</div>${c.st.ptNote?`<small>${h(c.st.ptNote)}</small>`:""}</div>`:`<div class="hint">영어로 말해 봐요! 👉 ${c.st.tries>=2?h(c.right):h(gap)}</div>${c.st.ptNote?`<div class="coach">🐩 ${h(c.st.ptNote)}</div>`:""}${micBlock(c,"")}`}
       <div class="btns"><button class="big soft" data-act="playe">🔊 정답 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`; }
   if(c.kind==="tw"){ const x=TWZ[c.id], tr=c.st.tried||[];
