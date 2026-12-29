@@ -195,6 +195,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .xmas .mission{background:linear-gradient(135deg,#C2453F 0%,#D9637A 50%,#3E8E5E 100%);box-shadow:0 0 0 4px #fff,0 0 0 7px #E8C35A}
 .xmas .mission::before{content:"🎄 ⭐ 🔔 ⭐ 🎁 ⭐ 🔔 ⭐ 🎄";position:absolute;top:6px;left:0;right:0;text-align:center;font-size:18px;letter-spacing:4px;opacity:.95}
 .xmas .mission h2{margin-top:10px}
+.idwhy{font-size:clamp(18px,3vh,22px);line-height:1.5}
 .idq{background:#EDE3FF;border-radius:8px;padding:0 6px}.idbe{background:#D6E8FF;border-radius:8px;padding:0 6px}.iddo{background:#CDEFD9;border-radius:8px;padding:0 6px}.idtip{font-size:18px;color:var(--muted);margin:4px 0}.idopts .opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 10px}.idopts .opt small{font-size:24px;font-weight:700}.idopts .opt b{font-size:34px}.idopts .opt.be{background:#D6E8FF;border-color:#8DB6EE;color:#1D4E8F}.idopts .opt.do{background:#CDEFD9;border-color:#7FCB9E;color:#1F6B42}.idwhy{font-size:20px;margin:6px 0}
 .brkend{text-align:center;padding:10px}.brkend .ko.big{display:block}.brkend .big.next{margin:12px auto 0}.brkend .bem{font-size:84px;line-height:1.1}.brkend h2{font-family:var(--f-disp);font-size:40px;margin:4px 0}
 .brktop{align-self:stretch;width:100%;box-sizing:border-box;display:flex;justify-content:space-between;font-family:var(--f-disp);font-size:30px;padding:0 10px}
@@ -576,9 +577,12 @@ const IDZ=Object.fromEntries(IDG.map(x=>[x.id,x]));
 function koSplit(ko){ const w=ko.trim().split(/\s+/); let k=w.length-1; if(k>0&&(/^(안|못)$/.test(w[k-1])||/^(해요|않아요|했어요)$/.test(w[k])&&k>1)) k--; return [w.slice(0,k).join(" "),w.slice(k).join(" ")]; }
 // dad 2026-12-29: "모습·기분 / 무슨 일" didn't reach her → compare with an I-sentence she already says (I am brave → He is brave / I like → She likes)
 const idBase=v=>/(ch|sh|ss|x|o)es$/.test(v)?v.slice(0,-2):v.replace(/s$/,"");
-function idWhy(x,kp){ const rest=x.rest.replace(/^not /,""), w0=rest.split(" ")[0], ct=/'s/.test(x.text)?` <small>(${x.subj}'s = ${x.subj} is)</small>`:"";
-  if(!x.neg) return x.be?`<b>${h(w0)}</b> 앞에는 <b>is</b> 가 꼭 있어야 해!${ct}`:`<b>${h(x.verb)}</b> 가 있으니까 <b>is</b> 는 필요 없어!`;
-  return x.be?`<b>${h(w0)}</b> 앞에는 <b>is not</b>!${ct}`:`<b>${h(x.verb)}</b> 앞에는 <b>doesn't</b>! <small>(is not ${h(x.verb)} ❌)</small>`; }
+// dad 2026-12-29 (3rd): explain by MEANING, shown after every pick (a lucky guess still learns why): the verb already holds "~해요", so is would sound silly
+function idWhy(x,kp,kh){ const rest=x.rest.replace(/^not /,""), w0=rest.split(" ")[0], sk=(kh||"").split(" ")[0]||"그녀는", K=t=>`'${h(t)}'`;
+  if(!x.neg&&!x.be) return `<b>${h(x.verb)}</b> 안에 ${K(kp)} 가 벌써 들어 있어!<br>is 도 넣으면 '${h(sk)} 이에요 ${h(kp)}' 😆 이상하지?`;
+  if(!x.neg) return `<b>${h(w0)}</b> 만으로는 ${K(kp)} 가 안 돼.<br><b>is</b> 가 있어야 ${K(kp)} 가 돼!`;
+  if(x.be) return `${K(kp)} = <b>is not</b> ${h(w0)}!<br><b>is not</b> 이 '안 ~해요 / 아니에요' 를 만들어요.`;
+  return `${K(kp)} = <b>doesn't</b> ${h(x.verb)}!<br>${h(x.verb)} 는 하는 말이라 is not 이 아니라 doesn't 를 써요. <small>(is not ${h(x.verb)} ❌)</small>`; }
 // dad 2026-12-20: she always answers "It was good." and stops → the poodle asks "And what else?" and she says one more thing she did (things she really does; no TV)
 const AND=[["and0","📚","책 읽기","책을 읽었어요.","I read a book.",[["read","red","reading"],["book","books"]]],
  ["and1","🎵","음악 듣기","음악을 들었어요.","I listened to music.",[["listened","listen","listening"],["music"]]],
@@ -693,7 +697,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/29-4";
+const APPV="12/29-5";
 // dad 2026-12-29: an update that only changes how cards LOOK keeps today's card list; set DAYQ_V to the new APPV only when an update changes WHICH cards come
 const DAYQ_V="12/29-3";
 const HS_OFF=true; // dad 2026-12-20: 누구일까 (he·she) removed — she knows he/she, but the tablet often mishears it and the card felt like a repeat failure // shown on home (under the chips) and in the parent screen
@@ -1933,7 +1937,7 @@ function pickBody(c){
     const lab=x.neg?["is not","doesn't"]:["is 넣기","안 넣기"];
     return `<div class="tags"><span class="tag">🧩 is 일까? 아닐까?</span></div><div class="ko big">${h(kh)} <span class="${col}">${h(kp)}</span></div>
       ${done?"":`<div class="en blankline">${h(x.subj)} ( ? ) ${h(x.rest)}.</div><div class="ko" style="font-size:24px;color:var(--ink)">${x.neg?"서현아, 빈칸에 is not 이 맞을까, doesn't 가 맞을까?":"서현아, 빈칸에 is 넣을까, 안 넣을까?"}</div><div class="opts idopts">${c.opts.map((o,k)=>`<button class="opt ${k?"do":"be"}" data-pick="${k}"><b>${lab[k]}</b></button>`).join("")}</div>`}
-      ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"}${echoBlock(c,done==="good"?"":`<div class="idwhy">${idWhy(x,kp)}</div>`)}</div>`:""}`; }
+      ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"}${echoBlock(c,`<div class="idwhy">${idWhy(x,kp,kh)}</div>`)}</div>`:""}`; }
   if(c.kind==="and"){ const ph=c.st.ph||0, x=c.pk&&ANDZ[c.pk], tag=`<div class="tags"><span class="tag">💬 한 문장 더! (And?)</span></div>`;
     if(ph===0&&!c.st.feel) return `${tag}<div class="ko big">오늘 어땠어? 하나 골라요!</div><div class="andopts">${ANDF.map((f,k)=>`<button class="andopt andfeel" data-andfeel="${k}"><b>${f.w}</b><small>${h(f.ko)}</small></button>`).join("")}</div><div class="btns"><button class="big soft" data-act="playq0">🔊 다시 듣기</button></div>`;
     if(ph===0) return `${tag}<div class="ko big">오늘 어땠어?</div><div class="ko">이렇게 대답해요 👇</div><div class="en big" style="font-size:44px">${h(c.st.feel)}</div>${c.st.coach?`<div class="coach">${h(c.st.coach)}</div>`:""}${micBlock(c,"대답을 따라 말해 봐요!")}<div class="btns"><button class="big soft" data-act="playf">🔊 대답 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`;
