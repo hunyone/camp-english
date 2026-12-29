@@ -571,9 +571,9 @@ const IDZ=Object.fromEntries(IDG.map(x=>[x.id,x]));
 function koSplit(ko){ const w=ko.trim().split(/\s+/); let k=w.length-1; if(k>0&&(/^(안|못)$/.test(w[k-1])||/^(해요|않아요|했어요)$/.test(w[k])&&k>1)) k--; return [w.slice(0,k).join(" "),w.slice(k).join(" ")]; }
 // dad 2026-12-29: "모습·기분 / 무슨 일" didn't reach her → compare with an I-sentence she already says (I am brave → He is brave / I like → She likes)
 const idBase=v=>/(ch|sh|ss|x|o)es$/.test(v)?v.slice(0,-2):v.replace(/s$/,"");
-function idWhy(x,kp){ const sj=x.subj, ct=/'s/.test(x.text)?` <small>(${sj}'s = ${sj} is)</small>`:"", rest=x.rest.replace(/^not /,""), vb=x.verb?idBase(x.verb):"", tail=x.verb?x.rest.split(" ").slice(1).join(" "):"";
-  if(!x.neg) return x.be?`I am ${h(rest)} → ${h(sj)} <b>is</b> ${h(rest)}${ct}`:`I ${h(vb)} ${h(tail)} → ${h(sj)} <b>${h(x.verb)}</b> ${h(tail)} <small>(is 없이, s 꼬리!)</small>`;
-  return x.be?`I am not ${h(rest)} → ${h(sj)} <b>is not</b> ${h(rest)}${ct}`:`I don't ${h(x.rest)} → ${h(sj)} <b>doesn't</b> ${h(x.rest)}`; }
+function idWhy(x,kp){ const rest=x.rest.replace(/^not /,""), w0=rest.split(" ")[0], ct=/'s/.test(x.text)?` <small>(${x.subj}'s = ${x.subj} is)</small>`:"";
+  if(!x.neg) return x.be?`<b>${h(w0)}</b> 앞에는 <b>is</b> 가 꼭 있어야 해!${ct}`:`<b>${h(x.verb)}</b> 가 있으니까 <b>is</b> 는 필요 없어!`;
+  return x.be?`<b>${h(w0)}</b> 앞에는 <b>is not</b>!${ct}`:`<b>${h(x.verb)}</b> 앞에는 <b>doesn't</b>! <small>(is not ${h(x.verb)} ❌)</small>`; }
 // dad 2026-12-20: she always answers "It was good." and stops → the poodle asks "And what else?" and she says one more thing she did (things she really does; no TV)
 const AND=[["and0","📚","책 읽기","책을 읽었어요.","I read a book.",[["read","red","reading"],["book","books"]]],
  ["and1","🎵","음악 듣기","음악을 들었어요.","I listened to music.",[["listened","listen","listening"],["music"]]],
@@ -688,7 +688,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/29-2";
+const APPV="12/29-3";
 const HS_OFF=true; // dad 2026-12-20: 누구일까 (he·she) removed — she knows he/she, but the tablet often mishears it and the card felt like a repeat failure // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
@@ -1599,6 +1599,8 @@ function startLesson(){
   const queue=resume?ss.queue:same?JSON.parse(JSON.stringify(dq.queue)):buildQueue();
   if(!resume&&!same) S.dayQ={qv:QV,v:APPV,date:todayStr(),week:curWeek(),queue:qSlim(queue)};
   // dad 11/24: 이어서 하기 keeps the saved cards exactly (no re-picking)
+  // dad 2026-12-29: a card list saved before the 쉼터 existed (이어서 하기 / 오늘 처음부터 / a week picked on the parent screen) gets the 쉼터 between the 📞 part and the 📘 part
+  if(!queue.some(c=>c.type==="break")){ const k=queue.findIndex(c=>!catOf(c)[0].includes("📞")); if(k>0&&k<queue.length&&queue.slice(0,k).every(c=>catOf(c)[0].includes("📞"))&&k>=(resume?ss.i:0)) queue.splice(k,0,{type:"break",id:"break"}); }
   L={queue,i:resume?ss.i:0,total:queue.length,wrong:new Set(),retried:new Set(),done:new Set(),base:resume?(ss.elapsed||0):0,tStart:Date.now()};
   L.ft=new Set(resume&&ss.ft?ss.ft:[]); L.wx=wrExtra(); saveSession();
   view="lesson"; enterCard(); render();
@@ -1923,10 +1925,12 @@ function pickBody(c){
     return `<div class="pic" style="font-size:110px;line-height:1.1">${x.e}</div><div class="ko big">${h(x.ko)}</div>${done?"":`<div class="hint">${tr.length?"앗, 다시 골라 봐요! 🤔":"이럴 때 기분은 뭘까?"}</div>`}
       ${done?"":`<div class="opts">${c.opts.map((o,k)=>{ const w=fw(o), no=tr.includes(k); return `<button class="opt ${no?"no":""}" data-pick="${k}" ${no?"disabled":""}><span style="font-size:34px">${FEELW[w].e}</span> <b>${w}</b><small style="display:block;font-size:17px;color:var(--muted)">${FEELW[w].ko}</small></button>`; }).join("")}</div>`}
       ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"이건 "+FEELW[x.w].e+" "+x.w+" 이에요"}${echoBlock(c,`<small>${FEELW[x.w].e} ${x.w} = ${FEELW[x.w].ko}</small>`)}</div>`:""}`; }
-  if(c.kind==="id"){ const x=IDZ[c.id], [kh,kp]=koSplit(x.ko), col=done?(x.be?"idbe":"iddo"):"idq", lab=x.neg?["🙂 is not","🏃 doesn't"]:["🙂 is 넣어요","🏃 is 없이"];
+  if(c.kind==="id"){ const x=IDZ[c.id], [kh,kp]=koSplit(x.ko), col=done?(x.be?"idbe":"iddo"):"idq";
+    // dad 2026-12-29 (2nd): just ask "빈칸에 is 넣을까, 안 넣을까?" — the why-line only after a wrong pick; she always says the whole sentence at the end
+    const lab=x.neg?["is not","doesn't"]:["is 넣기","안 넣기"];
     return `<div class="tags"><span class="tag">🧩 is 일까? 아닐까?</span></div><div class="ko big">${h(kh)} <span class="${col}">${h(kp)}</span></div>
-      ${done?"":`<div class="en blankline">${h(x.subj)} ___ ${h(x.rest)}.</div><div class="opts idopts">${c.opts.map((o,k)=>`<button class="opt ${k?"do":"be"}" data-pick="${k}"><small>${[x.neg?"I'm not tired 처럼":"I'm hungry 처럼",x.neg?"I don't like 처럼":"I like 처럼"][k]}</small><b>${[x.neg?"is not":"is 넣어요",x.neg?"doesn't":"is 없이"][k]}</b></button>`).join("")}</div>`}
-      ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"}${echoBlock(c,`<div class="idwhy">${idWhy(x,kp)}</div>`)}</div>`:""}`; }
+      ${done?"":`<div class="en blankline">${h(x.subj)} ( ? ) ${h(x.rest)}.</div><div class="ko" style="font-size:24px;color:var(--ink)">${x.neg?"서현아, 빈칸에 is not 이 맞을까, doesn't 가 맞을까?":"서현아, 빈칸에 is 넣을까, 안 넣을까?"}</div><div class="opts idopts">${c.opts.map((o,k)=>`<button class="opt ${k?"do":"be"}" data-pick="${k}"><b>${lab[k]}</b></button>`).join("")}</div>`}
+      ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"}${echoBlock(c,done==="good"?"":`<div class="idwhy">${idWhy(x,kp)}</div>`)}</div>`:""}`; }
   if(c.kind==="and"){ const ph=c.st.ph||0, x=c.pk&&ANDZ[c.pk], tag=`<div class="tags"><span class="tag">💬 한 문장 더! (And?)</span></div>`;
     if(ph===0&&!c.st.feel) return `${tag}<div class="ko big">오늘 어땠어? 하나 골라요!</div><div class="andopts">${ANDF.map((f,k)=>`<button class="andopt andfeel" data-andfeel="${k}"><b>${f.w}</b><small>${h(f.ko)}</small></button>`).join("")}</div><div class="btns"><button class="big soft" data-act="playq0">🔊 다시 듣기</button></div>`;
     if(ph===0) return `${tag}<div class="ko big">오늘 어땠어?</div><div class="ko">이렇게 대답해요 👇</div><div class="en big" style="font-size:44px">${h(c.st.feel)}</div>${c.st.coach?`<div class="coach">${h(c.st.coach)}</div>`:""}${micBlock(c,"대답을 따라 말해 봐요!")}<div class="btns"><button class="big soft" data-act="playf">🔊 대답 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`;
