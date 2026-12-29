@@ -2832,6 +2832,74 @@
    "text": "My favorite weather is sunny.",
    "ko": "내가 제일 좋아하는 날씨는 맑은 날이에요.",
    "url": "phone/m1d0ba60b536.mp3"
+  },
+  {
+   "id": "p1230s0",
+   "lesson": "2026-12-30",
+   "text": "I'm going to Sapporo with my family next week.",
+   "ko": "다음 주에 가족이랑 삿포로에 가요.",
+   "url": "phone/m5dc50315f14.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1230s0a0",
+   "lesson": "2026-12-30",
+   "base": "p1230s0",
+   "stage": 1,
+   "text": "I'm going to Japan with my family next week.",
+   "ko": "다음 주에 가족이랑 일본에 가요.",
+   "url": "phone/m1262c71aad1.mp3"
+  },
+  {
+   "id": "p1230s1",
+   "lesson": "2026-12-30",
+   "text": "I want to play in the snow a lot.",
+   "ko": "눈 놀이 실컷 하고 싶어요.",
+   "url": "phone/m277073dc1f0.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1230s1a0",
+   "lesson": "2026-12-30",
+   "base": "p1230s1",
+   "stage": 1,
+   "text": "I want to play outside a lot.",
+   "ko": "밖에서 실컷 놀고 싶어요.",
+   "url": "phone/m0b69a8fa449.mp3"
+  },
+  {
+   "id": "p1230s2",
+   "lesson": "2026-12-30",
+   "text": "I want to buy lots of pretty things.",
+   "ko": "예쁜 물건 많이 사고 싶어요.",
+   "url": "phone/mcf76d3057d4.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1230s2a0",
+   "lesson": "2026-12-30",
+   "base": "p1230s2",
+   "stage": 1,
+   "text": "I want to buy lots of cute things.",
+   "ko": "귀여운 물건 많이 사고 싶어요.",
+   "url": "phone/m8d92f44211e.mp3"
+  },
+  {
+   "id": "p1230s3",
+   "lesson": "2026-12-30",
+   "text": "I will make a duck snowman.",
+   "ko": "오리 모양 눈사람을 만들 거예요.",
+   "url": "phone/m5ec69ee12f6.mp3",
+   "pri": true
+  },
+  {
+   "id": "p1230s3a0",
+   "lesson": "2026-12-30",
+   "base": "p1230s3",
+   "stage": 1,
+   "text": "I will make a big snowman.",
+   "ko": "큰 눈사람을 만들 거예요.",
+   "url": "phone/me1253334805.mp3"
   }
  ],
  "talks": [
@@ -4851,6 +4919,112 @@
      "url": "phone/m0bd3ade6f3d.mp3"
     }
    ]
+  },
+  {
+   "id": "p1230s0q",
+   "lesson": "2026-12-30",
+   "base": "p1230s0",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "Where are you going next week?",
+     "ko": "다음 주에 어디 가?",
+     "url": "phone/mc27d4ede592.mp3"
+    },
+    {
+     "text": "I'm going to Sapporo with my family.",
+     "ko": "가족이랑 삿포로에 가요.",
+     "url": "phone/m6736f06c2e1.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1230s1q",
+   "lesson": "2026-12-30",
+   "base": "p1230s1",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What will you do in Sapporo?",
+     "ko": "삿포로에서 뭐 할 거야?",
+     "url": "phone/mc1bc0e7dc98.mp3"
+    },
+    {
+     "text": "I want to play in the snow a lot.",
+     "ko": "눈 놀이 실컷 하고 싶어요.",
+     "url": "phone/m277073dc1f0.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1230s2q",
+   "lesson": "2026-12-30",
+   "base": "p1230s2",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What do you want to buy?",
+     "ko": "뭐 사고 싶어?",
+     "url": "phone/m6d0d0548f86.mp3"
+    },
+    {
+     "text": "I want to buy lots of pretty things.",
+     "ko": "예쁜 물건 많이 사고 싶어요.",
+     "url": "phone/mcf76d3057d4.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1230s3q",
+   "lesson": "2026-12-30",
+   "base": "p1230s3",
+   "stage": 3,
+   "lines": [
+    {
+     "text": "What kind of snowman will you make?",
+     "ko": "어떤 눈사람 만들 거야?",
+     "url": "phone/mccd535a736e.mp3"
+    },
+    {
+     "text": "A duck snowman! I have a duck snow maker.",
+     "ko": "오리 눈사람이요! 오리 눈 틀이 있어요.",
+     "url": "phone/mbea3c823ab2.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1230t0",
+   "lesson": "2026-12-30",
+   "pri": true,
+   "lines": [
+    {
+     "text": "I like sunny days. Ask me about snow!",
+     "ko": "나는 맑은 날이 좋아. 눈 좋아하는지 물어봐!",
+     "url": "phone/m13da43d8951.mp3"
+    },
+    {
+     "text": "Do you like snow?",
+     "ko": "선생님은 눈 좋아해요?",
+     "url": "phone/mb863da3daf1.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p1230t1",
+   "lesson": "2026-12-30",
+   "pri": true,
+   "lines": [
+    {
+     "text": "Is Sapporo cold?",
+     "ko": "삿포로는 추워?",
+     "url": "phone/mc3885e039b9.mp3"
+    },
+    {
+     "text": "Yes, it's very cold and snowy.",
+     "ko": "네, 아주 춥고 눈이 많이 와요.",
+     "url": "phone/m996d9281614.mp3"
+    }
+   ]
   }
  ],
  "tense": [
@@ -5886,6 +6060,42 @@
     "earmuffs"
    ],
    "url": "phone/mb4766e77eb8.mp3"
+  },
+  {
+   "id": "pm76",
+   "lesson": "2026-12-30",
+   "text": "duck",
+   "ko": "오리",
+   "emoji": "🦆",
+   "near": [
+    "snowball",
+    "Japan"
+   ],
+   "url": "phone/m12c7c8be2ce.mp3"
+  },
+  {
+   "id": "pm77",
+   "lesson": "2026-12-30",
+   "text": "snowball",
+   "ko": "눈덩이",
+   "emoji": "⚪",
+   "near": [
+    "duck",
+    "Japan"
+   ],
+   "url": "phone/md7f0f5ea8d3.mp3"
+  },
+  {
+   "id": "pm78",
+   "lesson": "2026-12-30",
+   "text": "Japan",
+   "ko": "일본",
+   "emoji": "🗾",
+   "near": [
+    "duck",
+    "snowball"
+   ],
+   "url": "phone/m79f0398ab35.mp3"
   }
  ],
  "games": {
