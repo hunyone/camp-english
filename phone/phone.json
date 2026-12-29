@@ -1068,110 +1068,6 @@
    "url": "phone/3bc9a15aa240.mp3"
   },
   {
-   "id": "p1118s0",
-   "lesson": "2026-11-18",
-   "text": "There is a troll under the bridge.",
-   "ko": "다리 아래에 트롤이 있어요",
-   "url": null
-  },
-  {
-   "id": "p1118s0a0",
-   "lesson": "2026-11-18",
-   "base": "p1118s0",
-   "stage": 1,
-   "text": "There is a cat under the table.",
-   "ko": "탁자 아래에 고양이가 있어요",
-   "url": null
-  },
-  {
-   "id": "p1118s0a1",
-   "lesson": "2026-11-18",
-   "base": "p1118s0",
-   "stage": 1,
-   "text": "There is a dog under the bed.",
-   "ko": "침대 아래에 강아지가 있어요",
-   "url": null
-  },
-  {
-   "id": "p1118s0a2",
-   "lesson": "2026-11-18",
-   "base": "p1118s0",
-   "stage": 1,
-   "text": "There is a fish in the river.",
-   "ko": "강에 물고기가 있어요",
-   "url": null
-  },
-  {
-   "id": "p1118s0b0",
-   "lesson": "2026-11-18",
-   "base": "p1118s0",
-   "stage": 2,
-   "text": "There is a goat on the bridge.",
-   "ko": "다리 위에 염소가 있어요",
-   "url": null
-  },
-  {
-   "id": "p1118s0b1",
-   "lesson": "2026-11-18",
-   "base": "p1118s0",
-   "stage": 2,
-   "text": "There is a book on the desk.",
-   "ko": "책상 위에 책이 있어요",
-   "url": null
-  },
-  {
-   "id": "p1118s1",
-   "lesson": "2026-11-18",
-   "text": "The goats are very hungry.",
-   "ko": "염소들은 정말 배고파요",
-   "url": null
-  },
-  {
-   "id": "p1118s1a0",
-   "lesson": "2026-11-18",
-   "base": "p1118s1",
-   "stage": 1,
-   "text": "The goats are very happy.",
-   "ko": "염소들은 정말 행복해요",
-   "url": null
-  },
-  {
-   "id": "p1118s1a1",
-   "lesson": "2026-11-18",
-   "base": "p1118s1",
-   "stage": 1,
-   "text": "The goats are very big.",
-   "ko": "염소들은 정말 커요",
-   "url": null
-  },
-  {
-   "id": "p1118s1a2",
-   "lesson": "2026-11-18",
-   "base": "p1118s1",
-   "stage": 1,
-   "text": "The goats are very angry.",
-   "ko": "염소들은 정말 화났어요",
-   "url": null
-  },
-  {
-   "id": "p1118s1b0",
-   "lesson": "2026-11-18",
-   "base": "p1118s1",
-   "stage": 2,
-   "text": "The troll is very hungry.",
-   "ko": "트롤은 정말 배고파요",
-   "url": null
-  },
-  {
-   "id": "p1118s1b1",
-   "lesson": "2026-11-18",
-   "base": "p1118s1",
-   "stage": 2,
-   "text": "I am very hungry.",
-   "ko": "나는 정말 배고파요",
-   "url": null
-  },
-  {
    "id": "p1118s2",
    "lesson": "2026-11-18",
    "text": "They want to eat the grass.",
@@ -1212,15 +1108,6 @@
    "stage": 2,
    "text": "I want to eat pizza.",
    "ko": "나는 피자를 먹고 싶어요",
-   "url": null
-  },
-  {
-   "id": "p1118s2b1",
-   "lesson": "2026-11-18",
-   "base": "p1118s2",
-   "stage": 2,
-   "text": "The troll wants to eat the goats.",
-   "ko": "트롤은 염소들을 먹고 싶어 해요",
    "url": null
   },
   {
@@ -1341,49 +1228,6 @@
    "stage": 2,
    "text": "The class is very long.",
    "ko": "수업은 정말 길어요",
-   "url": null
-  },
-  {
-   "id": "p1118s6",
-   "lesson": "2026-11-18",
-   "text": "The troll can't swim.",
-   "ko": "트롤은 수영을 못해요",
-   "url": null
-  },
-  {
-   "id": "p1118s6a0",
-   "lesson": "2026-11-18",
-   "base": "p1118s6",
-   "stage": 1,
-   "text": "The troll can't fly.",
-   "ko": "트롤은 날 수 없어요",
-   "url": null
-  },
-  {
-   "id": "p1118s6a1",
-   "lesson": "2026-11-18",
-   "base": "p1118s6",
-   "stage": 1,
-   "text": "The troll can't run.",
-   "ko": "트롤은 달릴 수 없어요",
-   "url": null
-  },
-  {
-   "id": "p1118s6b0",
-   "lesson": "2026-11-18",
-   "base": "p1118s6",
-   "stage": 2,
-   "text": "I can't swim.",
-   "ko": "나는 수영을 못해요",
-   "url": null
-  },
-  {
-   "id": "p1118s6b1",
-   "lesson": "2026-11-18",
-   "base": "p1118s6",
-   "stage": 2,
-   "text": "My dog can't swim.",
-   "ko": "우리 강아지는 수영을 못해요",
    "url": null
   },
   {
@@ -2836,19 +2680,10 @@
   {
    "id": "p1230s0",
    "lesson": "2026-12-30",
-   "text": "I will go to Sapporo with my family next week.",
-   "ko": "다음 주에 가족이랑 삿포로에 갈 거예요.",
-   "url": "phone/m0e97da0e196.mp3",
-   "pri": true
-  },
-  {
-   "id": "p1230s0a0",
-   "lesson": "2026-12-30",
-   "base": "p1230s0",
-   "stage": 1,
    "text": "I will go to Japan with my family next week.",
    "ko": "다음 주에 가족이랑 일본에 갈 거예요.",
-   "url": "phone/m8ab47c6c75b.mp3"
+   "url": "phone/m8ab47c6c75b.mp3",
+   "pri": true
   },
   {
    "id": "p1230s1",
@@ -3524,94 +3359,6 @@
    ]
   },
   {
-   "id": "p1117t9",
-   "lesson": "2026-11-17",
-   "lines": [
-    {
-     "text": "Is the troll scary?",
-     "ko": "트롤 무서워?",
-     "url": null
-    },
-    {
-     "text": "No, it's cute!",
-     "ko": "아니요, 귀여워요!",
-     "url": null
-    }
-   ]
-  },
-  {
-   "id": "p1118s0q",
-   "lesson": "2026-11-18",
-   "base": "p1118s0",
-   "stage": 3,
-   "lines": [
-    {
-     "text": "What is under the bridge?",
-     "ko": "다리 아래에 뭐가 있어?",
-     "url": null
-    },
-    {
-     "text": "There is a troll.",
-     "ko": "트롤이 있어요",
-     "url": null
-    }
-   ]
-  },
-  {
-   "id": "p1118s1q",
-   "lesson": "2026-11-18",
-   "base": "p1118s1",
-   "stage": 3,
-   "lines": [
-    {
-     "text": "Are the goats hungry?",
-     "ko": "염소들 배고파?",
-     "url": null
-    },
-    {
-     "text": "Yes, they are very hungry.",
-     "ko": "네, 정말 배고파요",
-     "url": null
-    }
-   ]
-  },
-  {
-   "id": "p1118s2q",
-   "lesson": "2026-11-18",
-   "base": "p1118s2",
-   "stage": 3,
-   "lines": [
-    {
-     "text": "What do the goats want?",
-     "ko": "염소들은 뭘 원해?",
-     "url": null
-    },
-    {
-     "text": "They want to eat the grass.",
-     "ko": "풀을 먹고 싶어 해요",
-     "url": null
-    }
-   ]
-  },
-  {
-   "id": "p1118s3q",
-   "lesson": "2026-11-18",
-   "base": "p1118s3",
-   "stage": 3,
-   "lines": [
-    {
-     "text": "What does the little goat say?",
-     "ko": "작은 염소가 뭐라고 해?",
-     "url": null
-    },
-    {
-     "text": "Please don't eat me!",
-     "ko": "제발 나를 먹지 마세요!",
-     "url": null
-    }
-   ]
-  },
-  {
    "id": "p1118s4q",
    "lesson": "2026-11-18",
    "base": "p1118s4",
@@ -3643,24 +3390,6 @@
     {
      "text": "No, it is very short.",
      "ko": "아니요, 정말 짧아요",
-     "url": null
-    }
-   ]
-  },
-  {
-   "id": "p1118s6q",
-   "lesson": "2026-11-18",
-   "base": "p1118s6",
-   "stage": 3,
-   "lines": [
-    {
-     "text": "Can the troll swim?",
-     "ko": "트롤은 수영할 수 있어?",
-     "url": null
-    },
-    {
-     "text": "No, he can't swim.",
-     "ko": "아니요, 수영 못해요",
      "url": null
     }
    ]
@@ -3700,22 +3429,6 @@
    ]
   },
   {
-   "id": "p1118t1",
-   "lesson": "2026-11-18",
-   "lines": [
-    {
-     "text": "Where is the troll?",
-     "ko": "트롤은 어디 있어?",
-     "url": null
-    },
-    {
-     "text": "He is under the bridge.",
-     "ko": "다리 아래에 있어요",
-     "url": null
-    }
-   ]
-  },
-  {
    "id": "p1118t2",
    "lesson": "2026-11-18",
    "lines": [
@@ -3727,38 +3440,6 @@
     {
      "text": "Yes, I liked the story.",
      "ko": "네, 이야기가 좋았어요",
-     "url": null
-    }
-   ]
-  },
-  {
-   "id": "p1118t3",
-   "lesson": "2026-11-18",
-   "lines": [
-    {
-     "text": "What does the troll want?",
-     "ko": "트롤은 뭘 원해?",
-     "url": null
-    },
-    {
-     "text": "He wants to eat the goats.",
-     "ko": "염소들을 먹고 싶어 해요",
-     "url": null
-    }
-   ]
-  },
-  {
-   "id": "p1118t4",
-   "lesson": "2026-11-18",
-   "lines": [
-    {
-     "text": "Who hits the troll?",
-     "ko": "누가 트롤을 쳐?",
-     "url": null
-    },
-    {
-     "text": "The very big goat hits the troll.",
-     "ko": "아주 큰 염소가 트롤을 쳐요",
      "url": null
     }
    ]
@@ -4932,9 +4613,9 @@
      "url": "phone/mc27d4ede592.mp3"
     },
     {
-     "text": "I will go to Sapporo with my family.",
-     "ko": "가족이랑 삿포로에 갈 거예요.",
-     "url": "phone/m4d2a6b320ba.mp3"
+     "text": "I will go to Japan with my family.",
+     "ko": "가족이랑 일본에 갈 거예요.",
+     "url": "phone/mea14d84d076.mp3"
     }
    ]
   },
@@ -4945,9 +4626,9 @@
    "stage": 3,
    "lines": [
     {
-     "text": "What will you do in Sapporo?",
-     "ko": "삿포로에서 뭐 할 거야?",
-     "url": "phone/mc1bc0e7dc98.mp3"
+     "text": "What will you do in Japan?",
+     "ko": "일본에서 뭐 할 거야?",
+     "url": "phone/m77f39f37fbc.mp3"
     },
     {
      "text": "I want to play in the snow a lot.",
@@ -5015,9 +4696,9 @@
    "pri": true,
    "lines": [
     {
-     "text": "Is Sapporo cold?",
-     "ko": "삿포로는 추워?",
-     "url": "phone/mc3885e039b9.mp3"
+     "text": "Is Japan cold now?",
+     "ko": "지금 일본은 추워?",
+     "url": "phone/mf977d03e75e.mp3"
     },
     {
      "text": "Yes, it's very cold and snowy.",
@@ -5272,17 +4953,6 @@
    "url": null
   },
   {
-   "id": "pm8",
-   "lesson": "2026-11-17",
-   "text": "goat",
-   "ko": "염소",
-   "emoji": "🐐",
-   "near": [
-    "grass"
-   ],
-   "url": null
-  },
-  {
    "id": "pm9",
    "lesson": "2026-11-17",
    "text": "grass",
@@ -5312,17 +4982,6 @@
    "emoji": "🏞️",
    "near": [
     "bridge"
-   ],
-   "url": null
-  },
-  {
-   "id": "pm12",
-   "lesson": "2026-11-17",
-   "text": "bridge",
-   "ko": "다리",
-   "emoji": "🌉",
-   "near": [
-    "river"
    ],
    "url": null
   },
@@ -5385,17 +5044,6 @@
    "url": null
   },
   {
-   "id": "pm18",
-   "lesson": "2026-11-18",
-   "text": "troll",
-   "ko": "트롤 (못생긴 괴물)",
-   "emoji": "👹",
-   "near": [
-    "goat"
-   ],
-   "url": null
-  },
-  {
    "id": "pm19",
    "lesson": "2026-11-18",
    "text": "feet",
@@ -5425,17 +5073,6 @@
    "emoji": "👊",
    "near": [
     "hat"
-   ],
-   "url": null
-  },
-  {
-   "id": "pm22",
-   "lesson": "2026-11-18",
-   "text": "horns",
-   "ko": "뿔",
-   "emoji": "🐐",
-   "near": [
-    "horse"
    ],
    "url": null
   },

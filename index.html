@@ -9,6 +9,10 @@
 .cwg b{background:var(--card);border:3px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;position:relative;cursor:pointer;color:var(--ink)}
 .cwg b s{position:absolute;top:1px;left:5px;font-size:13px;color:var(--muted);text-decoration:none;font-weight:700}
 .cwg b.sel{background:var(--pine-soft);border-color:var(--pine)}.cwg b.cur{border-color:var(--maple)}.cwg b.done{background:#E3F5EA;border-color:#5DBB8A}
+.spbody{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px;min-height:52vh;justify-content:center;text-align:center}
+.spbar{width:min(520px,86%);height:16px;background:#EEE6FF;border-radius:10px;overflow:hidden}.spbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#FFC94D,#FF8FB1);border-radius:10px;animation:spshrink linear forwards}
+@keyframes spshrink{from{width:100%}to{width:0}}
+.spopts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.spopts button{width:auto;min-width:150px;font-size:28px;padding:18px 24px;background:#fff;color:var(--ink);border:3px solid #CDB8FF;border-radius:18px;box-shadow:0 4px 0 #CDB8FF;font-weight:700;text-align:center}.spopts button:disabled{opacity:1}.spopts .good{background:#7ED9A0!important;color:#fff}.spopts .bad{background:#FF9AA2!important;color:#fff}.spopts .dim{opacity:.4}
 .cwmsg{font-family:var(--f-disp);font-size:22px;min-height:30px;text-align:center}
 .cwtiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:64px}
 .cwtiles button[data-l]{width:62px;height:62px;border-radius:16px;border:0;background:var(--sun);color:var(--ink);font-size:32px;font-weight:800;box-shadow:0 4px 0 #E3AE3B}
@@ -195,7 +199,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .xmas .mission{background:linear-gradient(135deg,#C2453F 0%,#D9637A 50%,#3E8E5E 100%);box-shadow:0 0 0 4px #fff,0 0 0 7px #E8C35A}
 .xmas .mission::before{content:"🎄 ⭐ 🔔 ⭐ 🎁 ⭐ 🔔 ⭐ 🎄";position:absolute;top:6px;left:0;right:0;text-align:center;font-size:18px;letter-spacing:4px;opacity:.95}
 .xmas .mission h2{margin-top:10px}
-.idwhy{font-size:clamp(18px,3vh,22px);line-height:1.5}
+.idwhy{font-size:clamp(21px,3.5vh,25px)!important;line-height:1.5}
 .idq{background:#EDE3FF;border-radius:8px;padding:0 6px}.idbe{background:#D6E8FF;border-radius:8px;padding:0 6px}.iddo{background:#CDEFD9;border-radius:8px;padding:0 6px}.idtip{font-size:18px;color:var(--muted);margin:4px 0}.idopts .opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 10px}.idopts .opt small{font-size:24px;font-weight:700}.idopts .opt b{font-size:34px}.idopts .opt.be{background:#D6E8FF;border-color:#8DB6EE;color:#1D4E8F}.idopts .opt.do{background:#CDEFD9;border-color:#7FCB9E;color:#1F6B42}.idwhy{font-size:20px;margin:6px 0}
 .brkend{text-align:center;padding:10px}.brkend .ko.big{display:block}.brkend .big.next{margin:12px auto 0}.brkend .bem{font-size:84px;line-height:1.1}.brkend h2{font-family:var(--f-disp);font-size:40px;margin:4px 0}
 .brktop{align-self:stretch;width:100%;box-sizing:border-box;display:flex;justify-content:space-between;font-family:var(--f-disp);font-size:30px;padding:0 10px}
@@ -581,8 +585,9 @@ const idBase=v=>/(ch|sh|ss|x|o)es$/.test(v)?v.slice(0,-2):v.replace(/s$/,"");
 function idWhy(x,kp,kh){ const rest=x.rest.replace(/^not /,""), w0=rest.split(" ")[0], sk=(kh||"").split(" ")[0]||"그녀는", K=t=>`'${h(t)}'`;
   if(!x.neg&&!x.be) return `<b>${h(x.verb)}</b> 안에 ${K(kp)} 가 벌써 들어 있어!<br>is 도 넣으면 '${h(sk)} 이에요 ${h(kp)}' 😆 이상하지?`;
   if(!x.neg) return `<b>${h(w0)}</b> 만으로는 ${K(kp)} 가 안 돼.<br><b>is</b> 가 있어야 ${K(kp)} 가 돼!`;
-  if(x.be) return `${K(kp)} = <b>is not</b> ${h(w0)}!<br><b>is not</b> 이 '안 ~해요 / 아니에요' 를 만들어요.`;
-  return `${K(kp)} = <b>doesn't</b> ${h(x.verb)}!<br>${h(x.verb)} 는 하는 말이라 is not 이 아니라 doesn't 를 써요. <small>(is not ${h(x.verb)} ❌)</small>`; }
+  const sj=x.subj||"She", v3=v=>/(ch|sh|ss|x|o)$/.test(v)?v+"es":/[^aeiou]y$/.test(v)?v.slice(0,-1)+"ies":v+"s";
+  if(x.be) return `${K(kp)} = <b>is not</b> ${h(w0)}!<br><b>${h(w0)}</b> 에는 <b>is</b> 가 꼭 있어야 해요 (${h(sj)} <b>is</b> ${h(w0)} ✔).<br>거기에 <b>not</b> 만 붙여요.`;
+  return `${K(kp)} = <b>doesn't</b> ${h(x.verb)}!<br><b>${h(x.verb)}</b> 는 is 없이 말해요 (${h(sj)} ${h(v3(x.verb))} ✔).<br>그래서 '안' 은 <b>doesn't</b> 로 붙여요. <small>(is not ${h(x.verb)} ❌)</small>`; }
 // dad 2026-12-20: she always answers "It was good." and stops → the poodle asks "And what else?" and she says one more thing she did (things she really does; no TV)
 const AND=[["and0","📚","책 읽기","책을 읽었어요.","I read a book.",[["read","red","reading"],["book","books"]]],
  ["and1","🎵","음악 듣기","음악을 들었어요.","I listened to music.",[["listened","listen","listening"],["music"]]],
@@ -697,9 +702,9 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/29-6";
+const APPV="12/29-7";
 // dad 2026-12-29: an update that only changes how cards LOOK keeps today's card list; set DAYQ_V to the new APPV only when an update changes WHICH cards come
-const DAYQ_V="12/29-3";
+const DAYQ_V="12/29-7";
 const HS_OFF=true; // dad 2026-12-20: 누구일까 (he·she) removed — she knows he/she, but the tablet often mishears it and the card felt like a repeat failure // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
@@ -841,7 +846,7 @@ function easyMatch(target,alts){ const T=toks(target), core=dropMy(T).filter(w=>
 let MATCHYN=null;
 // dad 2026-12-08 ("Korea is very cold" was marked wrong for "It's very cold in Korea."): other right ways to say a sentence pass too,
 // and a tip shows the sentence the app was teaching. ALSO = by hand; alsoOf adds "It's cold in Korea." → "Korea is cold." style ones.
-const ALSO={"I will go to Sapporo with my family next week.": ["I'm going to Sapporo with my family next week.", "I will go to Sapporo next week."],"I will go to Sapporo with my family.": ["I'm going to Sapporo with my family.", "I will go to Sapporo."],"I will go to Japan with my family next week.": ["I'm going to Japan with my family next week."], "I want to take the subway.": ["I want to ride the subway.", "I want to take a subway.", "I want to ride a subway."], "It is mine.": ["This is mine.", "That is mine."], "I want some water.": ["I want to drink water."], "I want some sleep.": ["I want to sleep."], "I need some sleep.": ["I need to sleep."], "I can't hear you.": ["I can't hear."], "Can I help you?": ["Do you need help?", "May I help you?"], "Can I go to the bathroom?": ["May I go to the bathroom?", "Can I go to the restroom?"], "I'll take this one.": ["I want this one."], "I went to the playground.": ["I went to a playground."], "It was cold this morning.": ["This morning was cold."], "It was hot today.": ["Today was hot."], "It was rainy today.": ["Today was rainy."], "It was sunny today.": ["Today was sunny."], "I had cake.": ["I ate cake."], "I have a new room.": ["I got a new room."], "My mom gave me a present.": ["Mom gave me a present.", "My mom gave me a gift."], "I didn't have time to eat cake.": ["I had no time to eat cake."], "I had a party with my family.": ["I had a family party."], "It's very cold in Korea.": ["Korea is very cold.", "Korea is so cold."], "It's very cold today.": ["Today is very cold."], "It's very cold outside.": ["Outside is very cold."], "It's very hot in summer.": ["Summer is very hot."], "I take a bus.": ["I ride a bus.", "I take the bus."], "It takes a long time.": ["It takes long."], "My fridge is white.": ["Our fridge is white."], "My fridge is silver.": ["Our fridge is silver."], "My fridge is big.": ["Our fridge is big."], "My fridge is full.": ["Our fridge is full."], "I like your hairband.": ["Your hairband is pretty.", "Your hairband is so pretty."], "They want to eat the grass.": ["The goats want to eat the grass.", "The goats want to eat grass."], "Free time is very short.": ["Break time is very short.", "Recess is very short."], "My dog can't swim.": ["Our dog can't swim."], "I like story books.": ["I like storybooks."], "My favorite color is purple.": ["Purple is my favorite color.", "I like purple the most."], "There is a big mountain on Jeju Island.": ["Jeju Island has a big mountain."], "There is a big beach on Jeju Island.": ["Jeju Island has a big beach."], "There is a nice hotel on Jeju Island.": ["Jeju Island has a nice hotel."], "There is a big park in my town.": ["There is a big park in our town.", "My town has a big park."], "There is a big tree in my school.": ["There is a big tree in our school.", "My school has a big tree."], "There are no people on the island.": ["Nobody is on the island.", "No people are on the island.", "The island has no people."], "There are no houses on the island.": ["The island has no houses."], "There are no trees on the island.": ["The island has no trees."], "There are no cars on the island.": ["The island has no cars."], "I don't have my book.": ["I don't have a book.", "I have no book."], "This is a pet shop.": ["Here is a pet shop.", "It is a pet shop."], "The weather is so nice in Jeju!": ["Jeju weather is so nice.", "It's so nice in Jeju.", "The weather in Jeju is so nice."], "I ate a lot of yummy food.": ["I ate lots of yummy food."], "I'm in Jeju now!": ["Now I'm in Jeju."], "I came here by plane.": ["I came by plane.", "I took a plane here."], "I'm sorry. I didn't do my homework today.": ["Sorry. I didn't do my homework today.", "I'm sorry. I couldn't do my homework today.", "I'm sorry. I didn't do my homework."]};
+const ALSO={"I will go to Japan with my family next week.": ["I'm going to Japan with my family next week.", "I will go to Japan next week.", "I will go to Sapporo with my family next week.", "I'm going to Sapporo with my family next week.", "I will go to Sapporo next week."],"I will go to Japan with my family.": ["I'm going to Japan with my family.", "I will go to Japan.", "I will go to Sapporo with my family.", "I will go to Sapporo.", "I'm going to Sapporo with my family."], "I want to take the subway.": ["I want to ride the subway.", "I want to take a subway.", "I want to ride a subway."], "It is mine.": ["This is mine.", "That is mine."], "I want some water.": ["I want to drink water."], "I want some sleep.": ["I want to sleep."], "I need some sleep.": ["I need to sleep."], "I can't hear you.": ["I can't hear."], "Can I help you?": ["Do you need help?", "May I help you?"], "Can I go to the bathroom?": ["May I go to the bathroom?", "Can I go to the restroom?"], "I'll take this one.": ["I want this one."], "I went to the playground.": ["I went to a playground."], "It was cold this morning.": ["This morning was cold."], "It was hot today.": ["Today was hot."], "It was rainy today.": ["Today was rainy."], "It was sunny today.": ["Today was sunny."], "I had cake.": ["I ate cake."], "I have a new room.": ["I got a new room."], "My mom gave me a present.": ["Mom gave me a present.", "My mom gave me a gift."], "I didn't have time to eat cake.": ["I had no time to eat cake."], "I had a party with my family.": ["I had a family party."], "It's very cold in Korea.": ["Korea is very cold.", "Korea is so cold."], "It's very cold today.": ["Today is very cold."], "It's very cold outside.": ["Outside is very cold."], "It's very hot in summer.": ["Summer is very hot."], "I take a bus.": ["I ride a bus.", "I take the bus."], "It takes a long time.": ["It takes long."], "My fridge is white.": ["Our fridge is white."], "My fridge is silver.": ["Our fridge is silver."], "My fridge is big.": ["Our fridge is big."], "My fridge is full.": ["Our fridge is full."], "I like your hairband.": ["Your hairband is pretty.", "Your hairband is so pretty."], "They want to eat the grass.": ["The goats want to eat the grass.", "The goats want to eat grass."], "Free time is very short.": ["Break time is very short.", "Recess is very short."], "My dog can't swim.": ["Our dog can't swim."], "I like story books.": ["I like storybooks."], "My favorite color is purple.": ["Purple is my favorite color.", "I like purple the most."], "There is a big mountain on Jeju Island.": ["Jeju Island has a big mountain."], "There is a big beach on Jeju Island.": ["Jeju Island has a big beach."], "There is a nice hotel on Jeju Island.": ["Jeju Island has a nice hotel."], "There is a big park in my town.": ["There is a big park in our town.", "My town has a big park."], "There is a big tree in my school.": ["There is a big tree in our school.", "My school has a big tree."], "There are no people on the island.": ["Nobody is on the island.", "No people are on the island.", "The island has no people."], "There are no houses on the island.": ["The island has no houses."], "There are no trees on the island.": ["The island has no trees."], "There are no cars on the island.": ["The island has no cars."], "I don't have my book.": ["I don't have a book.", "I have no book."], "This is a pet shop.": ["Here is a pet shop.", "It is a pet shop."], "The weather is so nice in Jeju!": ["Jeju weather is so nice.", "It's so nice in Jeju.", "The weather in Jeju is so nice."], "I ate a lot of yummy food.": ["I ate lots of yummy food."], "I'm in Jeju now!": ["Now I'm in Jeju."], "I came here by plane.": ["I came by plane.", "I took a plane here."], "I'm sorry. I didn't do my homework today.": ["Sorry. I didn't do my homework today.", "I'm sorry. I couldn't do my homework today.", "I'm sorry. I didn't do my homework."]};
 function alsoOf(t){ const out=[...(ALSO[t]||[])]; let m;
   // dad 2026-12-10: "This is ~" / "That is ~" may be said with It is, "Is this ~?" with Is it
   if((m=String(t).match(/^(?:This|That)(?: is|'s) (.+)$/))) out.push("It is "+m[1]); if((m=String(t).match(/^Is (?:this|that) (.+)$/))) out.push("Is it "+m[1]);
@@ -1552,7 +1557,7 @@ function wrPanel(){ const r=wrRec(), P=wrPlan(), pg=BOOK_NW[P.pk][0];
 let view="home", L=null, gate=null, confirmReset=false, confirmToday=false;
 const app=document.getElementById("app");
 function render(){ if(view==="home") applyRedo8();
-  ({home:renderHome,lesson:renderLesson,finish:renderFinish,gate:renderGate,parent:renderParent,cw:renderCW,ld:renderLD,wr:renderWR,wrdone:renderWRDone})[view]();
+  ({home:renderHome,lesson:renderLesson,finish:renderFinish,gate:renderGate,parent:renderParent,cw:renderCW,ld:renderLD,sp:renderSP,wr:renderWR,wrdone:renderWRDone})[view]();
   if(view==="lesson"||view==="wr") try{ paintPast(app.querySelector(".card")||app); }catch(e){} // dad 2026-12-15: past verbs in orange on every card
   if(render.last!==view){ window.scrollTo(0,0); render.last=view; }
   { let b=document.getElementById("pvbar"); if(PREVIEW){ if(!b){ b=document.createElement("div"); b.id="pvbar"; document.body.appendChild(b); } b.innerHTML=`👀 내일(${todayStr().slice(5).replace("-","/")}) 미션 미리 해보는 중 · 기록은 안 남아요 <button id="pvend">끝내기</button>`; b.querySelector("#pvend").onclick=endPreview; } else if(b) b.remove(); }
@@ -1617,6 +1622,17 @@ function startLesson(){
   view="lesson"; enterCard(); render();
 }
 function cur(){ return L.queue[L.i]; }
+// dad 2026-12-29: "뭐라고 대답할까" wrong options must be clearly wrong → only answers to a DIFFERENT kind of question
+function talkCat(t){ const q=String(t.lines[0].text).trim(), ss=q.split(/(?<=[.!?])\s+/), last=(ss.filter(x=>/\?$/.test(x)).pop()||ss[ss.length-1]||"").toLowerCase(), w=(last.match(/[a-z']+/)||[""])[0].replace(/'s$/,"");
+  if(/\?\s*$/.test(t.lines[1].text)) return "ask";
+  if(["what","where","who","when","why","how","which","whose"].includes(w)) return w;
+  if(/\?$/.test(last)) return "yn"; return "say"; }
+const YESNO=/^(yes|no|yeah|sure|okay|ok|of course|me too|thank|thanks|you're welcome|nice|great|good|wow)\b/i;
+const talkOpen=a=>{ const w=String(a).toLowerCase().replace(/it's/g,"it is").replace(/i'm/g,"i am").match(/[a-z']+/g)||[]; return w[0]==="it"||w[0]==="they"||w[0]==="he"||w[0]==="she"?w[0]:w.slice(0,2).join(" "); };
+const TPAST=/^(i|we|today) (had|went|played|stayed|ate|read|made|did|bought|was)\b/i;
+function talkOthers(t,pool){ const c=talkCat(t), me=t.lines[1].text, op=talkOpen(me), hw=/\bhow (was|is|are|do)\b|\bhow's\b/i.test(t.lines[0].text);
+  return [...new Set(pool.filter(x=>{ const k=talkCat(x); if(k===c||k==="ask") return false; if(c!=="say"&&k==="say") return false; return true; })
+    .map(x=>x.lines[1].text).filter(a=>a!==me&&!/\?\s*$/.test(a)&&!(c!=="ask"&&YESNO.test(a))&&talkOpen(a)!==op&&!(hw&&TPAST.test(a))&&a.split(" ").length<=12))]; }
 function enterCard(){
   const c=cur(); c.st={step:0,tries:0,heard:"",fb:null,firstTry:true,picked:[]};
   if(c.type==="say"){
@@ -1639,7 +1655,7 @@ function enterCard(){
     const t=talkById[c.id], s=S.talks[c.id];
     c.mode = !s||s.box<2 ? "choose" : (s.box<4 ? "sayB" : "sayA");
     if(c.mode==="choose"){
-      const others=shuffle((t.src==="phone"?PTALKS:TALKS).filter(x=>x.id!==t.id&&(t.src==="phone"||x.week<=Math.max(S.bookWeek,2))).map(x=>x.lines[1].text).filter(x=>x!==t.lines[1].text));
+      const others=shuffle(talkOthers(t,(t.src==="phone"?PTALKS:TALKS).filter(x=>x.id!==t.id&&(t.src==="phone"||x.week<=Math.max(S.bookWeek,2)))));
       c.opts=shuffle([t.lines[1].text,...[...new Set(others)].slice(0,2)]);
     }
   }
@@ -1937,7 +1953,7 @@ function pickBody(c){
     const lab=x.neg?["is not","doesn't"]:["is 넣기","안 넣기"];
     return `<div class="tags"><span class="tag">🧩 is 일까? 아닐까?</span></div><div class="ko big">${h(kh)} <span class="${col}">${h(kp)}</span></div>
       ${done?"":`<div class="en blankline">${h(x.subj)} ( ? ) ${h(x.rest)}.</div><div class="ko" style="font-size:24px;color:var(--ink)">${x.neg?"서현아, 빈칸에 is not 이 맞을까, doesn't 가 맞을까?":"서현아, 빈칸에 is 넣을까, 안 넣을까?"}</div><div class="opts idopts">${c.opts.map((o,k)=>`<button class="opt ${k?"do":"be"}" data-pick="${k}"><b>${lab[k]}</b></button>`).join("")}</div>`}
-      ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":"앗!"}${echoBlock(c,`<div class="idwhy">${idWhy(x,kp,kh)}</div>`)}</div>`:""}`; }
+      ${done?`<div class="feedback ${done}">${done==="good"?"맞아요! 💖":""}${echoBlock(c,`<div class="idwhy">${idWhy(x,kp,kh)}</div>`)}</div>`:""}`; }
   if(c.kind==="and"){ const ph=c.st.ph||0, x=c.pk&&ANDZ[c.pk], tag=`<div class="tags"><span class="tag">💬 한 문장 더! (And?)</span></div>`;
     if(ph===0&&!c.st.feel) return `${tag}<div class="ko big">오늘 어땠어? 하나 골라요!</div><div class="andopts">${ANDF.map((f,k)=>`<button class="andopt andfeel" data-andfeel="${k}"><b>${f.w}</b><small>${h(f.ko)}</small></button>`).join("")}</div><div class="btns"><button class="big soft" data-act="playq0">🔊 다시 듣기</button></div>`;
     if(ph===0) return `${tag}<div class="ko big">오늘 어땠어?</div><div class="ko">이렇게 대답해요 👇</div><div class="en big" style="font-size:44px">${h(c.st.feel)}</div>${c.st.coach?`<div class="coach">${h(c.st.coach)}</div>`:""}${micBlock(c,"대답을 따라 말해 봐요!")}<div class="btns"><button class="big soft" data-act="playf">🔊 대답 듣기</button><button class="big skip" data-act="skip">다음 →</button></div>`;
@@ -2277,13 +2293,13 @@ function renderFinish(){
     confetti(); cwBind(); return; }
   app.innerHTML=`<div class="finish"><div class="crown">🎉 👑 🎉</div>${L&&L.stkOpts?`<h2>야호! 미션 성공!</h2>${L.stkOpts.some(x=>String(x).startsWith("R:"))?`<div class="rare-t">✨ 희귀 스티커가 나왔어요! ✨</div><div class="note">${S.recDay===todayStr()?"💥 콤보 신기록을 세웠어요!":"🎯 오늘 거의 다 한 번에 맞혔어요!"}</div>`:""}<div class="cheer">마음에 드는 스티커를 골라요!</div><div class="pickstk">${L.stkOpts.map(x=>`<button class="${x===d.sticker&&L.stkPicked?"on":""} ${String(x).startsWith("R:")?"rare":""}" data-stk="${x}">${stk(x)}</button>`).join("")}</div>`:`<div class="bigsticker">${stk(d.sticker)}</div><h2>야호! 미션 성공!</h2>`}<div class="cheer">서현이 정말 대단해요! 💜${finTime(d)}</div>${recRankLine()}${L&&L.stkOpts?"":streakBox()}${L&&L.stkOpts?"":cwBonusBtn()}<button class="big next" id="home">스티커 붙이러 가기 ✨</button></div>`;
   // dad 2026-12-07: after the sticker, offer the other quiz too (no sticker for it)
-  const oth=bonusKind()==="ld"?"cw":"ld", othDone=!!(S[oth]&&S[oth][todayStr()]&&S[oth][todayStr()].done);
+  const oth=bonusKind()==="ld"?"cw":"ld", othDone=SP_BONUS||!!(S[oth]&&S[oth][todayStr()]&&S[oth][todayStr()].done);
   if(L&&L.askOther&&!othDone) app.insertAdjacentHTML("beforeend",`<div class="askother"><div class="box"><div style="font-size:64px">${oth==="ld"?"🪜":"🧩"}</div><div class="ko big" style="margin:0">서현아, ${oth==="ld"?"사다리 퀴즈":"가로세로 낱말퀴즈"}도 할래?</div><div style="display:flex;gap:12px;justify-content:center"><button class="big next" id="oyes" style="width:auto">할래! 🙌</button><button class="big soft" id="ono" style="width:auto">다음에</button></div></div></div>`);
   const oy=document.getElementById("oyes"); if(oy){ oy.onclick=()=>{ L.askOther=false; L.askedOther=true; oth==="ld"?ldStart():cwStart(); }; document.getElementById("ono").onclick=()=>{ L.askOther=false; L.askedOther=true; render(); }; }
   confetti(); cwBind();
   document.getElementById("home").onclick=()=>{ if(L&&L.stkOpts&&!L.askedOther&&!othDone&&(oth==="ld"?!!ldRec():!!cwRec())){ L.askOther=true; return render(); } view="home"; render(); };
   app.querySelectorAll("[data-stk]").forEach(b=>b.onclick=()=>{ const x=b.dataset.stk; const k=S.stickers.lastIndexOf(d.sticker); if(k>=0) S.stickers[k]=x; d.sticker=x; L.stkPicked=true; save(); app.querySelectorAll("[data-stk]").forEach(y=>y.classList.toggle("on",y===b)); chime(true);
-    if(!L.askedOther){ const oth=bonusKind()==="ld"?"cw":"ld", ok=oth==="ld"?!!ldRec():!!cwRec(); if(ok) setTimeout(()=>{ if(view==="finish"&&L&&!L.askedOther){ L.askOther=true; render(); } },1200); } });
+    if(!L.askedOther&&!SP_BONUS){ const oth=bonusKind()==="ld"?"cw":"ld", ok=oth==="ld"?!!ldRec():!!cwRec(); if(ok) setTimeout(()=>{ if(view==="finish"&&L&&!L.askedOther){ L.askOther=true; render(); } },1200); } });
 }
 
 // ---------- 🧩 bonus 낱말퀴즈 (dad 2026-11-24: after the mission, 5 words a day, always 1 sight word) ----------
@@ -2453,8 +2469,66 @@ async function cwPut(l,btn){ if(CW.busy) return; const r=cwRec(), x=r.b.words[CW
 addEventListener("keydown",e=>{ if(view==="cw"&&CW&&/^[a-z]$/i.test(e.key)) cwPut(e.key.toLowerCase()); });
 const cwBonusBtn=()=>{ // dad 2026-12-01: "서현아 오늘 사다리퀴즈 할래, 가로세로퀴즈 할래?" → she picks, then that game is today's bonus
   if(!bonusPicked()){ const st="background:var(--sun);color:var(--ink);width:auto;padding:14px 22px"; return `<div class="bpick"><div class="cheer" style="margin:0">서현아, 오늘은 어떤 퀴즈 할래? 🎁</div><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="big" id="cwgo-ld" style="${st}">🪜 사다리 퀴즈</button><button class="big" id="cwgo-cw" style="${st}">🧩 가로세로 낱말퀴즈</button></div></div>`; }
-  const k=bonusKind(), r=S[k]&&S[k][todayStr()]; return `<button class="big" id="cwgo" style="background:var(--sun);color:var(--ink)">🎁 보너스 ${k==="ld"?"🪜 사다리 퀴즈":"🧩 낱말퀴즈"}${r&&r.done?" ✅":""}</button>`; };
+  const k=bonusKind(), r=S[k]&&S[k][todayStr()]; return `<button class="big" id="cwgo" style="background:var(--sun);color:var(--ink)">🎁 보너스 ${k==="sp"?"⚡ 빨리 맞히기":k==="ld"?"🪜 사다리 퀴즈":"🧩 낱말퀴즈"}${r&&r.done?" ✅":""}</button>`; };
 const cwBind=()=>{ const e=document.getElementById("cwgo"); if(e) e.onclick=bonusStart; [["cwgo-ld","ld"],["cwgo-cw","cw"]].forEach(([id,k])=>{ const b=document.getElementById(id); if(b) b.onclick=()=>bonusGo(k); }); };
+// ---------- ⚡ bonus 빨리 맞히기 (dad 2026-12-29: 요일 / 반대말, answer before the bar runs out) ----------
+const SPDAY=[["Monday","월요일"],["Tuesday","화요일"],["Wednesday","수요일"],["Thursday","목요일"],["Friday","금요일"],["Saturday","토요일"],["Sunday","일요일"]];
+const SPOPP=[["hot","뜨거워요","cold","차가워요"],["big","커요","small","작아요"],["happy","기뻐요","sad","슬퍼요"],["fast","빨라요","slow","느려요"],["tall","키가 커요","short","키가 작아요"],["old","낡았어요","new","새것이에요"],["clean","깨끗해요","dirty","더러워요"],["wet","젖었어요","dry","말랐어요"]];
+const SPN=5, SPT=6; // rounds, seconds per round (tomorrow rounds get more)
+const spCap=w=>w[0].toUpperCase()+w.slice(1)+".";
+const spTomQ=d=>`Today is ${d}. What day is tomorrow?`;
+function spMake(){ const odd=dayNo()%2===1, R=[];
+  if(odd){ const ds=shuffle(SPDAY.map((_,i)=>i));
+    for(let k=0;k<SPN;k++){ const i=ds[k], kind=k<2?"hear":k<4?"see":"tom", ans=kind==="tom"?(i+1)%7:i;
+      const opts=shuffle([ans,...shuffle(SPDAY.map((_,j)=>j).filter(j=>j!==ans&&(kind!=="tom"||j!==i))).slice(0,2)]);
+      R.push({kind,i,ans,opts}); } }
+  else { const ps=shuffle(SPOPP.map((_,i)=>i));
+    for(let k=0;k<SPN;k++){ const i=ps[k], rev=Math.random()<.5, ws=SPOPP.flatMap(p=>[p[0],p[2]]), a=rev?SPOPP[i][0]:SPOPP[i][2], q=rev?SPOPP[i][2]:SPOPP[i][0];
+      const opts=shuffle([a,...shuffle(ws.filter(w=>w!==a&&w!==q&&!(SPOPP[i][2]==="short"&&w==="short"))).slice(0,2)]);
+      R.push({kind:"opp",i,rev,q,ans:a,opts}); } }
+  return {mode:odd?"day":"opp",R,v:1}; }
+function spRec(){ const today=todayStr(); S.sp=S.sp||{}; let r=S.sp[today];
+  if(!r||!r.b){ r=S.sp[today]={b:seeded("sp"+today,spMake),best:0,done:false}; Object.keys(S.sp).sort().slice(0,-30).forEach(k=>delete S.sp[k]); save(); }
+  return r; }
+let SP=null; // {k round, score, phase:"ready"|"go"|"show"|"end", pick, t0, tm}
+function spStart(){ const r=spRec(); if(r.done&&S.days[todayStr()]&&S.days[todayStr()].pend){ stkGive(); view="finish"; render(); return; }
+  SP={k:0,score:0,phase:"ready"}; stopAll(); view="sp"; render(); }
+const spQ=()=>spRec().b.R[SP.k];
+const spSecs=q=>q.kind==="tom"?10:SPT;
+function spLabel(q,x){ return q.kind==="hear"?SPDAY[x][1]:q.kind==="opp"?x:SPDAY[x][0]; }
+function spPlayQ(q){ if(q.kind==="hear") return playSrc("sp:"+q.i,null,spCap(SPDAY[q.i][0]));
+  if(q.kind==="tom") return playSrc("sp:t"+q.i,null,spTomQ(SPDAY[q.i][0]));
+  if(q.kind==="opp") return playSrc("sp:o"+q.q,null,spCap(q.q)); return Promise.resolve(); }
+function spAnsText(q){ return q.kind==="opp"?spCap(q.ans):q.kind==="tom"?`Tomorrow is ${SPDAY[q.ans][0]}.`:spCap(SPDAY[q.ans][0]); }
+function spGo(){ const q=spQ(), me=SP; SP.phase="go"; SP.pick=null; render();
+  Promise.resolve(spPlayQ(q)).then(()=>{ if(SP!==me||SP.phase!=="go") return; SP.t0=Date.now(); render();
+    clearTimeout(SP.tm); SP.tm=setTimeout(()=>{ if(SP===me&&SP.phase==="go"&&SP.t0) spPick(null); },spSecs(q)*1000); }); }
+function spPick(x){ const q=spQ(); if(SP.phase!=="go") return; clearTimeout(SP.tm); const ok=x!==null&&x===q.ans; SP.pick=x; SP.ok=ok; SP.phase="show";
+  if(ok){ SP.score++; chime(true); } else if(x!==null) buzz(); render(); const me=SP;
+  setTimeout(()=>Promise.resolve(playSrc("sp:a"+SP.k,null,spAnsText(q))).then(()=>setTimeout(()=>{ if(SP!==me||view!=="sp") return;
+    if(SP.k+1<SPN){ SP.k++; spGo(); } else spEnd(); },700)),350); }
+function spEnd(){ const r=spRec(); r.best=Math.max(r.best||0,SP.score); r.done=true; save(); SP.phase="end"; fanfare(); if(SP.score>=4) confetti(); render(); }
+function renderSP(){ const r=spRec(), b=r.b, pend=!!(S.days[todayStr()]&&S.days[todayStr()].pend);
+  if(!SP) SP={k:0,score:0,phase:"ready"};
+  const stars=b.R.map((_,j)=>`<span style="font-size:30px;opacity:${j<SP.k||(j===SP.k&&SP.phase==="show")?1:.25}">${j<SP.k||(j===SP.k&&SP.phase==="show")?(SP.res&&SP.res[j]===false?"⚪":"⭐"):"⚪"}</span>`).join(" ");
+  let body="";
+  if(SP.phase==="ready") body=`<div class="cheer">${b.mode==="day"?"영어 요일을 듣고 빨리 맞혀요!":"반대말을 빨리 골라요!"}</div><div class="note" style="font-size:20px">막대가 다 줄어들기 전에 눌러요 ⚡ (${SPN}문제)</div><button class="big next" id="spgo" style="width:auto;margin-top:16px">시작! ⚡</button>`;
+  else if(SP.phase==="end") body=`<div class="crown">${SP.score>=4?"🎉 🏆 🎉":"👏"}</div><h2 style="margin:6px 0">${SP.score} / ${SPN} 맞혔어요!</h2><div class="cheer">${SP.score===SPN?"하나도 안 틀렸어요! 서현이 번개 같아요 ⚡":SP.score>=3?"잘했어요! 한 번 더 하면 더 빨라질 거예요!":"괜찮아요! 다시 하면 더 잘할 수 있어요 💪"}</div>
+    ${r.best>SP.score?`<div class="note">오늘 최고 기록 ${r.best} / ${SPN}</div>`:""}<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="big soft" id="spagain" style="width:auto">🔁 한 번 더</button><button class="big next" id="spend" style="width:auto">${pend?"🎁 스티커 고르러 가기":"🏠 홈으로"}</button></div>`;
+  else { const q=spQ(), cls=x=>SP.phase!=="show"?"":x===q.ans?"good":x===SP.pick?"bad":"dim";
+    const prompt=q.kind==="hear"?`<div class="ko big" style="margin:0">🔊 무슨 요일?</div>`:q.kind==="see"?`<div style="font-size:64px;font-weight:700;color:var(--ink)">${SPDAY[q.i][1]}</div><div class="ko" style="margin:0">영어로 뭐예요?</div>`
+      :q.kind==="tom"?`<div class="en" style="font-size:30px">Today is <b>${SPDAY[q.i][0]}</b>.<br>What day is <b>tomorrow</b>?</div><div class="ko" style="margin:0">오늘이 ${SPDAY[q.i][1]}이면, 내일은?</div>`
+      :`<div style="font-size:64px;font-weight:700;color:var(--ink)">${h(q.q)}</div><div class="ko" style="margin:0">${h(q.rev?SPOPP[q.i][3]:SPOPP[q.i][1])} ↔ 반대는?</div>`;
+    const bar=SP.phase==="go"&&SP.t0?`<div class="spbar"><i style="animation-duration:${spSecs(q)}s"></i></div>`:`<div class="spbar"><i style="animation:none;width:${SP.phase==="show"?0:100}%"></i></div>`;
+    const msg=SP.phase!=="show"?"":SP.ok?`<div class="cheer" style="margin:0">⚡ 맞아요!</div>`:`<div class="cheer" style="margin:0">${SP.pick===null?"⏰ 시간 끝! ":""}정답은 <b>${h(spLabel(q,q.ans))}</b></div>`;
+    body=`${prompt}${bar}<div class="spopts">${q.opts.map(x=>`<button class="big ${cls(x)}" data-sp="${typeof x==="number"?x:h(x)}" ${SP.phase!=="go"||!SP.t0?"disabled":""}>${h(spLabel(q,x))}</button>`).join("")}</div>${msg}`; }
+  app.innerHTML=`<div class="card sp"><div class="label">⚡ 빨리 맞히기 · ${b.mode==="day"?"요일":"반대말"}</div><div style="text-align:center">${stars}</div><div class="spbody">${body}</div><button class="soft" id="sphome" style="width:auto;margin-top:10px">← 나가기</button></div>`;
+  const g=id=>document.getElementById(id);
+  if(g("spgo")) g("spgo").onclick=()=>{ SP.res=[]; spGo(); };
+  if(g("spagain")) g("spagain").onclick=()=>{ SP={k:0,score:0,phase:"go",res:[]}; spGo(); };
+  if(g("spend")) g("spend").onclick=()=>{ SP=null; if(pend){ stkGive(); view="finish"; render(); fanfare(); } else { view="home"; render(); } };
+  g("sphome").onclick=()=>{ if(SP) clearTimeout(SP.tm); SP=null; stopAll(); view=pend?"finish":"home"; render(); };
+  app.querySelectorAll("[data-sp]").forEach(e=>e.onclick=()=>{ const q=spQ(), v=e.dataset.sp, x=typeof q.ans==="number"?+v:v; SP.res=SP.res||[]; SP.res[SP.k]=x===q.ans; spPick(x); }); }
 // ---------- 🪜 bonus 사다리 퀴즈 (서현 + dad 2026-12-01, design A) ----------
 // every other day instead of the 낱말퀴즈: tap an animal → it rides the ladder down to a box → the box holds a Korean sentence from today / yesterday → say it in English
 // dad 2026-12-11: boxes look like 말랑이 random boxes (own drawings, no shop photos): closed = face gift box, open = a squishy toy (✨ if first try)
@@ -2462,13 +2536,14 @@ const LDSQ={"mandu":"<ellipse cx=\"50\" cy=\"88\" rx=\"34\" ry=\"5\" fill=\"#000
 const ldSqOf=j=>{ const ks=Object.keys(LDSQ); const o=seeded("ldsq"+todayStr(),()=>shuffle(ks.slice())); return o[j%o.length]; };
 const ldSvg=b=>`<svg viewBox="0 0 100 100">${b}</svg>`;
 const LDA=["🐶","🐰","🐱","🐻"], LDT=["🦴","🥕","🐟","🍯"], LDLV=7; // dad 2026-12-07: each animal gets its own treat (cat got a bone)
-function bonusKind(d){ d=d||todayStr(); const want=Math.round(Date.parse(d+"T00:00:00Z")/864e5)%2===1?"ld":"cw", other=want==="ld"?"cw":"ld"; // 2026-12-02 = ladder
+const SP_BONUS=true; // dad 2026-12-29: ⚡ 빨리 맞히기 replaces 사다리/가로세로 as the bonus (those come back when dad asks)
+function bonusKind(d){ d=d||todayStr(); if(SP_BONUS) return "sp"; const want=Math.round(Date.parse(d+"T00:00:00Z")/864e5)%2===1?"ld":"cw", other=want==="ld"?"cw":"ld"; // 2026-12-02 = ladder
   if(S.bpick&&S.bpick[d]) return S.bpick[d]; // dad 2026-12-01: 서현 picks the game herself
   const has=k=>{ const m=S[k]; return !!(m&&m[d]&&m[d].b); }; return has(want)?want:has(other)?other:want; }
-const bonusPicked=()=>!!(S.bpick&&S.bpick[todayStr()]);
+const bonusPicked=()=>SP_BONUS||!!(S.bpick&&S.bpick[todayStr()]);
 function bonusGo(k){ const d=todayStr(); S.bpick=S.bpick||{}; S.bpick[d]=k; Object.keys(S.bpick).sort().slice(0,-30).forEach(x=>delete S.bpick[x]); save(); return k==="ld"?ldStart():cwStart(); }
-const bonusName=()=>!bonusPicked()?"퀴즈":bonusKind()==="ld"?"사다리 퀴즈":"낱말퀴즈";
-function bonusRec(){ const k=bonusKind(); return k==="ld"?(ldRec()||cwRec()):(cwRec()||ldRec()); }
+const bonusName=()=>SP_BONUS?"빨리 맞히기":!bonusPicked()?"퀴즈":bonusKind()==="ld"?"사다리 퀴즈":"낱말퀴즈";
+function bonusRec(){ const k=bonusKind(); if(k==="sp") return spRec(); return k==="ld"?(ldRec()||cwRec()):(cwRec()||ldRec()); }
 function ldSrc(){ const m=new Map(); ITEMS.forEach(i=>{ if(i.ko&&i.text) m.set(i.text,{t:i.text,ko:i.ko,a:i.src_audio||null}); });
   PHONE.forEach(p=>{ if(p.ko&&p.text&&!m.has(p.text)) m.set(p.text,{t:p.text,ko:p.ko,a:p.url||null}); }); return m; }
 function ldPool(){ const today=todayStr(), y=ymd(new Date(Date.parse(today+"T12:00:00")-864e5)), src=ldSrc();
@@ -2491,7 +2566,7 @@ function ldRec(){ const today=todayStr(); S.ld=S.ld||{}; let r=S.ld[today];
 let LD=null; // {phase:"pick"|"run"|"ask"|"end", box, tries, hint, ans, heard, msg, listening}
 function ldStart(){ const r=ldRec(); if(!r) return cwStart(); if(r.done&&S.days[todayStr()]&&S.days[todayStr()].pend){ stkGive(); view="finish"; render(); return; }
   LD={phase:r.done?"end":"pick",msg:r.done?"🏆 다 열었어요! 서현이 최고!":"동물을 하나 골라요! 사다리를 타고 내려가서 상자를 열어요 🎁"}; stopAll(); view="ld"; render(); }
-function bonusStart(){ return bonusKind()==="ld"?ldStart():cwStart(); }
+function bonusStart(){ const k=bonusKind(); return k==="sp"?spStart():k==="ld"?ldStart():cwStart(); }
 function renderLD(){ const r=ldRec(); if(!r){ view="home"; return render(); } const b=r.b, port=innerHeight>innerWidth;
   const ends={}; Object.keys(r.used).forEach(i=>ends[ldPath(b.R,+i).end]=+i);
   const nOpen=Object.keys(r.res).length, q=LD.box>=0?b.qs[LD.box]:null;
@@ -2651,7 +2726,7 @@ function renderParent(){
   </div>
   <div class="panel"><h3>오늘 공부</h3>
     <div class="tools">${S.offset?`<button class="tbtn" id="real">오늘로 돌아오기</button>`:""}${confirmToday?`<button class="tbtn warn" id="today0">정말 오늘 공부를 지울까요?</button><button class="tbtn" id="today0no">취소</button>`:`<button class="tbtn" id="today0ask">오늘 공부 처음부터</button>`}${PREVIEW?"":`<button class="tbtn" id="pvgo">▶ 내일 미션 미리 해보기</button>`}</div>
-    <div class="note">${syncState} · 앱 버전 ${APPV} · 전화영어 문장 ${PHONE.length}개 · 🎁 보너스 오늘 ${(()=>{ const k=bonusKind(today), m=S[k]&&S[k][today]; return (k==="ld"?"🪜 사다리 퀴즈 ":"🧩 낱말퀴즈 ")+(m&&m.done?"다 풀었어요 ✅":m?"하는 중":"아직"); })()}${S.offset?` · 지금 보는 날짜 ${today} (실제보다 ${S.offset}일 뒤)`:""}</div></div>
+    <div class="note">${syncState} · 앱 버전 ${APPV} · 전화영어 문장 ${PHONE.length}개 · 🎁 보너스 오늘 ${(()=>{ const k=bonusKind(today), m=S[k]&&S[k][today]; return (k==="sp"?"⚡ 빨리 맞히기 ":k==="ld"?"🪜 사다리 퀴즈 ":"🧩 낱말퀴즈 ")+(m&&m.done?"다 풀었어요 ✅":m?"하는 중":"아직"); })()}${S.offset?` · 지금 보는 날짜 ${today} (실제보다 ${S.offset}일 뒤)`:""}</div></div>
   <div class="panel"><h3>📦 천일문 파일</h3><div class="note">지금 파일: ${MAXW}주차까지 들어 있어요. 새 파일을 받으면 여기서 골라 주세요 (공부 기록은 그대로예요). 그림책 파일(picture-book.json)도 여기서 골라요.</div><div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.ck===1211?" 🔊 12/11 새 파일 (긴 문장 나눔 + 덩어리 녹음 + 0.85)":" ⚠️ 12/11에 보낸 새 그림책 파일(picture-book-1211.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요.`}</div><div class="note">✨ 희귀 스티커(먼작귀): ${RARE&&RARE.items?RARE.items.length+"개 들어 있어요. 콤보 신기록 날이나 한 번에 85% 이상 맞힌 날 나와요.":"아직 없어요. chiikawa-stickers.json 을 여기서 골라 주세요."}</div><label class="tbtn" style="cursor:pointer;display:inline-block">새 천일문 파일 고르기<input id="packin2" type="file" hidden></label><span id="packmsg" class="note"></span></div>
   <div class="panel"><h3>📋 카드 순서 (대분류 › 중분류 › 소분류 › 문장)</h3><div id="ctbl">${cardTables()}</div></div>
   <div class="panel"><h3>📘 천일문 전체 문장</h3>${allBook()}</div>
@@ -2703,7 +2778,7 @@ function seeded(key,fn){ const R=Math.random; Math.random=_rng(_seed(key)); try{
 { const bq=buildQueue, wp=wrPlan, wq=wrQueue, ec=enterCard, we=wrEnter;
   buildQueue=w=>seeded("q"+todayStr()+(w||""),()=>bq(w)); wrPlan=()=>seeded("p"+todayStr(),()=>wp()); wrQueue=P=>seeded("w"+todayStr(),()=>wq(P));
   enterCard=()=>seeded("c"+todayStr()+":"+L.i+":"+((cur()||{}).id||""),()=>ec()); wrEnter=()=>seeded("e"+todayStr()+":"+(W?W.i:0),()=>we()); }
-window.__dbg=()=>({ldStart,ldPath,stkGive,finalizeDay,renderLD,go:v=>{view=v;render();},ldRec,cwRec,bonusKind,buildQueue,FEEL,wsOK,W,wrStart,wrEnter,L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
+window.__dbg=()=>({IDG,spStart,spRec,SP,ldStart,ldPath,stkGive,finalizeDay,renderLD,go:v=>{view=v;render();},ldRec,cwRec,bonusKind,buildQueue,FEEL,wsOK,W,wrStart,wrEnter,L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
 fixOffset();
 // dad 2026-11-30: the 자주 틀리는 문장 were mostly the recognizer's fault, not hers → all but the 'worried' ones count as right, and they get easier grading from now on
 function markRight(id){ const s=S.items[id]; if(!s) return; s.wrong=0; s.recentWrong=0; s.box=Math.max(s.box,2); S.easy=S.easy||{}; S.easy[id]=1; }
