@@ -1416,7 +1416,8 @@
    "lesson": "2026-11-24",
    "text": "There is a big mountain on Jeju Island.",
    "ko": "제주도에는 큰 산이 있어요",
-   "url": null
+   "url": null,
+   "slow": "phone/s122e5c70751.mp3"
   },
   {
    "id": "p1124s3a0",
@@ -1669,7 +1670,8 @@
    "lesson": "2026-12-02",
    "text": "I'm sorry. I didn't do my homework today.",
    "ko": "미안해요. 오늘 숙제를 못 했어요.",
-   "url": "phone/m1ef7b95dbeb.mp3"
+   "url": "phone/m1ef7b95dbeb.mp3",
+   "slow": "phone/sf84dfbc3dcc.mp3"
   },
   {
    "id": "p1202s9",
@@ -1819,7 +1821,8 @@
    "lesson": "2026-12-08",
    "text": "I went to school and I read a book.",
    "ko": "학교에 가서 책을 읽었어요.",
-   "url": "phone/m8bf5c0e4f4c.mp3"
+   "url": "phone/m8bf5c0e4f4c.mp3",
+   "slow": "phone/s7cb6997ae16.mp3"
   },
   {
    "id": "p1208s4a0",
@@ -2497,7 +2500,8 @@
    "text": "My dad gave me a library book yesterday.",
    "ko": "어제 아빠가 도서관 책을 줬어요.",
    "url": "phone/m163337a68f7.mp3",
-   "pri": true
+   "pri": true,
+   "slow": "phone/s6cc1c85acf4.mp3"
   },
   {
    "id": "p1223s0a0",
@@ -2615,7 +2619,8 @@
    "text": "What do we need for a sunny and cold day?",
    "ko": "(선생님께 물어봐요) 해가 쨍쨍하고 추운 날엔 뭐가 필요해요?",
    "url": "phone/ma73bd5189e1.mp3",
-   "pri": true
+   "pri": true,
+   "slow": "phone/sbae3b1d80f5.mp3"
   },
   {
    "id": "p1229s4a0",
@@ -2683,7 +2688,8 @@
    "text": "I will go to Japan with my family next week.",
    "ko": "다음 주에 가족이랑 일본에 갈 거예요.",
    "url": "phone/m8ab47c6c75b.mp3",
-   "pri": true
+   "pri": true,
+   "slow": "phone/s422bba4f0cc.mp3"
   },
   {
    "id": "p1230s1",
@@ -2691,7 +2697,8 @@
    "text": "I want to play in the snow a lot.",
    "ko": "눈 놀이 실컷 하고 싶어요.",
    "url": "phone/m277073dc1f0.mp3",
-   "pri": true
+   "pri": true,
+   "slow": "phone/scb5e97c249e.mp3"
   },
   {
    "id": "p1230s1a0",
@@ -2708,7 +2715,8 @@
    "text": "I want to buy lots of pretty things.",
    "ko": "예쁜 물건 많이 사고 싶어요.",
    "url": "phone/mcf76d3057d4.mp3",
-   "pri": true
+   "pri": true,
+   "slow": "phone/scc47baf3837.mp3"
   },
   {
    "id": "p1230s2a0",
