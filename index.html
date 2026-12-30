@@ -711,9 +711,9 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="12/30-2";
+const APPV="12/30-3";
 // dad 2026-12-29: an update that only changes how cards LOOK keeps today's card list; set DAYQ_V to the new APPV only when an update changes WHICH cards come
-const DAYQ_V="12/30-1";
+const DAYQ_V="12/30-3";
 const HS_OFF=true; // dad 2026-12-20: 누구일까 (he·she) removed — she knows he/she, but the tablet often mishears it and the card felt like a repeat failure // shown on home (under the chips) and in the parent screen
 const HE="👦", SHE="👧";
 const POODLE0='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F7C9D4"/><ellipse class="ear l" cx="30" cy="52" rx="14" ry="24" fill="#8B5A3C"/><ellipse class="ear r" cx="90" cy="52" rx="14" ry="24" fill="#8B5A3C"/><circle cx="60" cy="62" r="32" fill="#C98B5E"/><circle cx="48" cy="58" r="5" fill="#2B1B12"/><circle cx="72" cy="58" r="5" fill="#2B1B12"/><circle cx="49.5" cy="56.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="72" rx="12" ry="9" fill="#F3DCC6"/><ellipse cx="60" cy="68" rx="5" ry="3.6" fill="#2B1B12"/><path d="M55 76 Q60 81 65 76" stroke="#2B1B12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="70" r="5" fill="#F48FB1" opacity=".7"/><circle cx="80" cy="70" r="5" fill="#F48FB1" opacity=".7"/></svg>';
@@ -1090,7 +1090,8 @@ function phoneHalf(){ const today=todayStr(), y=addDays(today,-1), out={nw:[],rv
   const TWC=TW.map(id=>({type:"pick",kind:"tw",id,phone:true})); // dad 2026-12-23: 언제 일이게? 2 a day
   const AC=[{type:"pick",kind:"and",id:"and",phone:true}]; // dad 2026-12-20: 한 문장 더 (And?) every day
   bund([R[0],R[1]],"p-rv0"); bund([R[2],R[3]],"p-rv1"); bund([R[4],R[5]],"p-rv2"); bund(TWC,"p-tw"); // dad 2026-12-30: pairs count as one question
-  return [N[0],N[1],R[0],R[1],WC[0],T[0],N[2],N[3],TWC[0],TWC[1],G[0],AC[0],R[2],R[3],WC[1],G[1],R[4],R[5]].filter(Boolean).concat(N.slice(4)); }
+  // dad 2026-12-30: starting with the new (hardest) sentences made her angry → warm up first (a game, reviews), new sentences come after
+  return [G[0],R[0],R[1],WC[0],T[0],N[0],N[1],TWC[0],TWC[1],AC[0],N[2],N[3],R[2],R[3],G[1],WC[1],R[4],R[5]].filter(Boolean).concat(N.slice(4)); }
 const QRX=/^(Is|Are|Do|Does|Can|Was|Were|Will|Should|Did)\b/;
 function bookHalf(w){ const today=todayStr(), y=addDays(today,-1), book=ITEMS.filter(i=>i.src==="book"&&i.week===w);
   const news=book.filter(i=>!S.items[i.id]).slice(0,NEW_BOOK);
@@ -1657,7 +1658,8 @@ function enterCard(){
     const s0=S.items[c.id];
     if(it.src==="phone"){ c.lv=!s0?1:(s0.box<2||s0.recentWrong>0)?2:3; }
     // dad 2026-11-19: a new sentence is repeated 4 times, a bit harder each time; first-time drills get 2 steps
-    if(c.fmt==="tf"&&it.base&&byId[it.base]){ c.steps=it.q?["tf","answer"]:["tf"]; c.lv=0; } // dad 2026-12-08: a question drill is answered too ("Yes, I do. I like sports.")
+    if(c.fmt==="tf"&&it.base&&byId[it.base]){ c.steps=it.q?["r1","tf","answer"]:["r1","tf"]; c.lv=0; c.tfEasy=true; } // dad 2026-12-30: 바꿔 말하기 was very hard → ① see + hear the changed sentence (changed words coloured) and say it along ② then say it with only the changed words hidden
+    else if(c.fmt==="tf"&&it.base&&byId[it.base]){ c.steps=it.q?["tf","answer"]:["tf"]; c.lv=0; } // dad 2026-12-08: a question drill is answered too ("Yes, I do. I like sports.")
     else if(isLadder(it,s0,c)&&it.src==="phone"){ c.steps=["r1","r2"]; c.lv=0; c.half=true; } // dad 2026-12-30: a new phone sentence on day 1 = steps 1-2 only (3·4 were too hard the same day)
     else if(it.src==="phone"&&s0&&s0.r34&&s0.last!==todayStr()){ c.steps=["r3","r4"]; c.lv=0; c.do34=true; } // …and steps 3-4 come at its first review
     else if(isLadder(it,s0,c)){ c.steps=["r1","r2","r3","r4"]; c.lv=0; }
@@ -1811,7 +1813,7 @@ function sayBody(c){
     if(c.st.fb==="good"&&c.st.soft) return `${tg}<div class="feedback good">괜찮아요! 잘했어요 👍 다음에 또 해 봐요<div class="en">${h(it.text)}</div></div>`;
     if(c.st.fb==="good") return `${tg}<div class="feedback good">${pos<of?["잘했어요!","좋아요!","멋져요!"][pos-1]||"좋아요!":"딩동댕! 완벽해요 💖"}<div class="en">${h(it.text)}</div></div>`;
     const again=`<div class="btns"><button class="big soft" data-act="play">🔊 다시 듣기</button>${c.st.tries>=2&&n<4?`<button class="big skip" data-act="skipr">다음 →</button>`:""}</div>`;
-    if(n===1) return `${tg}${swapChip(it)}<div class="en big" style="font-size:40px">${h(it.text)}</div><div class="ko">${h(it.ko)}</div>${again}${micBlock(c,"듣고 똑같이 따라 말해 봐요!")}`;
+    if(n===1) return `${tg}${c.tfEasy?`<div class="ko">배운 말: <b>${h(byId[it.base].text)}</b> ⬇️ 이렇게 바뀌어요!</div>`:swapChip(it)}<div class="en big" style="font-size:40px">${c.tfEasy?chgHTML(it):h(it.text)}</div><div class="ko">${h(it.ko)}</div>${again}${micBlock(c,"듣고 똑같이 따라 말해 봐요!")}`;
     if(n===2) return `${tg}<div class="en big blankline" style="font-size:40px">${h(hideSome(it.text))}</div><div class="ko">${h(it.ko)}</div>${again}${micBlock(c,"가려진 말까지 넣어서 말해 봐요!")}`;
     // dad 2026-12-30: 3/4·4/4 had too little help → 💡 first-letter hint button, and the hint shows by itself after one miss; 4/4 can replay too
     if(n>=3&&c.st.tries>=1) c.st.showHint=true;
@@ -1819,6 +1821,8 @@ function sayBody(c){
     if(n===3) return `${tg}<div class="en big" style="font-size:56px;margin:0">🎧</div><div class="ko">${h(it.ko)}</div>${hint34}<div class="btns"><button class="big soft" data-act="play">🔊 다시 듣기</button>${hint34?"":`<button class="big soft" data-act="hintTxt">💡 힌트</button>`}${c.st.tries>=2?`<button class="big skip" data-act="skipr">다음 →</button>`:""}</div>${micBlock(c,"글자 없이 소리만 듣고 말해 봐요!")}`;
     return `${tg}<div class="ko big">${h(it.ko)}</div>${micBlock(c,"이제 혼자서 영어로 말해 봐요!")}${helpRow(c,it.text)}`;
   }
+  if(step==="tf"&&!c.st.fb&&c.tfEasy){ const b=byId[it.base];
+    return `<div class="tags"><span class="tag">📗 천일문</span><span class="tag rev">✏️ 빈칸 넣어 말하기 ${c.st.step+1}/${c.steps.length}</span></div><div class="ko">배운 말: <b>${h(b.text)}</b></div><div class="ko big">${h(it.ko)}</div><div class="en blankline" style="font-size:34px">${h(chgBlank(it))}</div>${micBlock(c,"빈칸까지 넣어서 말해 봐요!")}${helpRow(c,it.text)}`; }
   if(step==="tf"&&!c.st.fb){ const b=byId[it.base], t=it.text;
     const how=QRX.test(t)?"❓ 물어보는 말로 바꿔 말하기":/n't /.test(t)?"🙅 '없어요'로 바꿔 말하기":/^(He|She) /.test(t)?(/^He/.test(t)?"👦 '그는'":"👧 '그녀는'")+" 으로 바꿔 말하기":"🔄 바꿔 말하기";
     return `<div class="tags"><span class="tag">📗 천일문</span><span class="tag rev">${how}</span></div><div class="ko">배운 말: <b>${h(b.text)}</b></div><div style="font-size:30px;line-height:1">⬇️</div><div class="ko big">${h(it.ko)}</div>${micBlock(c,"바꿔서 영어로 말해 봐요!")}${helpRow(c,t)}`; }
@@ -1862,6 +1866,9 @@ function sayBody(c){
 }
 // hint = the sentence frame: first words kept, the rest as first letters ("My mom g___ me a p______.")
 // dad 2026-12-29: too many ( ? ) → hide at most 2 words: the two longest after the first word (short sentence: the last word)
+const chgIdx=it=>{ const b=byId[it.base]; if(!b) return []; const bw=new Set((b.text.toLowerCase().match(/[a-z']+/g)||[])); return it.text.split(" ").map((w,k)=>bw.has((w.toLowerCase().match(/[a-z']+/)||[""])[0])?-1:k).filter(k=>k>=0); };
+const chgHTML=it=>{ const ix=chgIdx(it); return it.text.split(" ").map((w,k)=>ix.includes(k)?`<span style="color:#FF6B3D">${h(w)}</span>`:h(w)).join(" "); };
+const chgBlank=it=>{ let ix=chgIdx(it); if(!ix.length) return hideSome(it.text); ix=ix.slice(0,2); return it.text.split(" ").map((w,k)=>ix.includes(k)?w.replace(/^[A-Za-z']+/,"( ? )"):w).join(" "); };
 function hideSome(t){ const w=t.split(" "), L=x=>x.replace(/[^A-Za-z']/g,"").length;
   const idx=w.length<=2?[w.length-1]:w.map((x,k)=>[k,L(x)]).filter(([k,n])=>k>0&&n>0).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,w.length<=4?1:2).map(a=>a[0]);
   return w.map((x,k)=>idx.includes(k)?x.replace(/^[A-Za-z']+/,"( ? )"):x).join(" "); }
@@ -2539,13 +2546,16 @@ function spGo(){ const q=spQ(), me=SP; SP.phase="go"; SP.pick=null; SP.t0=0; ren
   Promise.resolve(spPlayQ(q)).then(()=>new Promise(res=>setTimeout(res,Math.max(0,minMs-(Date.now()-t0))))).then(()=>{ if(SP!==me||SP.phase!=="go"||SP.t0) return; SP.t0=Date.now(); render();
     clearTimeout(SP.tm); SP.tm=setTimeout(()=>{ if(SP===me&&SP.phase==="go"&&SP.t0) spPick(null); },spSecs(q)*1000); }); }
 // dad 2026-12-30: arcade feel — PERFECT / GREAT / GOOD by speed, COMBO for a streak, short voice + sound
+// dad 2026-12-30: not only PERFECT — many praise words she can use in real life, picked by speed, never the same twice in a row
+const SPW=[[],["Good!","Nice!","Good job!","You got it!","Not bad!"],["Great!","Awesome!","Super!","Well done!","Way to go!"],["Perfect!","Amazing!","Excellent!","Fantastic!","Wow!"]];
+function spWord(lv,last){ const L=SPW[lv].filter(w=>w!==last); return L[Math.floor(Math.random()*L.length)]; }
 function spSfx(lv){ try{ const C=window.AudioContext||window.webkitAudioContext; const c=chime.c||(chime.c=new C()); if(c.state==="suspended") c.resume(); const t=c.currentTime;
   const notes=lv===3?[784,988,1175,1568]:lv===2?[659,880,1175]:[587,784];
   notes.forEach((f,k)=>{ const o=c.createOscillator(), g=c.createGain(); o.type="square"; o.frequency.setValueAtTime(f,t+k*.07); g.gain.setValueAtTime(.0001,t+k*.07); g.gain.exponentialRampToValueAtTime(.12,t+k*.07+.01); g.gain.exponentialRampToValueAtTime(.0001,t+k*.07+.16); o.connect(g).connect(c.destination); o.start(t+k*.07); o.stop(t+k*.07+.18); }); }catch(e){} }
 function spPick(x){ const q=spQ(); if(SP.phase!=="go") return; clearTimeout(SP.tm); const ok=x!==null&&x===q.ans; SP.pick=x; SP.ok=ok; SP.phase="show"; SP.res=SP.res||[]; SP.res[SP.k]=ok;
-  const fr=SP.t0?(Date.now()-SP.t0)/(spSecs(q)*1000):1; SP.lv=ok?(fr<.35?3:fr<.65?2:1):0; SP.combo=ok?(SP.combo||0)+1:0;
+  const fr=SP.t0?(Date.now()-SP.t0)/(spSecs(q)*1000):1; SP.lv=ok?(fr<.35?3:fr<.65?2:1):0; SP.combo=ok?(SP.combo||0)+1:0; SP.word=ok?spWord(SP.lv,SP.word):"";
   if(ok){ SP.score++; spSfx(SP.lv); } else if(x!==null) buzz(); render(); const me=SP;
-  const hit=ok?playSrc("sp:hit",null,SP.combo>=2&&SP.lv<3?"COMBO!":["","GOOD!","GREAT!","PERFECT!"][SP.lv]):Promise.resolve();
+  const hit=ok?playSrc("sp:hit",null,SP.word.toUpperCase()):Promise.resolve();
   Promise.resolve(hit).then(()=>new Promise(r=>setTimeout(r,ok?150:350))).then(()=>playSrc("sp:a"+SP.k,null,spAnsText(q))).then(()=>setTimeout(()=>{ if(SP!==me||view!=="sp") return;
     if(SP.k+1<SPN){ SP.k++; spGo(); } else spEnd(); },600)); }
 function spEnd(){ const r=spRec(); r.best=Math.max(r.best||0,SP.score); r.done=true; save(); SP.phase="end"; fanfare(); if(SP.score>=4) confetti(); render(); if(SP.score===SPN){ setTimeout(()=>{ if(view==="sp") playSrc("sp:pg",null,"PERFECT GAME!"); },900); setTimeout(()=>{ if(view==="sp") confetti(); },1200); } }
@@ -2562,7 +2572,7 @@ function renderSP(){ const r=spRec(), b=r.b, pend=!!(S.days[todayStr()]&&S.days[
       :q.kind==="hv"?`<div class="en" style="font-size:44px;font-weight:700">${h(q.q)}</div><div class="ko" style="margin:0">have 일까, has 일까?</div>`
       :`<div style="font-size:64px;font-weight:700;color:var(--ink)">${h(q.q)}</div><div class="ko" style="margin:0">${h(q.rev?SPOPP[q.i][3]:SPOPP[q.i][1])} ↔ 반대는?</div>`;
     const bar=SP.phase==="go"&&SP.t0?`<div class="spbar"><i style="animation-duration:${spSecs(q)}s;animation-delay:-${((Date.now()-SP.t0)/1000).toFixed(2)}s"></i></div>`:`<div class="spbar"><i style="animation:none;width:${SP.phase==="show"?0:100}%"></i></div>`;
-    const msg=SP.phase!=="show"?"":SP.ok?`<div class="sphit l${SP.lv}">${["","GOOD!","GREAT!","PERFECT!"][SP.lv]}${SP.combo>=2?`<small>${SP.combo} COMBO 🔥</small>`:""}</div>`:`<div class="cheer" style="margin:0">${SP.pick===null?"⏰ 시간 끝! ":""}정답은 <b>${h(spLabel(q,q.ans))}</b></div>`;
+    const msg=SP.phase!=="show"?"":SP.ok?`<div class="sphit l${SP.lv}">${h(SP.word)}${SP.combo>=2?`<small>${SP.combo} COMBO 🔥</small>`:""}</div>`:`<div class="cheer" style="margin:0">${SP.pick===null?"⏰ 시간 끝! ":""}정답은 <b>${h(spLabel(q,q.ans))}</b></div>`;
     body=`${prompt}${bar}<div class="spopts">${q.opts.map(x=>`<button class="big ${cls(x)}" data-sp="${typeof x==="number"?x:h(x)}" ${SP.phase!=="go"||!SP.t0?"disabled":""}>${h(spLabel(q,x))}</button>`).join("")}</div>${msg}`; }
   app.innerHTML=`<div class="card sp"><div class="label">⚡ 빨리 맞히기 · ${b.mode==="day"?"요일":b.mode==="hv"?"have · has":"반대말"}</div><div style="text-align:center">${stars}</div><div class="spbody">${body}</div><button class="soft" id="sphome" style="width:auto;margin-top:10px">← 나가기</button></div>`;
   const g=id=>document.getElementById(id);
