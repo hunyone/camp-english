@@ -16,6 +16,7 @@
 .spbar{width:min(520px,86%);height:16px;background:#EEE6FF;border-radius:10px;overflow:hidden}.spbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#FFC94D,#FF8FB1);border-radius:10px;animation:spshrink linear forwards}
 @keyframes spshrink{from{width:100%}to{width:0}}
 .spopts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.spopts button{width:auto;min-width:150px;font-size:28px;padding:18px 24px;background:#fff;color:var(--ink);border:3px solid #CDB8FF;border-radius:18px;box-shadow:0 4px 0 #CDB8FF;font-weight:700;text-align:center}.spopts button:disabled{opacity:1}.spopts .good{background:#7ED9A0!important;color:#fff}.spopts .bad{background:#FF9AA2!important;color:#fff}.spopts .dim{opacity:.4}
+.gramwhy{font-size:clamp(20px,3.2vh,24px);line-height:1.5;background:#FFF6D6;border-radius:12px;padding:6px 14px;margin:4px auto;max-width:640px}
 .rtban{background:#FFE9F2;border-radius:14px;padding:6px 12px;font-size:20px;text-align:center;margin-bottom:6px;color:var(--ink)}
 .swapnew{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px 0}.swapw{background:#FFF3C4;border:2px solid #FFD25E;border-radius:14px;padding:8px 16px;font-size:24px;color:var(--ink);width:auto}
 .cwmsg{font-family:var(--f-disp);font-size:22px;min-height:30px;text-align:center}
@@ -717,7 +718,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="1/1-1";
+const APPV="1/1-2";
 // dad 2026-12-29: an update that only changes how cards LOOK keeps today's card list; set DAYQ_V to the new APPV only when an update changes WHICH cards come
 const DAYQ_V="1/1-1";
 const HS_OFF=true; // dad 2026-12-20: 누구일까 (he·she) removed — she knows he/she, but the tablet often mishears it and the card felt like a repeat failure // shown on home (under the chips) and in the parent screen
@@ -871,6 +872,17 @@ function alsoOf(t){ const out=[...(ALSO[t]||[])]; let m;
   // dad 2026-12-11: "What's your favorite ~?" may be answered "I like ~" / "I love ~" (My favorite animal is a dog. → I like dogs.)
   if((m=String(t).match(/^My favorite \w+ is (an? )?(.+?)([.!])$/))){ const x=m[1]?m[2]+"s":m[2]; out.push(`I like ${x}${m[3]}`,`I love ${x}${m[3]}`); }
   return out; }
+// dad 2027-01-01: a grammar slip that still gets the meaning across counts as right; once a day per kind the poodle shows the right sentence + one short why, she repeats it once
+function gramKind(target,heard){ const T=toks(target), H=toks(heard||""); if(!H.length) return null; const has=w=>H.includes(w), tq=T.includes("does")||T.includes("do");
+  if(T[0]==="does"&&H[0]==="is") return {k:"does",msg:"'좋아해?'처럼 <b>하는 걸</b> 물을 땐 <b>Does</b> 야~ (Is 는 '어때?', '피곤해?'를 물을 때)"};
+  if(T[0]==="is"&&H[0]==="does") return {k:"is",msg:"'피곤해?'처럼 <b>어떤지</b> 물을 땐 <b>Is</b> 야~ (Does 는 '좋아해?'처럼 하는 걸 물을 때)"};
+  if(T.includes("have")&&!has("have")&&has("has")) return tq?{k:"dohave",msg:"앞에 <b>does</b> 가 있으면 has 가 아니라 <b>have</b> 야~"}:{k:"have",msg:"나(I)·너(you)·우리(we)는 <b>have</b> 야~ (he·she 한 사람만 has)"};
+  if(T.includes("has")&&!has("has")&&has("have")) return {k:"has",msg:"한 사람(he, she, my mom…) 얘기할 땐 <b>has</b> 야~ (I·you·we 는 have)"};
+  if(T.includes("has")&&!has("has")&&!has("have")&&(has("is")||has("are"))) return {k:"ishas",msg:"'가지고 있다'는 뜻이라 is 가 아니라 <b>has</b> 야~"};
+  if(tq){ const v=T.find(w=>!["does","do","not","he","she","it","you","i","we","they"].includes(w)&&!has(w)&&(has(w+"s")||has(w+"es"))); if(v) return {k:"likes",msg:`앞에 <b>does</b> 가 있으면 ${h(v)} 에 s 를 안 붙여~`}; }
+  return null; }
+function gramOnce(k){ const d=todayStr(); S.gramDay=S.gramDay||{}; if(S.gramDay[k]===d) return false; S.gramDay[k]=d; save(); return true; }
+function gramHTML(t,heard){ const H=new Set(toks(heard||"")); return t.split(" ").map(w=>{ const k=toks(w); return k.length&&k.every(x=>H.has(x))?h(w):`<span style="color:#FF6B3D">${h(w)}</span>`; }).join(" "); }
 function gramTip(t){ setTimeout(()=>{ const d=document.createElement("div"); d.className="coach"; d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.15);font-size:22px";
   d.textContent=`👍 좋아요! 💡 바른 문장: ${t}`; document.body.appendChild(d); setTimeout(()=>d.remove(),5000); },60); }
 let ALSOT=0;
@@ -882,6 +894,9 @@ function matches(target,alts,allowIt){ MATCHYN=null; if(matches0(target,alts,all
   const hv=String(target).match(/\b(has|have)\b/i);
   if(hv){ const w=hv[1].toLowerCase(), a2=(alts||[]).map(a=>{ let x=String(a).replace(/\b(has|have)\b/gi,w); if(!/\b(has|have)\b/i.test(x)) x=x.replace(/\b(he|she|it|i|you|we|they)'s\b/i,"$1 "+w).replace(/\b(he|she|it|i|you|we|they) (is|are|am)\b/i,"$1 "+w); return x; });
     if(matches0(target,a2,allowIt)){ gramTip(target); return true; } }
+  // dad 2027-01-01: "Is he like pizza?" for "Does he like pizza?" (and the other way) → right, with a short why (gramKind)
+  const qd=String(target).match(/^(Is|Does)\b/);
+  if(qd){ const o=qd[1]==="Is"?"does":"is", a3=(alts||[]).map(a=>String(a).replace(new RegExp("^\\s*"+o+"\\b","i"),qd[1].toLowerCase())); if(matches0(target,a3,allowIt)) return true; }
   const m=String(target).match(/^(yes|no),?\s+(.+)$/i); if(!m) return false;
   const opp=m[1].toLowerCase()==="yes"?"no":"yes"; if((alts||[]).slice(0,1).some(a=>toks(a)[0]===opp)) return false;
   if(matches0(m[2],alts,allowIt)){ MATCHYN=m[1][0].toUpperCase()+m[1].slice(1).toLowerCase(); return true; } return false; }
@@ -1821,6 +1836,7 @@ async function ladderPlay(c){ const it=byId[c.id], st=c.steps&&c.steps[c.st.step
   return playSrc(it.id,it.src_audio,it.text); }
 function sayBody(c){
   const it=byId[c.id], step=c.steps[c.st.step]==="tf"&&c.st.fb?"speak":c.steps[c.st.step];
+  if(c.st.gram&&!c.st.gramDone){ const t=c.st.gramT||it.text; return `${tagHTML(c,it)}<div class="ko big" style="margin:4px 0">🐩 좋아, 뜻은 통했어! 👍</div><div class="en big" style="font-size:40px">${gramHTML(t,c.st.gramH)}</div><div class="gramwhy">💡 ${c.st.gram.msg}</div><div class="btns"><button class="big soft" data-act="gmplay">🔊 다시 듣기</button></div>${micBlock(c,"바른 문장으로 한 번 따라 말해 봐요!")}`; }
   if(c.st.echo2&&!c.st.fb){ const t=c.st.echoT||it.text; return `${tagHTML(c,it)}<div class="ko big" style="margin:4px 0">정답을 보고 따라 말해 봐요! 👀</div><div class="en big" style="font-size:40px">${h(t)}</div><div class="ko">${h(it.ko)}</div><div class="btns"><button class="big soft" data-act="e2play">🔊 다시 듣기</button></div>${micBlock(c,"따라 말하면 끝!")}`; }
   if(/^r\d$/.test(step)){
     const n=+step[1], pos=c.st.step+1, of=c.steps.length;
@@ -2158,6 +2174,7 @@ async function act(c,a){
   if(c.type==="tip" && a==="next"){ S.tips[c.c]=true; save(); return advance(); }
   if(c.type==="say"){
     const it=byId[c.id], step=c.steps[c.st.step];
+    if(a==="gmplay") return playSrc("gm:"+c.id,null,c.st.gramT||byId[c.id].text);
     if(a==="e2play") return playSrc("e2:"+c.id,null,c.st.echoT||byId[c.id].text);
     if(a==="play") return ladderPlay(c);
     if(a==="playq") return playSrc("q",null,it.text);
@@ -2173,11 +2190,16 @@ async function act(c,a){
       const target= step==="answer" ? it.q[c.st.yes?0:1] : (it.match||it.text);
       c.st.heard=(r.alts&&r.alts[0])||c.st.raw||"(잘 안 들렸어요)"; if(r.alts&&r.alts[0]){ c.st.raw=r.alts[0]; c.st.tgt=target; }
       // dad 2027-01-01: after 2 misses she reads the answer aloud once → "해냈다! 🎉" (any clear try counts; no "다음에 또 해 봐요")
+      if(c.st.gram&&!c.st.gramDone){ if((r.alts&&r.alts.length)||(c.st.gtries||0)>=1){ c.st.gramDone=true; c.st.fb="good"; chime(); render(); autoNext(c,null,1400); return; }
+        c.st.gtries=(c.st.gtries||0)+1; render(); if(speechOK&&!r.aborted) setTimeout(()=>{ if(cur()===c&&!c.st.fb&&!c.st.listening&&!document.hidden) act(c,"mic"); },700); return; }
       if(c.st.echo2){ if((r.alts&&r.alts.length)||(c.st.etries||0)>=1){ c.st.echo2=false; c.st.soft=true; c.st.fb="good"; if(r.alts&&r.alts.length) logHeard(it.text,r.alts,true); chime(); render(); autoNext(c,null,1500); return; }
         c.st.etries=(c.st.etries||0)+1; render(); if(speechOK&&!r.aborted) setTimeout(()=>{ if(cur()===c&&!c.st.fb&&!c.st.listening&&!document.hidden) act(c,"mic"); },700); return; }
       const targets= step==="answer" ? [target].concat(it.qfull?[it.qfull[c.st.yes?0:1],(c.st.yes?"Yes, ":"No, ")+it.qfull[c.st.yes?0:1]]:[]) : [target];
       const okSay=!!(r.alts&&targets.some(tg=>matches(tg,r.alts,it.week===6)||(S.easy&&S.easy[c.id]&&easyMatch(tg,r.alts)))); if(r.alts&&r.alts.length) logHeard(it.text,r.alts,okSay);
-      if(okSay){ c.st.fb="good"; chime(); render(); ynTip(); if(/^r\d$/.test(step)&&c.st.step<c.steps.length-1){ autoNext(c,null,900); return; } autoNext(c,new Promise(r=>setTimeout(r,350)).then(()=>playItem(it)),2200); return; }
+      if(okSay){ const gk=gramKind(target,r.alts&&r.alts[0]);
+        if(gk&&gramOnce(gk.k)){ c.st.gram=gk; c.st.gramT=target; c.st.gramH=r.alts[0]; setTimeout(()=>document.querySelectorAll(".coach").forEach(e=>e.remove()),150); render(); const me=c; new Promise(r=>setTimeout(r,300)).then(()=>playSrc("gm:"+it.id,null,target)).then(()=>{ if(cur()===me&&!me.st.gramDone&&!me.st.listening&&speechOK&&!document.hidden) setTimeout(()=>act(me,"mic"),300); }); return; }
+        if(gk) gramTip(target);
+        c.st.fb="good"; chime(); render(); ynTip(); if(/^r\d$/.test(step)&&c.st.step<c.steps.length-1){ autoNext(c,null,900); return; } autoNext(c,new Promise(r=>setTimeout(r,350)).then(()=>playItem(it)),2200); return; }
       // dad 2026-11-30: said a sibling feeling word (exciting for amazing…) → no buzz the first time, the app names the right feeling and plays it
       const fw=Object.keys(FEELW).find(w=>toks(target).includes(w)), hw=fw&&r.alts&&Object.keys(FEELW).find(w=>w!==fw&&toks(r.alts[0]||"").includes(w));
       // dad 2026-11-30: "see" said for "look" → same gentle nudge
@@ -2861,7 +2883,7 @@ function seeded(key,fn){ const R=Math.random; Math.random=_rng(_seed(key)); try{
 { const bq=buildQueue, wp=wrPlan, wq=wrQueue, ec=enterCard, we=wrEnter;
   buildQueue=w=>seeded("q"+todayStr()+(w||""),()=>bq(w)); wrPlan=()=>seeded("p"+todayStr(),()=>wp()); wrQueue=P=>seeded("w"+todayStr(),()=>wq(P));
   enterCard=()=>seeded("c"+todayStr()+":"+L.i+":"+((cur()||{}).id||""),()=>ec()); wrEnter=()=>seeded("e"+todayStr()+":"+(W?W.i:0),()=>we()); }
-window.__dbg=()=>({spQ,IDG,spStart,spRec,SP,ldStart,ldPath,stkGive,finalizeDay,renderLD,go:v=>{view=v;render();},ldRec,cwRec,bonusKind,buildQueue,FEEL,wsOK,W,wrStart,wrEnter,L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
+window.__dbg=()=>({gramKind,spQ,IDG,spStart,spRec,SP,ldStart,ldPath,stkGive,finalizeDay,renderLD,go:v=>{view=v;render();},ldRec,cwRec,bonusKind,buildQueue,FEEL,wsOK,W,wrStart,wrEnter,L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
 fixOffset();
 // dad 2026-11-30: the 자주 틀리는 문장 were mostly the recognizer's fault, not hers → all but the 'worried' ones count as right, and they get easier grading from now on
 function markRight(id){ const s=S.items[id]; if(!s) return; s.wrong=0; s.recentWrong=0; s.box=Math.max(s.box,2); S.easy=S.easy||{}; S.easy[id]=1; }
