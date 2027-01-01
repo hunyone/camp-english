@@ -236,6 +236,31 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .brkzone .hole{background:radial-gradient(ellipse at center,#6B4E3D 0 55%,transparent 56%);display:flex;align-items:center;justify-content:center;min-height:90px}
 .brkzone .dog{font-size:64px;background:none;border:0;cursor:pointer;animation:brkpop .15s ease-out}
 @keyframes brkpop{from{transform:translateY(30px) scale(.6)}to{transform:none}}
+.brkcall.rp{cursor:pointer}
+.brkzone.pood{background:#FFF1F6;display:flex;gap:14px;align-items:center;justify-content:center;padding:14px}
+.brkzone .pd{flex:1;max-width:230px;height:92%;border:4px solid #F3C6D6;border-radius:24px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:6px;touch-action:manipulation}
+.brkzone .pd.off{opacity:.3}.brkzone .pd.wob{animation:pdwob .4s}
+.brkzone .pdog{width:min(140px,20vw);display:block}.brkzone .pdog svg{width:100%;height:auto;display:block}
+.brkzone .pe{font-size:54px;line-height:1.1}
+.brkzone .pdbig{display:flex;align-items:center;gap:28px}.brkzone .pdbig .pdl{display:flex;flex-direction:column;align-items:center}.brkzone .pdbig .pdr{text-align:left}
+.brkzone .pdbig .pdog{width:min(190px,26vw)}.brkzone .pdbig .pe{font-size:64px}
+.brkzone .pdbig .pgo{font-family:var(--f-disp);font-size:40px}.brkzone .pdbig .pko{font-size:28px;margin-top:6px}
+.a-jump .pdog{animation:pjump .7s ease-in-out infinite}.a-spin .pdog{animation:pspin 1.3s linear infinite}.a-wig .pdog{animation:pwig .45s ease-in-out infinite}
+.a-stomp .pdog{animation:pstomp .35s ease-in-out infinite}.a-pulse .pe{animation:ppulse .7s ease-in-out infinite}.a-wave .pe{animation:pwave .6s ease-in-out infinite;transform-origin:70% 90%}
+@keyframes pjump{0%,100%{transform:none}50%{transform:translateY(-26px)}}@keyframes pspin{to{transform:rotate(360deg)}}@keyframes pwig{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes pstomp{0%,100%{transform:none}50%{transform:translateY(6px) scaleY(.94)}}@keyframes ppulse{0%,100%{transform:none}50%{transform:scale(1.25)}}@keyframes pwave{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+@keyframes pdwob{0%,100%{transform:none}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.brkzone.coco{background:linear-gradient(#FFF6EA,#F6E3CF);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 10px 14px}
+.brkzone .ccup{position:relative;display:flex;flex-direction:column;align-items:center}
+.brkzone .ctop{display:flex;gap:4px;justify-content:center;align-items:flex-end;height:58px;font-size:46px;margin-bottom:-44px;position:relative;z-index:1}
+.brkzone .ctop>*{animation:cdrop .3s ease-out}
+@keyframes cdrop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+.brkzone .ccup.yum svg{animation:pjump .6s ease-in-out 2}
+.brkzone .cyum{position:absolute;right:-120px;top:60px;font-family:var(--f-disp);font-size:30px;background:#fff;border:3px solid #F5C451;border-radius:18px;padding:2px 12px;white-space:nowrap}
+.brkzone .ctray{display:flex;gap:14px}
+.brkzone .cit{width:112px;height:100px;border-radius:24px;background:#fff;border:4px solid #E8CFB3;font-size:48px;padding:0;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.brkzone .cit small{font-size:14px;color:var(--muted);font-family:var(--f-disp)}
+.brkzone .cit.wob{animation:pdwob .4s}
+.mm{display:inline-block;width:.78em;height:.74em;border-radius:.24em/.2em;background:radial-gradient(ellipse 50% 26% at 50% 18%,#fff 0 96%,transparent 100%),linear-gradient(#FFF 30%,#FFD3E0);border:2px solid #EFB5C6;box-shadow:inset 0 .16em 0 -.1em #EFB5C6;box-sizing:border-box;vertical-align:middle}
 .rect{display:flex;flex-direction:column;gap:6px;margin:6px 0 20px}.recr{display:grid;grid-template-columns:44px 64px 1fr 1fr 70px;align-items:center;gap:6px;background:#fff;border:2px solid #E5D9FF;border-radius:16px;padding:6px 12px;font-size:19px}
 .recr.me{border-color:#F5C451;background:#FFF8E1}.recr .rk{font-size:26px;text-align:center}.recr b{font-family:var(--f-disp);font-size:24px}.recr .rs{font-size:14px;color:var(--muted);text-align:right}
 .andfeel b{display:block;font-family:var(--f-disp);font-size:34px;color:#3B2E5A}
@@ -362,6 +387,7 @@ b.vk{color:#7B4FD6;font-size:1.25em;text-decoration:underline;text-underline-off
 .note{color:var(--muted);font-size:15px}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
 .tbtn{font-size:15px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 14px}
+.gpv{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}.gpv .tbtn{padding:6px 10px;font-size:18px}
 .tbtn.warn{color:var(--maple);border-color:var(--maple-soft)}
 .field{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
 .field input,.field select{font:inherit;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
@@ -737,7 +763,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="1/1-5";
+const APPV="1/1-6";
 // dad 2026-12-29: an update that only changes how cards LOOK keeps today's card list; set DAYQ_V to the new APPV only when an update changes WHICH cards come
 const DAYQ_V="1/1-4";
 const HS_OFF=true; // dad 2026-12-20: 누구일까 (he·she) removed — she knows he/she, but the tablet often mishears it and the card felt like a repeat failure // shown on home (under the chips) and in the parent screen
@@ -1633,7 +1659,7 @@ function wrPanel(){ const r=wrRec(), P=wrPlan(), pg=BOOK_NW[P.pk][0];
 let view="home", L=null, gate=null, confirmReset=false, confirmToday=false;
 const app=document.getElementById("app");
 function render(){ if(view==="home") applyRedo8();
-  ({home:renderHome,lesson:renderLesson,finish:renderFinish,gate:renderGate,parent:renderParent,cw:renderCW,ld:renderLD,sp:renderSP,wr:renderWR,wrdone:renderWRDone})[view]();
+  ({home:renderHome,lesson:renderLesson,gp:renderGP,finish:renderFinish,gate:renderGate,parent:renderParent,cw:renderCW,ld:renderLD,sp:renderSP,wr:renderWR,wrdone:renderWRDone})[view]();
   if(view==="lesson"||view==="wr") try{ paintPast(app.querySelector(".card")||app); }catch(e){} // dad 2026-12-15: past verbs in orange on every card
   if(render.last!==view){ window.scrollTo(0,0); render.last=view; }
   { let b=document.getElementById("pvbar"); if(PREVIEW){ if(!b){ b=document.createElement("div"); b.id="pvbar"; document.body.appendChild(b); } b.innerHTML=`👀 내일(${todayStr().slice(5).replace("-","/")}) 미션 미리 해보는 중 · 기록은 안 남아요 <button id="pvend">끝내기</button>`; b.querySelector("#pvend").onclick=endPreview; } else if(b) b.remove(); }
@@ -2091,14 +2117,26 @@ function pickBody(c){
 const BRK_SECS=30;
 const BRK_COL=[["red","#F0525E"],["blue","#4A90E2"],["yellow","#F5C431"],["green","#45B36B"]], BRK_ANI=[["cat","🐱"],["dog","🐶"],["rabbit","🐰"],["bear","🐻"]];
 const brkLine=(k,w)=>k==="bal"?`Pop the ${w} balloon!`:`Catch the ${w}!`;
-function brkKind(){ return dayNo()%2?"dog":"bal"; }
+// dad 2027-01-01: 4 games, one per day in turn → 🎈 풍선 / 🐾 동물 / 🐩 푸들 따라 움직이기 / ☕ 코코아 만들기
+const BRK_KINDS=["bal","dog","pood","coco"];
+function brkKind(){ return BRK_KINDS[((dayNo()%4)+4)%4]; }
+const BRK_POD=[["Jump!","⬆️","a-jump","점프!"],["Clap your hands!","👏","a-pulse","박수 짝짝!"],["Touch your nose!","👃","a-pulse","코 만지기!"],["Touch your ears!","👂","a-pulse","귀 만지기!"],["Wave your hand!","👋","a-wave","손 흔들기!"],["Stomp your feet!","🦶","a-stomp","발 쿵쿵!"],["Turn around!","🔄","a-spin","한 바퀴 빙글!"],["Shake your body!","↔️","a-wig","몸 흔들흔들!"]];
+const BRK_ITM=[["marshmallow","marshmallows",'<i class="mm"></i>'],["cookie","cookies","🍪"],["strawberry","strawberries","🍓"],["chocolate","chocolates","🍫"]], BRK_NUM=["One","Two","Three"];
+const brkOrder=(n,i)=>`${BRK_NUM[n-1]} ${n===1?BRK_ITM[i][0]:BRK_ITM[i][1]}, please!`;
+const BRK_CUP=COCOA.replace(/<rect [^>]*\/>/g,"").replace('width="150" height="138"','width="210" height="194"').replace('fill="#FFF3E6"/>','fill="#fff" stroke="#D9B48F" stroke-width="3"/>').replace('stroke="#FFF3E6"','stroke="#D9B48F"');
+const BRK_TXT={
+  bal:{em:"🎈",intro:"영어로 말하는 색깔 풍선을 콕 터뜨려요!",ex:"🔊 Pop the red balloon! → 빨간 풍선 팡!",d1:st=>`풍선 <b>${st.n||0}</b>개 팡팡!`,d2:st=>`⭐ 영어로 들은 색깔 <b>${st.star||0}</b>번 딱 맞혔어요!`},
+  dog:{em:"🐾",intro:"영어로 말하는 동물을 콕 잡아요!",ex:"🔊 Catch the cat! → 🐱 고양이 콕!",d1:st=>`동물 <b>${st.n||0}</b>번 잡았어요!`,d2:st=>`⭐ 영어로 들은 동물 <b>${st.star||0}</b>번 딱 맞혔어요!`},
+  pood:{em:"🐩",intro:"영어로 말하는 동작을 하는 푸들을 콕 골라요! 그다음 서현이도 같이 움직여요 🙌",ex:"🔊 Touch your nose! → 👃 코 만지는 푸들 콕!",d1:st=>`푸들이랑 <b>${st.n||0}</b>번 같이 움직였어요!`,d2:st=>`⭐ 영어로 들은 동작 <b>${st.star||0}</b>번 한 번에 맞혔어요!`},
+  coco:{em:"☕",intro:"주문을 잘 듣고 코코아에 톡톡 넣어요!",ex:"🔊 Two cookies, please! → 🍪🍪 두 개 톡톡!",d1:st=>`코코아 <b>${st.n||0}</b>잔 만들었어요!`,d2:st=>`⭐ 한 번에 딱 맞게 만든 코코아 <b>${st.star||0}</b>잔!`}};
 function brkSay(t){ try{ const src=TTSX[t]; if(src){ const a=new Audio(src); a.play().catch(()=>speakTTS(t)); } else speakTTS(t); }catch(e){} } // own player: playSrc → stopAll would stop the game clock
-function brkCallHTML(k,w){ if(!w) return "👂 잘 들어 봐요!"; const c=k==="bal"?BRK_COL.find(x=>x[0]===w):null; const e=k==="dog"?BRK_ANI.find(x=>x[0]===w)[1]:"";
+function brkCallHTML(k,w){ if(!w) return "👂 잘 들어 봐요!"; if(k==="pood"||k==="coco") return `🔊 ${h(w)}`; const c=k==="bal"?BRK_COL.find(x=>x[0]===w):null; const e=k==="dog"?BRK_ANI.find(x=>x[0]===w)[1]:"";
   return k==="bal"?`🔊 Pop the <b style="color:${c[1]}">${w}</b> balloon!`:`🔊 Catch the <b>${w}</b>! <span style="font-size:.8em">${e}</span>`; }
-function breakBody(c){ const k=brkKind(), st=c.st;
-  if(st.brkDone) return `<div class="brkend"><div class="bem">🎉</div><h2>쉼터 끝!</h2><div class="ko big">${k==="bal"?`풍선 <b>${st.n||0}</b>개 팡팡!`:`동물 <b>${st.n||0}</b>번 잡았어요!`}</div><div class="ko big">⭐ 영어로 들은 ${k==="bal"?"색깔":"동물"} <b>${st.star||0}</b>번 딱 맞혔어요!</div><div class="ko">다시 영어 공부하러 가 볼까요? 💪</div><button class="big next" data-act="brknext">공부하러 가기 →</button></div>`;
-  if(!st.brkGo) return `<div class="brkend"><div class="bem">${k==="bal"?"🎈":"🐾"}</div><h2>쉼터 시간!</h2><div class="ko big">${k==="bal"?"영어로 말하는 색깔 풍선을 콕 터뜨려요!":"영어로 말하는 동물을 콕 잡아요!"}</div><div class="ko">${k==="bal"?"🔊 Pop the red balloon! → 빨간 풍선 팡!":"🔊 Catch the cat! → 🐱 고양이 콕!"} &nbsp;30초 동안 신나게 놀아요 😆</div><button class="big next" data-act="brkgo">시작! ▶</button></div>`;
-  return `<div class="brktop"><span>⏳ <b id="brkt">${BRK_SECS}</b></span><span class="brkcall" id="brkc">${brkCallHTML(k,st.call)}</span><span>⭐ <b id="brks">${st.star||0}</b></span></div><div class="brkzone ${k}" id="brkz">${k==="dog"?Array.from({length:9},(_,i)=>`<div class="hole" data-h="${i}"></div>`).join(""):""}</div>
+function breakBody(c){ const k=c.bk||brkKind(), st=c.st, T=BRK_TXT[k];
+  if(st.brkDone) return `<div class="brkend"><div class="bem">🎉</div><h2>쉼터 끝!</h2><div class="ko big">${T.d1(st)}</div><div class="ko big">${T.d2(st)}</div><div class="ko">다시 영어 공부하러 가 볼까요? 💪</div><button class="big next" data-act="brknext">${L&&L.gp?"아빠 화면으로 →":"공부하러 가기 →"}</button></div>`;
+  if(!st.brkGo) return `<div class="brkend"><div class="bem">${T.em}</div><h2>쉼터 시간!</h2><div class="ko big">${T.intro}</div><div class="ko">${T.ex} &nbsp;30초 동안 신나게 놀아요 😆</div><button class="big next" data-act="brkgo">시작! ▶</button></div>`;
+  const rb=k==="pood"||k==="coco";
+  return `<div class="brktop"><span>⏳ <b id="brkt">${BRK_SECS}</b></span><span class="brkcall${rb?" rp":""}" id="brkc">${brkCallHTML(k,st.call)}</span><span>⭐ <b id="brks">${st.star||0}</b></span></div><div class="brkzone ${k}" id="brkz">${k==="dog"?Array.from({length:9},(_,i)=>`<div class="hole" data-h="${i}"></div>`).join(""):""}</div>
     <div class="btns"><button class="big skip" data-act="brkstop">그만 놀기 →</button></div>`; }
 function brkPop(f){ try{ const C=window.AudioContext||window.webkitAudioContext; const a=chime.c||(chime.c=new C()); if(a.state==="suspended") a.resume(); const o=a.createOscillator(),g=a.createGain(),t=a.currentTime; o.type="triangle"; o.frequency.setValueAtTime(f||520,t); o.frequency.exponentialRampToValueAtTime((f||520)*2.2,t+.08);
   g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.3,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+.15); o.connect(g).connect(a.destination); o.start(t); o.stop(t+.18); }catch(e){} }
@@ -2107,10 +2145,11 @@ function brkBind(c){ const st=c.st;
   app.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{ const a=b.dataset.act;
     if(a==="brkgo"){ st.brkGo=true; st.n=0; st.star=0; st.call=null; st.end=Date.now()+BRK_SECS*1000; L.brkOn=Date.now(); render(); return; }
     if(a==="brkstop"){ brkEnd(); st.brkDone=true; render(); return; }
-    if(a==="brknext"){ brkEnd(); advance(); } });
+    if(a==="brknext"){ brkEnd(); if(L.gp) return gpEnd(); advance(); } });
   if(!st.brkGo||st.brkDone) return;
   if(!L.brkOn) L.brkOn=Date.now();
-  const z=document.getElementById("brkz"), k=brkKind(), W=k==="bal"?BRK_COL:BRK_ANI; let tick=0;
+  const k=c.bk||brkKind(); if(k==="pood"||k==="coco") return brkRound(c,k);
+  const z=document.getElementById("brkz"), W=k==="bal"?BRK_COL:BRK_ANI; let tick=0;
   const newCall=()=>{ const ws=W.map(x=>x[0]).filter(w=>w!==st.call); st.call=ws[Math.floor(Math.random()*ws.length)]; const e=document.getElementById("brkc"); if(e) e.innerHTML=brkCallHTML(k,st.call); brkSay(brkLine(k,st.call)); };
   const hit=(w,f)=>{ st.n=(st.n||0)+1; const good=w===st.call; if(good){ st.star=(st.star||0)+1; const s0=document.getElementById("brks"); if(s0) s0.textContent=st.star; chime(true); } else brkPop(f); return good; };
   const pickW=()=>Math.random()<.45&&st.call?st.call:W[Math.floor(Math.random()*W.length)][0];
@@ -2127,6 +2166,38 @@ function brkBind(c){ const st=c.st;
       d.onpointerdown=e=>{ e.preventDefault(); if(d.dataset.p) return; d.dataset.p=1; d.textContent=hit(w,660)?"⭐":"💨"; setTimeout(()=>d.remove(),250); };
       h0.appendChild(d); setTimeout(()=>{ if(!d.dataset.p) d.remove(); },1300+Math.random()*500); }
   },250); }
+// 🐩 / ☕: one call at a time. 🐩 pick the poodle doing it → it moves big + "서현이도 같이!" (no checking of her moving). ☕ tap the item that many times → "Yummy!"
+// a wrong tap only wobbles (no wrong sound) and the call plays again
+function brkRound(c,k){ const st=c.st, z=document.getElementById("brkz"), live=()=>z.isConnected&&cur()===c&&!st.brkDone;
+  const rnd=n=>Math.floor(Math.random()*n), setStar=()=>{ const s0=document.getElementById("brks"); if(s0) s0.textContent=st.star||0; };
+  const newRound=()=>{ if(!live()) return;
+    if(k==="pood"){ let a; do a=rnd(BRK_POD.length); while(st.r&&a===st.r.a); const o=BRK_POD.map((_,j)=>j).filter(j=>j!==a).sort(()=>Math.random()-.5).slice(0,2); o.splice(rnd(3),0,a); st.r={a,opts:o,off:[]}; st.call=BRK_POD[a][0]; }
+    else { let i; do i=rnd(BRK_ITM.length); while(st.r&&i===st.r.i); const n=1+rnd(3); st.r={i,n,got:0,miss:false}; st.call=brkOrder(n,i); }
+    paint(); brkSay(st.call); };
+  const paint=()=>{ const r=st.r, e=document.getElementById("brkc"); if(e) e.innerHTML=brkCallHTML(k,st.call);
+    if(k==="pood"){ if(r.win){ const P=BRK_POD[r.a]; z.innerHTML=`<div class="pdbig ${P[2]}"><div class="pdl"><div class="pdog">${POODLE0}</div><div class="pe">${P[1]}</div></div><div class="pdr"><div class="pgo">🙌 서현이도 같이!</div><div class="pko">${h(P[0])} → ${P[3]}</div></div></div>`; return; }
+      z.innerHTML=r.opts.map((j,x)=>`<button class="pd ${BRK_POD[j][2]} ${r.off.includes(x)?"off":""}" data-pd="${x}"><span class="pdog">${POODLE0}</span><span class="pe">${BRK_POD[j][1]}</span></button>`).join("");
+      z.querySelectorAll("[data-pd]").forEach(b=>b.onpointerdown=ev=>{ ev.preventDefault(); const x=+b.dataset.pd; if(r.win||r.off.includes(x)) return;
+        if(r.opts[x]===r.a){ r.win=true; st.n=(st.n||0)+1; if(!r.off.length) st.star=(st.star||0)+1; setStar(); chime(true); paint(); setTimeout(()=>{ if(live()) brkSay(st.call); },500); setTimeout(newRound,4200); }
+        else { r.off.push(x); b.classList.add("wob","off"); brkPop(300); setTimeout(()=>{ if(live()) brkSay(st.call); },450); } }); }
+    else { const I=BRK_ITM[r.i];
+      z.innerHTML=`<div class="ccup ${r.win?"yum":""}"><div class="ctop">${Array.from({length:r.got},()=>`<span>${I[2]}</span>`).join("")}</div>${BRK_CUP}${r.win?`<div class="cyum">Yummy! 😋</div>`:""}</div><div class="ctray">${BRK_ITM.map((t,j)=>`<button class="cit" data-ci="${j}">${t[2]}<small>${t[0]}</small></button>`).join("")}</div>`;
+      z.querySelectorAll("[data-ci]").forEach(b=>b.onpointerdown=ev=>{ ev.preventDefault(); const j=+b.dataset.ci; if(r.win) return;
+        if(j===r.i){ r.got++; brkPop(520+r.got*140); if(r.got>=r.n){ r.win=true; st.n=(st.n||0)+1; if(!r.miss) st.star=(st.star||0)+1; setStar(); setTimeout(()=>{ if(live()){ chime(true); brkSay("Yummy!"); } },350); setTimeout(newRound,2600); } paint(); }
+        else { r.miss=true; b.classList.remove("wob"); void b.offsetWidth; b.classList.add("wob"); setTimeout(()=>{ if(live()) brkSay(st.call); },450); } }); } };
+  const bc=document.getElementById("brkc"); if(bc) bc.onclick=()=>{ if(st.call) brkSay(st.call); };
+  if(window._brkT) clearInterval(window._brkT);
+  window._brkT=setInterval(()=>{ if(!z.isConnected||cur()!==c){ clearInterval(window._brkT); window._brkT=null; return; }
+    const left=Math.max(0,Math.ceil((st.end-Date.now())/1000)), t=document.getElementById("brkt"); if(t) t.textContent=left;
+    if(left<=0){ brkEnd(); st.brkDone=true; chime(true); render(); } },250);
+  if(st.r) paint(); else setTimeout(newRound,300); }
+// dad 2027-01-01: 아빠 화면 → try one 쉼터 game right away; nothing is saved (own throw-away lesson, no saveSession)
+let GP=null;
+function gpStart(k){ stopAll(); GP={L0:L}; const c={type:"break",id:"break",bk:k,st:{}}; L={queue:[c],i:0,total:1,wrong:new Set(),retried:new Set(),done:new Set(),base:0,tStart:Date.now(),gp:true}; view="gp"; render(); }
+function gpEnd(){ stopAll(); L=GP?GP.L0:null; GP=null; view="parent"; render(); }
+function renderGP(){ const c=L.queue[0];
+  app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="gpx" aria-label="그만하기">✕</button><div class="pnum" style="flex:1;text-align:left">👀 쉼터 미리 해보기 · 서현이 기록엔 안 남아요</div></div><div class="card">${breakBody(c)}</div></div>`;
+  document.getElementById("gpx").onclick=gpEnd; brkBind(c); }
 function tipBody(c){
   const T=TIPS[c.c];
   return `<div class="tags"><span class="tag">💡 알아 두기</span></div><h2>${T.title}</h2><div class="rule">${T.rule}</div>
@@ -2808,7 +2879,7 @@ function cardTables(){ const t=todayStr(), done=!!S.days[t], lg=S.cardLog||{};
     <table class="wtable ttbl"><tr><th>#</th><th>대분류</th><th>중분류</th><th>소분류</th><th style="text-align:left">문장 / 단어</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td style="text-align:left">${r[4]}</td></tr>`).join("")}</table>`; }
 function todayTable(raw){ // dad 2026-11-22: today's cards in the order she sees them, 4 levels
   const ss=S.session, q=(ss&&ss.qv===QV&&ss.date===todayStr()&&ss.week===curWeek())?ss.queue:buildQueue();
-  const txt=c=>{ if(c.type==="break") return "30초 놀이 (영어 없음)"; const it=byId[c.id];
+  const txt=c=>{ if(c.type==="break") return "30초 놀이 (🎈 풍선 · 🐾 동물 · 🐩 푸들 · ☕ 코코아, 하루에 하나씩)"; const it=byId[c.id];
     if(c.type==="say") return it.text+(it.ko?` <span class="note">${h(it.ko)}</span>`:"");
     if(c.type==="talk") return talkById[c.id].lines.map(l=>h(l.text)).join(" / ");
     const o=(({id:IDZ,grab:TK,be:BEZ,qf:QZ,can:CZ,an:AZ,wm:MZ,tense:TZ,where:GZ,pt:PTZ})[c.kind]||{})[c.id]||{};
@@ -2866,7 +2937,7 @@ function renderParent(){
     <div class="stat"><div class="lab">he/she 문장 틀린 횟수</div><div class="num">${hsWrong}<small>번</small></div></div>
   </div>
   <div class="panel"><h3>오늘 공부</h3>
-    <div class="tools">${S.offset?`<button class="tbtn" id="real">오늘로 돌아오기</button>`:""}${confirmToday?`<button class="tbtn warn" id="today0">정말 오늘 공부를 지울까요?</button><button class="tbtn" id="today0no">취소</button>`:`<button class="tbtn" id="today0ask">오늘 공부 처음부터</button>`}${PREVIEW?"":`<button class="tbtn" id="pvgo">▶ 내일 미션 미리 해보기</button>`}</div>
+    <div class="tools">${S.offset?`<button class="tbtn" id="real">오늘로 돌아오기</button>`:""}${confirmToday?`<button class="tbtn warn" id="today0">정말 오늘 공부를 지울까요?</button><button class="tbtn" id="today0no">취소</button>`:`<button class="tbtn" id="today0ask">오늘 공부 처음부터</button>`}${PREVIEW?"":`<button class="tbtn" id="pvgo">▶ 내일 미션 미리 해보기</button>`}<span class="gpv">쉼터 게임 해 보기 ${[["bal","🎈"],["dog","🐾"],["pood","🐩"],["coco","☕"]].map(x=>`<button class="tbtn" data-gp="${x[0]}" aria-label="쉼터 ${x[0]}">${x[1]}</button>`).join("")}</span>${""}</div>
     <div class="note">${syncState} · 앱 버전 ${APPV} · 전화영어 문장 ${PHONE.length}개 · 🎁 보너스 오늘 ${(()=>{ const k=bonusKind(today), m=S[k]&&S[k][today]; return (k==="sp"?"⚡ 빨리 맞히기 ":k==="ld"?"🪜 사다리 퀴즈 ":"🧩 낱말퀴즈 ")+(m&&m.done?"다 풀었어요 ✅":m?"하는 중":"아직"); })()}${S.offset?` · 지금 보는 날짜 ${today} (실제보다 ${S.offset}일 뒤)`:""}</div></div>
   <div class="panel"><h3>📦 천일문 파일</h3><div class="note">지금 파일: ${MAXW}주차까지 들어 있어요. 새 파일을 받으면 여기서 골라 주세요 (공부 기록은 그대로예요). 그림책 파일(picture-book.json)도 여기서 골라요.</div><div class="note">${BOOK?`📘 그림책 "${h(BOOK.title||"")}" 들어 있어요 (${(BOOK.pages||[]).length}쪽).${(BOOK.pages||[]).some(p=>(p.lines||[]).some(l=>l.a))?(BOOK.ck===1211?" 🔊 12/11 새 파일 (긴 문장 나눔 + 덩어리 녹음 + 0.85)":" ⚠️ 12/11에 보낸 새 그림책 파일(picture-book-1211.json)을 골라 주세요."):" ⚠️ 천천히 듣기 소리가 없는 옛 파일이에요. 새 picture-book.json 을 골라 주세요."}`:`📘 그림책 파일이 아직 없어요.`}</div><div class="note">✨ 희귀 스티커(먼작귀): ${RARE&&RARE.items?RARE.items.length+"개 들어 있어요. 콤보 신기록 날이나 한 번에 85% 이상 맞힌 날 나와요.":"아직 없어요. chiikawa-stickers.json 을 여기서 골라 주세요."}</div><label class="tbtn" style="cursor:pointer;display:inline-block">새 천일문 파일 고르기<input id="packin2" type="file" hidden></label><span id="packmsg" class="note"></span></div>
   <div class="panel"><h3>📋 카드 순서 (대분류 › 중분류 › 소분류 › 문장)</h3><div id="ctbl">${cardTables()}</div></div>
@@ -2883,7 +2954,7 @@ function renderParent(){
     app.querySelectorAll("[data-fk]").forEach(b=>b.onchange=()=>{ b.checked?SEL.add(b.dataset.fk):SEL.delete(b.dataset.fk); reTbl(); });
     app.querySelectorAll("[data-fall]").forEach(b=>b.onchange=()=>{ SEL=new Set(b.checked?[...app.querySelectorAll("[data-fk]")].map(x=>x.dataset.fk):[]); reTbl(); }); }; bindTbl();
   const $=id=>document.getElementById(id)||{}; // dad 2026-11-22: many controls removed from 아빠 화면
-  $("pvgo").onclick=startPreview;
+  $("pvgo").onclick=startPreview; app.querySelectorAll("[data-gp]").forEach(b=>b.onclick=()=>gpStart(b.dataset.gp));
   $("back").onclick=()=>{view="home";confirmReset=false;render();};
   $("pigsave").onclick=()=>{ const v=$("pigin").value.trim(), m=$("pigmsg"); // dad 2027-01-01: he types 0~99 and saves; home only shows it
     if(!/^\d{1,2}$/.test(v)){ m.className="msg bad"; m.textContent="0~99 숫자만 넣어 주세요"; return; }
