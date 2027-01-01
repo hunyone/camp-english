@@ -2689,6 +2689,30 @@
    "text": "I will make a big snowman.",
    "ko": "큰 눈사람을 만들 거예요.",
    "url": "phone/me1253334805.mp3"
+  },
+  {
+   "id": "p0101s0",
+   "lesson": "2027-01-01",
+   "text": "Can you say that again?",
+   "ko": "(선생님께) 다시 말해 주세요.",
+   "url": "phone/m56d296a5a86.mp3",
+   "pri": true
+  },
+  {
+   "id": "p0101s1",
+   "lesson": "2027-01-01",
+   "text": "I don't understand.",
+   "ko": "(선생님께) 이해가 안 돼요.",
+   "url": "phone/m8981186236a.mp3",
+   "pri": true
+  },
+  {
+   "id": "p0101s2",
+   "lesson": "2027-01-01",
+   "text": "How do you say this in English?",
+   "ko": "(선생님께) 이거 영어로 뭐라고 해요?",
+   "url": "phone/m0eaced1ccdb.mp3",
+   "pri": true
   }
  ],
  "talks": [
@@ -4640,6 +4664,40 @@
      "text": "Yes, it's very cold and snowy.",
      "ko": "네, 아주 춥고 눈이 많이 와요.",
      "url": "phone/m996d9281614.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p0101t0",
+   "lesson": "2027-01-01",
+   "pri": true,
+   "lines": [
+    {
+     "text": "What did you do on the weekend?",
+     "ko": "(선생님이 너무 빨리 말해서 못 알아들었어요!)",
+     "url": "phone/m48a0b074c06.mp3"
+    },
+    {
+     "text": "Can you say that again?",
+     "ko": "다시 말해 주세요.",
+     "url": "phone/m56d296a5a86.mp3"
+    }
+   ]
+  },
+  {
+   "id": "p0101t1",
+   "lesson": "2027-01-01",
+   "pri": true,
+   "lines": [
+    {
+     "text": "Do you know what a jellyfish is?",
+     "ko": "(jellyfish 가 무슨 말인지 모르겠어요!)",
+     "url": "phone/mf32f15efe9a.mp3"
+    },
+    {
+     "text": "I don't understand.",
+     "ko": "이해가 안 돼요.",
+     "url": "phone/m8981186236a.mp3"
     }
    ]
   }
