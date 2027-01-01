@@ -2564,40 +2564,6 @@
    "url": "phone/m9c20faad118.mp3"
   },
   {
-   "id": "p1229s0",
-   "lesson": "2026-12-29",
-   "text": "Tomorrow is the last day of school.",
-   "ko": "내일은 학교 마지막 날이에요.",
-   "url": "phone/mec4f16cb1a0.mp3",
-   "pri": true
-  },
-  {
-   "id": "p1229s0a0",
-   "lesson": "2026-12-29",
-   "base": "p1229s0",
-   "stage": 1,
-   "text": "Today is the last day of school.",
-   "ko": "오늘은 학교 마지막 날이에요.",
-   "url": "phone/mfc13be886e2.mp3"
-  },
-  {
-   "id": "p1229s1",
-   "lesson": "2026-12-29",
-   "text": "Winter vacation is coming!",
-   "ko": "겨울방학이 다가와요!",
-   "url": "phone/m0f51b99af99.mp3",
-   "pri": true
-  },
-  {
-   "id": "p1229s1a0",
-   "lesson": "2026-12-29",
-   "base": "p1229s1",
-   "stage": 1,
-   "text": "Christmas is coming!",
-   "ko": "크리스마스가 다가와요!",
-   "url": "phone/m9391ba8d0ef.mp3"
-  },
-  {
    "id": "p1229s2",
    "lesson": "2026-12-29",
    "text": "What day is it today?",
@@ -2616,37 +2582,19 @@
   {
    "id": "p1229s4",
    "lesson": "2026-12-29",
-   "text": "What do we need for a sunny and cold day?",
-   "ko": "(선생님께 물어봐요) 해가 쨍쨍하고 추운 날엔 뭐가 필요해요?",
-   "url": "phone/ma73bd5189e1.mp3",
-   "pri": true,
-   "slow": "phone/sbae3b1d80f5.mp3"
+   "text": "What do we need today?",
+   "ko": "(선생님께 물어봐요) 오늘 뭐가 필요해요?",
+   "url": "phone/m28dc09c55fe.mp3",
+   "pri": true
   },
   {
    "id": "p1229s4a0",
    "lesson": "2026-12-29",
    "base": "p1229s4",
    "stage": 1,
-   "text": "What do we need for a rainy day?",
-   "ko": "(선생님께 물어봐요) 비 오는 날엔 뭐가 필요해요?",
-   "url": "phone/m8bd49c81236.mp3"
-  },
-  {
-   "id": "p1229s5",
-   "lesson": "2026-12-29",
-   "text": "I will say goodbye to my teacher.",
-   "ko": "선생님께 인사할 거예요.",
-   "url": "phone/m3fcea7072d8.mp3",
-   "pri": true
-  },
-  {
-   "id": "p1229s5a0",
-   "lesson": "2026-12-29",
-   "base": "p1229s5",
-   "stage": 1,
-   "text": "I will say goodbye to my friends.",
-   "ko": "친구들한테 인사할 거예요.",
-   "url": "phone/m9b97aaeb679.mp3"
+   "text": "What do you need today?",
+   "ko": "너는 오늘 뭐가 필요해?",
+   "url": "phone/m571c87032f4.mp3"
   },
   {
    "id": "p1229s6",
@@ -2694,38 +2642,36 @@
   {
    "id": "p1230s1",
    "lesson": "2026-12-30",
-   "text": "I want to play in the snow a lot.",
-   "ko": "눈 놀이 실컷 하고 싶어요.",
-   "url": "phone/m277073dc1f0.mp3",
-   "pri": true,
-   "slow": "phone/scb5e97c249e.mp3"
+   "text": "I want to play in the snow.",
+   "ko": "눈에서 놀고 싶어요.",
+   "url": "phone/mfa5531c9590.mp3",
+   "pri": true
   },
   {
    "id": "p1230s1a0",
    "lesson": "2026-12-30",
    "base": "p1230s1",
    "stage": 1,
-   "text": "I want to play outside a lot.",
-   "ko": "밖에서 실컷 놀고 싶어요.",
-   "url": "phone/m0b69a8fa449.mp3"
+   "text": "I want to play in the park.",
+   "ko": "공원에서 놀고 싶어요.",
+   "url": "phone/mce25681d56c.mp3"
   },
   {
    "id": "p1230s2",
    "lesson": "2026-12-30",
-   "text": "I want to buy lots of pretty things.",
-   "ko": "예쁜 물건 많이 사고 싶어요.",
-   "url": "phone/mcf76d3057d4.mp3",
-   "pri": true,
-   "slow": "phone/scc47baf3837.mp3"
+   "text": "I want to buy pretty things.",
+   "ko": "예쁜 물건을 사고 싶어요.",
+   "url": "phone/m5fab5469491.mp3",
+   "pri": true
   },
   {
    "id": "p1230s2a0",
    "lesson": "2026-12-30",
    "base": "p1230s2",
    "stage": 1,
-   "text": "I want to buy lots of cute things.",
-   "ko": "귀여운 물건 많이 사고 싶어요.",
-   "url": "phone/m8d92f44211e.mp3"
+   "text": "I want to buy cute things.",
+   "ko": "귀여운 물건을 사고 싶어요.",
+   "url": "phone/m8bf110ea6fc.mp3"
   },
   {
    "id": "p1230s3",
@@ -4451,24 +4397,6 @@
    ]
   },
   {
-   "id": "p1229s0q",
-   "lesson": "2026-12-29",
-   "base": "p1229s0",
-   "stage": 3,
-   "lines": [
-    {
-     "text": "When is the last day of school?",
-     "ko": "학교 마지막 날이 언제야?",
-     "url": "phone/m4c4c9d804e8.mp3"
-    },
-    {
-     "text": "Tomorrow is the last day of school.",
-     "ko": "내일이 학교 마지막 날이에요.",
-     "url": "phone/mec4f16cb1a0.mp3"
-    }
-   ]
-  },
-  {
    "id": "p1229s2q",
    "lesson": "2026-12-29",
    "base": "p1229s2",
@@ -4511,9 +4439,9 @@
    "stage": 3,
    "lines": [
     {
-     "text": "What do we need for a sunny and cold day?",
-     "ko": "해가 쨍쨍하고 추운 날엔 뭐가 필요해?",
-     "url": "phone/ma73bd5189e1.mp3"
+     "text": "It's cold and sunny. What do we need?",
+     "ko": "춥고 맑아. 뭐가 필요할까?",
+     "url": "phone/m7495f00831a.mp3"
     },
     {
      "text": "We need a jacket and sunglasses.",
@@ -4639,9 +4567,9 @@
      "url": "phone/m77f39f37fbc.mp3"
     },
     {
-     "text": "I want to play in the snow a lot.",
-     "ko": "눈 놀이 실컷 하고 싶어요.",
-     "url": "phone/m277073dc1f0.mp3"
+     "text": "I want to play in the snow.",
+     "ko": "눈에서 놀고 싶어요.",
+     "url": "phone/mfa5531c9590.mp3"
     }
    ]
   },
@@ -4657,9 +4585,9 @@
      "url": "phone/m6d0d0548f86.mp3"
     },
     {
-     "text": "I want to buy lots of pretty things.",
-     "ko": "예쁜 물건 많이 사고 싶어요.",
-     "url": "phone/mcf76d3057d4.mp3"
+     "text": "I want to buy pretty things.",
+     "ko": "예쁜 물건을 사고 싶어요.",
+     "url": "phone/m5fab5469491.mp3"
     }
    ]
   },
