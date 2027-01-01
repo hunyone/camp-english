@@ -718,7 +718,7 @@ function phoneBudget(units,today,rank0){ // dad 2026-11-19: 전화영어 = half 
   const got={unit:[],talk:[],tz:[],wm:[],wh:[],gr:[]}, used={unit:0,talk:0,tz:0,wm:0,wh:0,gr:0}; let t=0;
   for(const k of order){ const g=pools[k][used[k]]; if(!g) continue; const c=costOf(g); if(t>0&&t+c>HALF_MIN+.4) continue; used[k]++; got[k].push(...g); t+=c; }
   return [...got.unit,...got.talk,...got.tz,...shuffle(got.wm),...got.wh,...got.gr]; }
-const APPV="1/1-2";
+const APPV="1/1-3";
 // dad 2026-12-29: an update that only changes how cards LOOK keeps today's card list; set DAYQ_V to the new APPV only when an update changes WHICH cards come
 const DAYQ_V="1/1-1";
 const HS_OFF=true; // dad 2026-12-20: 누구일까 (he·she) removed — she knows he/she, but the tablet often mishears it and the card felt like a repeat failure // shown on home (under the chips) and in the parent screen
@@ -873,6 +873,16 @@ function alsoOf(t){ const out=[...(ALSO[t]||[])]; let m;
   if((m=String(t).match(/^My favorite \w+ is (an? )?(.+?)([.!])$/))){ const x=m[1]?m[2]+"s":m[2]; out.push(`I like ${x}${m[3]}`,`I love ${x}${m[3]}`); }
   return out; }
 // dad 2027-01-01: a grammar slip that still gets the meaning across counts as right; once a day per kind the poodle shows the right sentence + one short why, she repeats it once
+const IRRP={went:"go",ate:"eat",had:"have",saw:"see",gave:"give",took:"take",made:"make",bought:"buy",got:"get",came:"come",did:"do",was:["am","is"],were:"are",ran:"run",swam:"swim",sang:"sing",drank:"drink",slept:"sleep",wrote:"write",found:"find",told:"tell",said:"say",met:"meet",rode:"ride",flew:"fly",drew:"draw",sat:"sit",left:"leave",lost:"lose",won:"win",broke:"break",forgot:"forget",knew:"know",thought:"think",brought:"bring",caught:"catch",taught:"teach",felt:"feel",kept:"keep",sent:"send",spent:"spend",wore:"wear",began:"begin",fell:"fall",held:"hold",heard:"hear",stood:"stand",woke:"wake",threw:"throw",drove:"drive",hid:"hide",cut:"cut",put:"put",hit:"hit"};
+function tenseSlip(target,alts){ const T=toks(target);
+  for(const a of (alts||[]).slice(0,3)){ const H=toks(a);
+    for(const t of T){ if(H.includes(t)) continue; let ps=[], irr=false;
+      if(IRRP[t]){ ps=[].concat(IRRP[t]); irr=true; if(ps.some(p=>p===t)) continue; const gd=ps.find(p=>H.includes(p+"ed")||H.includes(p+"d")); if(gd) return {t,p:gd,irr:true,goed:true}; }
+      else if(/ed$/.test(t)&&t.length>4){ const b=t.slice(0,-2); ps=[b,t.slice(0,-1),b.replace(/(.)\1$/,"$1"),b.replace(/i$/,"y")]; } else continue;
+      const p=ps.find(x=>H.includes(x))||ps.find(x=>H.includes(x+"s"))||ps.find(x=>H.includes(x+"es")); if(!p) continue;
+      const fixed=H.map(w=>w===p||w===p+"s"||w===p+"es"?t:w).join(" "); if(matches0(target,[fixed],true)) return {t,p,irr}; } }
+  return null; }
+function tipMsg(m){ setTimeout(()=>{ const d=document.createElement("div"); d.className="coach"; d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.15);font-size:22px"; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),4500); },60); }
 function gramKind(target,heard){ const T=toks(target), H=toks(heard||""); if(!H.length) return null; const has=w=>H.includes(w), tq=T.includes("does")||T.includes("do");
   if(T[0]==="does"&&H[0]==="is") return {k:"does",msg:"'좋아해?'처럼 <b>하는 걸</b> 물을 땐 <b>Does</b> 야~ (Is 는 '어때?', '피곤해?'를 물을 때)"};
   if(T[0]==="is"&&H[0]==="does") return {k:"is",msg:"'피곤해?'처럼 <b>어떤지</b> 물을 땐 <b>Is</b> 야~ (Does 는 '좋아해?'처럼 하는 걸 물을 때)"};
@@ -2196,7 +2206,12 @@ async function act(c,a){
         c.st.etries=(c.st.etries||0)+1; render(); if(speechOK&&!r.aborted) setTimeout(()=>{ if(cur()===c&&!c.st.fb&&!c.st.listening&&!document.hidden) act(c,"mic"); },700); return; }
       const targets= step==="answer" ? [target].concat(it.qfull?[it.qfull[c.st.yes?0:1],(c.st.yes?"Yes, ":"No, ")+it.qfull[c.st.yes?0:1]]:[]) : [target];
       const okSay=!!(r.alts&&targets.some(tg=>matches(tg,r.alts,it.week===6)||(S.easy&&S.easy[c.id]&&easyMatch(tg,r.alts)))); if(r.alts&&r.alts.length) logHeard(it.text,r.alts,okSay);
-      if(okSay){ const gk=gramKind(target,r.alts&&r.alts[0]);
+      // dad 2027-01-01: past said as present (go for went) changes WHEN → not a pass: one-line why, try again; right the 2nd time = right. goed-type = right + tip
+      let okS=okSay; const ts=!okS&&r.alts&&r.alts.length?tenseSlip(target,r.alts):null;
+      if(ts&&ts.goed){ okS=true; tipMsg(`👍 좋아! 💡 ${ts.p} 는 특별해서 ${ts.t} 야~`); }
+      else if(ts&&!c.st.tslipUsed){ c.st.tslipUsed=true; c.st.tries=Math.max(c.st.tries||0,1); c.st.feelHint=ts.irr?`아까워! 지난 일이니까 ${ts.p} 가 ${ts.t} 로 변신해~ 다시 말해 봐!`:`아까워! 지난 일이니까 ${ts.p} 에 ed 를 붙여서 ${ts.t}! 다시 말해 봐!`; c.st.heard=r.alts[0]; render(); if(speechOK&&!r.aborted) setTimeout(()=>{ if(cur()===c&&!c.st.fb&&!c.st.listening&&!document.hidden) act(c,"mic"); },1600); return; }
+      else if(ts&&!ts.irr) okS=true; // -ed is soft and the recognizer often drops it: after the hint, trust her
+      if(okS){ c.st.feelHint=""; const gk=gramKind(target,r.alts&&r.alts[0]);
         if(gk&&gramOnce(gk.k)){ c.st.gram=gk; c.st.gramT=target; c.st.gramH=r.alts[0]; setTimeout(()=>document.querySelectorAll(".coach").forEach(e=>e.remove()),150); render(); const me=c; new Promise(r=>setTimeout(r,300)).then(()=>playSrc("gm:"+it.id,null,target)).then(()=>{ if(cur()===me&&!me.st.gramDone&&!me.st.listening&&speechOK&&!document.hidden) setTimeout(()=>act(me,"mic"),300); }); return; }
         if(gk) gramTip(target);
         c.st.fb="good"; chime(); render(); ynTip(); if(/^r\d$/.test(step)&&c.st.step<c.steps.length-1){ autoNext(c,null,900); return; } autoNext(c,new Promise(r=>setTimeout(r,350)).then(()=>playItem(it)),2200); return; }
@@ -2883,7 +2898,7 @@ function seeded(key,fn){ const R=Math.random; Math.random=_rng(_seed(key)); try{
 { const bq=buildQueue, wp=wrPlan, wq=wrQueue, ec=enterCard, we=wrEnter;
   buildQueue=w=>seeded("q"+todayStr()+(w||""),()=>bq(w)); wrPlan=()=>seeded("p"+todayStr(),()=>wp()); wrQueue=P=>seeded("w"+todayStr(),()=>wq(P));
   enterCard=()=>seeded("c"+todayStr()+":"+L.i+":"+((cur()||{}).id||""),()=>ec()); wrEnter=()=>seeded("e"+todayStr()+":"+(W?W.i:0),()=>we()); }
-window.__dbg=()=>({gramKind,spQ,IDG,spStart,spRec,SP,ldStart,ldPath,stkGive,finalizeDay,renderLD,go:v=>{view=v;render();},ldRec,cwRec,bonusKind,buildQueue,FEEL,wsOK,W,wrStart,wrEnter,L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
+window.__dbg=()=>({tenseSlip,gramKind,spQ,IDG,spStart,spRec,SP,ldStart,ldPath,stkGive,finalizeDay,renderLD,go:v=>{view=v;render();},ldRec,cwRec,bonusKind,buildQueue,FEEL,wsOK,W,wrStart,wrEnter,L,S,view,byId,talkById,buildQueue,matches,todayStr,curWeek,enterCard,render,TK}); // for tests
 fixOffset();
 // dad 2026-11-30: the 자주 틀리는 문장 were mostly the recognizer's fault, not hers → all but the 'worried' ones count as right, and they get easier grading from now on
 function markRight(id){ const s=S.items[id]; if(!s) return; s.wrong=0; s.recentWrong=0; s.box=Math.max(s.box,2); S.easy=S.easy||{}; S.easy[id]=1; }
